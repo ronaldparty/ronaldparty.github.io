@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronald Party</title>
+<meta name="description" content="Juego de tablero tipo fiesta en 3D para niños y familias: se elige modo (solo online, mixto sin contacto o mixto con materiales de casa) y edad (2-4, 5-8 o +9 años), cada jugador tira el dado y avanza por una isla de 40 casillas. Al final de cada ronda sale un minijuego del catálogo adaptado a ese modo y edad, con instrucciones que se pueden escuchar en voz alta, opción de solo cooperativos o tranquilos, ajustes de volumen y luz suave, y salas online con código para jugar cada uno desde su dispositivo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky1:light-dark(#4fb8ff,#0b1640);--sky2:light-dark(#bdeaff,#233a7a);--sea:light-dark(#1597e0,#0a3560);--sea2:light-dark(#38b4f2,#11497e);--card:light-dark(#ffffff,#122a4a);--ink:light-dark(#10243a,#eef6ff);--soft:light-dark(#eaf4fc,#1c3d63);--acc:#e8203f;--sun:#ffd23f;--orb:light-dark(#ffe14d,#f4f1d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:linear-gradient(var(--sky1),var(--sky2) 55%,var(--sea) 55%);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 16px;font-weight:900;color:var(--ink);background:var(--soft);transition:transform .12s}
+button:active{transform:scale(.94)}button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.calm .scene,html.calm header,html.calm main{filter:saturate(.55) brightness(.82)}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+
+<style>
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orb{position:absolute;top:6%;right:8%;width:110px;height:110px;border-radius:50%;background:var(--orb);box-shadow:0 0 0 18px #ffe14d33,0 0 0 40px #ffe14d1a,0 0 80px #ffe14d}
+.cloud{position:absolute;width:180px;height:56px;background:#fff;border-radius:60px;opacity:.9;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:80px;height:80px;top:-40px;left:30px}.cloud::after{width:60px;height:60px;top:-28px;left:90px}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(calc(100vw + 260px))}}
+.bal{position:absolute;bottom:-120px;width:46px;height:56px;border-radius:50% 50% 46% 46%;animation:rise linear infinite;box-shadow:inset -8px -8px 0 #0002}
+.bal::before{content:'';position:absolute;left:50%;top:100%;width:2px;height:60px;background:#fff9}
+.bal::after{content:'';position:absolute;left:16px;top:10px;width:9px;height:14px;border-radius:50%;background:#fff8}
+@keyframes rise{to{transform:translateY(-120vh) translateX(40px) rotate(8deg)}}
+.waves{position:absolute;left:0;right:0;top:55%;height:45%;background:repeating-linear-gradient(170deg,transparent 0 38px,#ffffff14 38px 42px),linear-gradient(var(--sea2),var(--sea))}
+.waves svg{position:absolute;top:-22px;width:200%;height:30px;animation:wave 9s linear infinite}
+@keyframes wave{to{transform:translateX(-50%)}}
+.boat{position:absolute;top:63%;left:6%;width:90px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+.stars{position:absolute;inset:0 0 45% 0;background:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 15%,#fff,transparent),radial-gradient(1.5px 1.5px at 45% 40%,#fff,transparent),radial-gradient(2px 2px at 85% 45%,#fff,transparent),radial-gradient(1.5px 1.5px at 10% 10%,#fff,transparent);opacity:light-dark(0,1)}
+</style>
+<div class="scene" aria-hidden="true">
+  <div class="stars"></div>
+  <div class="orb"></div>
+  <div class="cloud" style="top:9%;animation-duration:70s;animation-delay:-20s"></div>
+  <div class="cloud" style="top:22%;animation-duration:95s;animation-delay:-60s;transform:scale(.7)"></div>
+  <div class="cloud" style="top:35%;animation-duration:80s;animation-delay:-5s"></div>
+  <div class="bal" style="left:4%;background:#ff4d5e;animation-duration:24s;animation-delay:-4s"></div>
+  <div class="bal" style="left:91%;background:#ffd23f;animation-duration:30s;animation-delay:-15s"></div>
+  <div class="bal" style="left:48%;background:#38d27b;animation-duration:36s;animation-delay:-25s"></div>
+  <div class="bal" style="left:72%;background:#ff74b0;animation-duration:28s;animation-delay:-9s"></div>
+  <div class="waves"><svg viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="M0 15 Q75 0 150 15 T300 15 T450 15 T600 15 T750 15 T900 15 T1050 15 T1200 15 V30 H0Z" fill="var(--sea2)"/></svg></div>
+  <svg class="boat" viewBox="0 0 90 70"><path d="M44 4v44" stroke="#5a3a1e" stroke-width="3"/><path d="M47 8l30 34H47z" fill="#fff"/><path d="M41 14 18 42h23z" fill="#e8203f"/><path d="M8 48h74l-12 16H20z" fill="#8a4b22"/></svg>
+</div>
+
+<style>
+header{max-width:1240px;margin:0 auto;padding:22px 16px 6px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:clamp(36px,6.5vw,56px);color:#fff;text-shadow:0 3px 0 #e8203f,0 6px 0 #0b4a7a,0 10px 18px #0005}
+.logo b{color:var(--sun);font-weight:400}
+.sub{color:#fff;font-weight:900;margin-top:6px;text-shadow:0 2px 4px #0006}
+.seg{display:inline-block;margin-top:6px;background:#ffffffd9;color:#10243a;border-radius:30px;padding:3px 12px;font-weight:900;font-size:14px}
+.hbtn{display:flex;gap:8px;flex-wrap:wrap}
+.hbtn button{background:#ffffffd9;color:#10243a;box-shadow:0 4px 0 #0003}
+</style>
+<header>
+  <div>
+    <h1 class="logo">Ronald <b>Party</b></h1>
+    <div class="sub" id="round">Tira el dado, mueve la ficha y jugad al minijuego</div>
+    <div class="seg" id="seg">Elige modo y edad para empezar</div>
+  </div>
+  <div class="hbtn">
+    <button id="bSala">Jugar online</button>
+    <button id="bCat">Minijuegos</button>
+    <button id="bCfg">Luz y sonido</button>
+    <button id="bUndo">Deshacer</button>
+    <button id="bNew">Nueva partida</button>
+  </div>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:4px 16px 40px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{perspective:1300px;perspective-origin:50% 0;padding:10px 0 56px}
+.island{transform:rotateX(38deg);transform-origin:50% 60%;transform-style:preserve-3d;border-radius:44px;padding:4.5%;
+ background:radial-gradient(circle at 10% 15%,#ffffff30 0 1.2%,transparent 1.6%),radial-gradient(circle at 90% 85%,#ffffff30 0 1.2%,transparent 1.6%),radial-gradient(circle at 30% 92%,#ffe06655 0 1%,transparent 1.4%),radial-gradient(circle at 70% 8%,#ff9fc455 0 1%,transparent 1.4%),radial-gradient(ellipse at 50% 40%,#7fd86a,#4fb24b 70%);
+ box-shadow:0 0 0 10px #f3d98e,0 14px 0 10px #d6a85c,0 26px 0 10px #a7743a,0 40px 40px 10px #0006}
+.board{position:relative;aspect-ratio:8/5;width:100%;transform-style:preserve-3d;container-type:inline-size}
+.board>svg{position:absolute;inset:0;width:100%;height:100%}
+.sq{position:absolute;width:9.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font-family:'Lilita One',sans-serif;color:#fff;font-size:2.6cqw;
+ text-shadow:-1.5px -1.5px 0 #10243a,1.5px -1.5px 0 #10243a,-1.5px 1.5px 0 #10243a,1.5px 1.5px 0 #10243a,0 3px 0 #10243a;border:.45cqw solid #fff;
+ background:radial-gradient(circle at 34% 28%,#ffffffb0 0 10%,transparent 38%),radial-gradient(circle at 50% 50%,var(--c) 55%,var(--c2));box-shadow:0 .7cqw 0 var(--c2),0 1.1cqw 0 #10243a55,0 1.6cqw 1cqw #0005}
+.sq::after{content:'';position:absolute;inset:11%;border-radius:50%;border:.25cqw dashed #ffffffb0}
+.sq svg{width:58%;height:58%;filter:drop-shadow(0 2px 0 #10243a)}
+.sq i{position:absolute;top:-1cqw;left:-.6cqw;font:900 1.25cqw/1 Nunito;background:#10243a;color:#fff;border-radius:1cqw;padding:.3cqw .6cqw;font-style:normal;text-shadow:none}
+.sq.big{width:12.5%;font-size:1.6cqw}
+.sq.hot{animation:pop .5s}
+@keyframes pop{50%{transform:translate(-50%,-50%) scale(1.3)}}
+.up{position:absolute;transform-style:preserve-3d;width:0;height:0}
+.up>*{position:absolute;bottom:0;transform-origin:50% 100%;transform:translateX(-50%) rotateX(-38deg)}
+.flag{width:9cqw}.palm{width:10cqw}
+#toks{position:absolute;inset:0;transform-style:preserve-3d}
+.tok{position:absolute;width:0;height:0;transform-style:preserve-3d;transition:left .22s,top .22s;z-index:5}
+.tok .shd{position:absolute;width:5cqw;height:2.4cqw;border-radius:50%;background:#0006;transform:translate(-50%,-50%)}
+.tok .pawn{position:absolute;bottom:0;width:7cqw;transform-origin:50% 100%;transform:translateX(-50%) rotateX(-38deg)}
+.tok.on .pawn{animation:jump 1s ease-in-out infinite}
+.tok.hop .pawn{animation:hop .24s ease-out}
+@keyframes jump{50%{transform:translateX(-50%) rotateX(-38deg) translateY(-22%)}}
+@keyframes hop{50%{transform:translateX(-50%) rotateX(-38deg) translateY(-45%) scaleY(1.05)}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:6px;color:#fff;font-weight:900;font-size:14px;text-shadow:0 1px 3px #0008}
+.legend span{display:flex;align-items:center;gap:6px;background:#0b2a4a66;border-radius:20px;padding:4px 10px 4px 4px}
+.legend em{width:24px;height:24px;border-radius:50%;border:2px solid #fff;display:inline-grid;place-items:center;font:11px 'Lilita One';color:#fff;font-style:normal;text-shadow:0 1px 0 #10243a}
+.legend em svg{width:15px;height:15px}
+</style>
+<main>
+<section>
+  <div class="stage"><div class="island"><div class="board" id="board"></div></div></div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<style>
+.panel{background:var(--card);border-radius:26px;padding:18px;box-shadow:0 10px 0 #00000030,0 20px 40px #0003;display:grid;gap:16px}
+.turn{border-radius:18px;padding:14px 16px;color:#fff;text-shadow:0 2px 0 #0004;background-image:linear-gradient(#ffffff30,transparent)}
+.turn small{display:block;font-weight:900;opacity:.95}
+.turn h2{font-size:clamp(28px,4vw,40px)}
+.dice{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.dice button{aspect-ratio:1;background:linear-gradient(#fff,#e4ecf3);border:3px solid #10243a;box-shadow:0 5px 0 #10243a;padding:4px}
+.dice button svg{width:100%;height:100%;display:block}
+.dice button:hover{background:var(--sun)}
+.q{font-weight:900;margin:0 0 8px}
+.vroll{width:100%;background:var(--acc);color:#fff;box-shadow:0 4px 0 #a5122a;margin-top:12px}
+.pl{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.pl li{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:8px 12px;font-weight:800}
+.pl li.on{outline:3px solid var(--sun)}
+.dot{width:26px;height:26px;border-radius:50%;border:3px solid #fff;flex:none;box-shadow:0 2px 0 #0003;display:inline-block;vertical-align:middle}
+.pl .pos{margin-left:auto;font-size:14px;opacity:.8;white-space:nowrap}
+.bar{height:6px;border-radius:6px;background:#0001;overflow:hidden;margin-top:4px}
+.bar b{display:block;height:100%}
+.pl .nm{flex:1;overflow:hidden}
+.pl .nm div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved{font-size:13px;opacity:.75;margin:0}
+</style>
+<aside class="panel">
+  <div class="turn" id="turn"><small>Turno de</small><h2>—</h2></div>
+  <div>
+    <p class="q">¿Qué número te ha salido en el dado?</p>
+    <div class="dice" id="dice"></div>
+    <button class="vroll" id="vroll">No tenemos dado: tirar aquí</button>
+  </div>
+  <div>
+    <p class="q">Clasificación</p>
+    <ul class="pl" id="plist"></ul>
+  </div>
+  <div class="sala" id="salaBox" hidden><p class="q">Sala online <b id="salaCode"></b></p><p id="salaNet"></p><p id="salaMine"></p></div>
+  <p class="saved">La partida se guarda sola: podéis cerrar y seguir otro día.</p>
+</aside>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:#06213acc;display:none;place-items:center;padding:16px;z-index:50;overflow:auto}
+.ov.show{display:grid}
+.mc{background:var(--card);border-radius:28px;max-width:640px;width:100%;padding:24px;box-shadow:0 14px 0 #00000040;text-align:center;animation:in .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes in{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.mc h2{font-size:clamp(30px,5vw,44px);margin:6px 0 10px}
+.mc h3{font-size:22px;margin:14px 0 6px;text-align:left}
+.mc p{margin:8px 0}
+.tag{display:inline-block;border-radius:30px;padding:4px 14px;font-weight:900;color:#10243a}
+.act{background:var(--soft);border-radius:18px;padding:14px;text-align:left;margin:14px 0}
+.act b{display:block;font-family:'Lilita One';font-weight:400;font-size:20px;margin:6px 0 2px}
+.act b:first-child{margin-top:0}
+.act .win{font-weight:900;color:var(--acc)}
+.act .aj{margin-top:8px;font-weight:800}
+.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.pill{font-size:13px;font-weight:900;border-radius:20px;padding:2px 10px;background:var(--sun);color:#10243a}
+.pill.c{background:#38d27b}.pill.q{background:#9fd8ff}.pill.s{background:#ffb3d1}.pill.r{background:#e4ecf3}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.go{background:var(--acc);color:#fff;box-shadow:0 4px 0 #a5122a}
+.ok{background:#2fbf71;color:#fff;box-shadow:0 4px 0 #1d8a50}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.chip{border:3px solid transparent;background:var(--soft)}
+.chip.sel{border-color:var(--ink);background:var(--sun);color:#10243a}
+.roul{font:clamp(26px,5vw,38px) 'Lilita One';min-height:1.3em;color:var(--acc)}
+.mode{font:clamp(18px,3vw,24px) 'Lilita One';color:#10243a;background:var(--sun);display:inline-block;padding:4px 16px;border-radius:30px;min-height:1.4em}
+.big-die{width:120px;height:120px;margin:10px auto;border-radius:26px;background:linear-gradient(#fff,#e4ecf3);border:4px solid #10243a;box-shadow:0 7px 0 #10243a;padding:8px}
+.big-die svg{width:100%;height:100%}
+.big-die.spin{animation:sp .14s infinite}
+@keyframes sp{25%{transform:rotate(14deg) translateY(-8px)}75%{transform:rotate(-14deg)}}
+.vs{font:44px 'Lilita One';color:var(--acc);margin:0 8px}
+.setup{text-align:left}
+.setup h2{text-align:center}
+.setup input[type=text]{font:16px Nunito;font-weight:800;border:2px solid #0002;border-radius:12px;padding:10px 12px;width:100%;background:var(--soft);color:var(--ink);min-height:44px}
+.setup .r{display:flex;gap:8px;align-items:center;margin:8px 0}
+.setup .r button{flex:none;min-width:44px;padding:0}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.modes{grid-template-columns:minmax(0,1fr)}}
+.modes button{text-align:left;display:block;border:3px solid transparent;padding:12px}
+.modes button span{display:block;font-weight:700;font-size:13px;opacity:.85;margin-top:4px}
+.modes button.sel,.ages button.sel{border-color:var(--ink);background:var(--sun);color:#10243a}
+.ages{display:flex;gap:8px;flex-wrap:wrap}
+.ages button{border:3px solid transparent;flex:1}
+.tg{display:flex;align-items:center;gap:10px;font-weight:800;margin:6px 0;min-height:44px;cursor:pointer}
+.tg input{width:24px;height:24px;accent-color:var(--acc);flex:none}
+.note{font-size:13px;opacity:.8}
+.kit{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:15px}
+.safe{background:#fff3c4;color:#10243a;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;text-align:left}
+.cat{text-align:left;max-height:60vh;overflow:auto;display:grid;gap:8px;padding-right:4px}
+.cat details{background:var(--soft);border-radius:14px;padding:8px 12px}
+.cat summary{font-weight:900;cursor:pointer;min-height:32px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cat summary .pill{font-size:12px}
+.rng{width:100%;accent-color:var(--acc);min-height:44px}
+.spk{background:#2f7df6;color:#fff;box-shadow:0 4px 0 #1a4fae}
+.modes.w2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){.modes.w2{grid-template-columns:minmax(0,1fr)}}
+.big-code{font:clamp(44px,10vw,64px) 'Lilita One',sans-serif;letter-spacing:.12em;color:var(--acc);text-align:center;margin:6px 0}
+.warn{color:var(--acc);font-weight:900}
+.sala{background:var(--soft);border-radius:16px;padding:10px 14px;font-size:14px;font-weight:700}.sala p{margin:2px 0}.sala .q{font-size:16px}.sala b{font-family:'Lilita One';font-weight:400;font-size:22px;letter-spacing:.08em;color:var(--acc)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,40px);opacity:0;background:#10243a;color:#fff;font-weight:900;padding:12px 20px;border-radius:30px;z-index:70;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+</style>
+<div class="ov" id="ov"><div class="mc" id="mc"></div></div>
+<canvas id="cf"></canvas>
+<script src="peerjs.min.js"></script>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ---------- Catálogo de minijuegos (modo x edad) ---------- */
+const MGD={"m1a1":[{"n":"Pon cara de emoji","d":"Sale un emoji (feliz, sorpresa, triste, enfadado) y el niño enciende la cámara e imita su cara.","w":"La cámara detecta el gesto y el emoji \"choca los cinco\".","f":"s"},{"n":"Sopla las velas","d":"Aparece una tarta; el micrófono detecta el soplido y apaga las velas.","w":"Apagar todas las velas.","f":"qs"},{"n":"La pluma voladora","d":"Soplando, la pluma sube por la pantalla hasta el nido.","w":"La pluma llega al nido.","f":"s"},{"n":"¿Quién hace este ruido?","d":"Suena un animal y el niño toca su dibujo entre dos opciones.","w":"Acertar 5 animales (sin fallos que penalicen).","f":"s"},{"n":"Habla como el animal","d":"Sale un animal y el niño hace su sonido al micrófono.","w":"El animal baila al oír cualquier sonido parecido.","f":"s"},{"n":"Explota burbujas","d":"Burbujas lentas flotan; se explotan con un toque.","w":"Explotar 10 burbujas.","f":"qs"},{"n":"Cucú-tras","d":"El niño se tapa la cara ante la cámara y se destapa; el personaje se esconde y aparece a la vez.","w":"Hacer reír al personaje 3 veces.","f":"s"},{"n":"¡Todo rojo!","d":"Una escena con objetos; hay que tocar todos los de un color.","w":"Encontrar todos los objetos del color.","f":"s"},{"n":"La rana guiñadora","d":"Cada guiño o parpadeo largo hace saltar a la rana de nenúfar en nenúfar.","w":"La rana cruza el estanque.","f":"qs"},{"n":"La ballena glotona","d":"Abrir la boca ante la cámara hace que la ballena coma peces.","w":"La ballena come 10 peces.","f":"s"},{"n":"La flor que canta","d":"Mantener un \"aaaa\" con la voz hace crecer una flor.","w":"La flor florece del todo.","f":"s"},{"n":"El espejo mágico","d":"El personaje hace un gesto lento (cejas arriba, lengua fuera, mejillas hinchadas) y el niño lo copia.","w":"Copiar 5 gestos.","f":"s"},{"n":"Colorea tocando","d":"Un dibujo en blanco se colorea tocando cada zona; no se puede fallar.","w":"Dibujo completo con animación final.","f":"qs"},{"n":"Parejitas","d":"Memoria con 4 cartas (2 parejas de animales).","w":"Encontrar las parejas.","f":"s"},{"n":"¿Dónde está Ronald?","d":"El personaje se esconde detrás de un árbol, una caja o una nube; el niño toca dónde está.","w":"Encontrarlo 5 veces.","f":"s"},{"n":"Sí o no con la cabeza","d":"Sale una imagen absurda (\"¿el pez vuela?\") y el niño asiente o niega con la cabeza.","w":"Responder 5 preguntas.","f":"s"},{"n":"Cuenta con los dedos","d":"Salen pelotas; el niño muestra tantos dedos a la cámara (o toca tantas veces).","w":"Acertar 3 cuentas.","f":"s"},{"n":"Cada uno a su sombra","d":"Arrastrar cada animal a su sombra.","w":"Todas las sombras ocupadas.","f":"s"},{"n":"Tambor eco","d":"El tambor toca 2 golpes y el niño los repite tocando la pantalla.","w":"Repetir 4 ritmos.","f":"s"},{"n":"A dormir, osito","d":"Cerrar los ojos 5 segundos ante la cámara hace dormir al osito con una nana.","w":"El osito se duerme.","f":"qs"},{"n":"Notas de colores","d":"Cada color suena distinto; repetir una secuencia de 2 colores.","w":"Repetir 3 secuencias.","f":"s"},{"n":"Viste al muñeco","d":"Sale sol o lluvia y el niño arrastra la ropa adecuada.","w":"Muñeco listo para salir.","f":"s"},{"n":"Hola, adiós","d":"El niño saluda con la mano a la cámara y cada animal responde.","w":"Saludar a 5 animales.","f":"qs"},{"n":"Ojos de búho","d":"Abrir mucho los ojos enciende estrellas en el cielo.","w":"Cielo lleno de estrellas.","f":"s"},{"n":"Riega el jardín","d":"Tocar nubes para que llueva sobre las plantas.","w":"Todas las plantas crecen.","f":"qs"},{"n":"El grito de la selva","d":"El niño hace el sonido de un animal y la familia, por videollamada, toca cuál es.","w":"Que la familia acierte.","f":"cs"},{"n":"Puzle de 3 piezas","d":"Arrastrar 3 piezas grandes a su sitio.","w":"Puzle completo.","f":"s"},{"n":"El sol triste","d":"El sol está triste; el niño sonríe a la cámara y sale el arcoíris.","w":"Aparece el arcoíris.","f":"qs"},{"n":"Recoge los juguetes","d":"Arrastrar juguetes a la caja.","w":"Habitación recogida.","f":"s"},{"n":"Pececitos","d":"Una voz dice un color y el niño toca el pez de ese color.","w":"Pescar 5 peces.","f":"s"},{"n":"Conduce con la cabeza","d":"Inclinar la cabeza a izquierda o derecha mueve un coche lento por la carretera.","w":"Llegar a casa.","f":"s"},{"n":"El cuento que eliges","d":"Un cuento narrado; en cada página el niño toca uno de dos dibujos para decidir qué pasa.","w":"Llegar al final del cuento (todos los finales son felices).","f":"qs"}],"m1a2":[{"n":"Emoji Express","d":"Salen emojis cada vez más rápido y hay que imitar cada uno ante la cámara antes de que cambie.","w":"Imitar 10 seguidos."},{"n":"Descubre al director","d":"Por videollamada, uno dirige en secreto gestos de cara que todos copian; el que estaba \"fuera\" adivina quién dirige.","w":"Adivinarlo en 3 intentos (o el director aguanta sin ser descubierto)."},{"n":"Ronald dice","d":"Simón dice con la cara: \"Ronald dice: saca la lengua\". Si no dice \"Ronald dice\", no se hace.","w":"Aguantar 10 órdenes sin caer."},{"n":"Dibuja y adivina","d":"Uno dibuja con el dedo en pantalla, los demás adivinan por voz.","w":"Acertar antes de 60 segundos.","f":"c"},{"n":"Sonidos con letra","d":"La app hace un sonido (\"sss\" de serpiente) y el niño dice una palabra que empiece igual.","w":"5 palabras correctas."},{"n":"Veo veo de cerca","d":"Enseñar a la cámara algo que tenga cerca del color que se pide, sin levantarse.","w":"Encontrar 5 colores."},{"n":"El cartero trae carta","d":"\"El cartero trae carta para quien lleve algo azul\": si es verdad, se pulsa el buzón.","w":"Ganan puntos todos los que respondan con sinceridad."},{"n":"Caras congeladas","d":"Suena música y se ponen caras graciosas; cuando para, hay que quedarse quieto (lo detecta la cámara).","w":"Quedar quieto 5 rondas."},{"n":"Memoria creciente","d":"Memoria que empieza en 6 cartas y sube hasta 12.","w":"Completar el nivel."},{"n":"Karaoke animal","d":"En una canción, el estribillo se canta con voz de animal.","w":"La barra de voz llena."},{"n":"¿Qué falta aquí?","d":"Se ve una escena, desaparece un objeto y hay que tocar dónde estaba.","w":"Acertar 5 escenas."},{"n":"Las 5 diferencias","d":"Dos dibujos casi iguales; tocar las diferencias.","w":"Encontrar las 5.","f":"q"},{"n":"Cuento en cadena","d":"Cada jugador de la videollamada añade una frase a la historia, con una imagen como pista.","w":"Llegar a un final todos juntos.","f":"c"},{"n":"Ritmo de guiños","d":"Ritmo de palmas adaptado: tocar la pantalla o guiñar al ritmo de la canción.","w":"Seguir el ritmo 30 segundos."},{"n":"Cocina loca","d":"Arrastrar los ingredientes de una receta dibujada a la olla.","w":"Plato completo."},{"n":"Trabalenguas fácil","d":"Decir un trabalenguas corto; el micrófono lo reconoce.","w":"Decirlo sin trabarse."},{"n":"¿Qué suena en casa?","d":"Sonidos cotidianos (timbre, grifo, aspiradora); elegir el dibujo.","w":"Acertar 6 sonidos.","f":"q"},{"n":"¿Cómo me siento?","d":"Uno pone cara de una emoción y los demás eligen el emoji.","w":"Que todos acierten.","f":"c"},{"n":"Pesca con la cabeza","d":"Mover la cabeza guía la caña; abrir la boca la recoge.","w":"Pescar 8 peces."},{"n":"Globo de voz","d":"Mantener un \"aaa\" infla un globo; si se grita mucho, explota.","w":"Inflarlo sin explotarlo."},{"n":"Galería de muecas","d":"Foto con filtro gracioso; la familia vota la más divertida.","w":"Todas reciben un premio; la más votada, medalla.","f":"c"},{"n":"Pelota imaginaria","d":"Por videollamada se \"lanza\" una pelota diciendo el nombre del otro; la app la dibuja y el que la recibe hace un gesto.","w":"Pasarla por todos sin que se \"caiga\".","f":"c"},{"n":"Bingo de dibujos","d":"Salen dibujos en vez de números; tocar los de tu cartón.","w":"Completar línea o cartón."},{"n":"Laberinto de cabeza","d":"Inclinar la cabeza mueve una bolita por el laberinto.","w":"Llegar a la salida."},{"n":"Tres en raya contra Ronald","d":"Tres en raya por toques contra la app, o en equipo con la familia.","w":"Ganar o empatar.","f":"c"},{"n":"Adivina quién soy","d":"La app da pistas de voz de un animal u objeto.","w":"Adivinar con menos pistas."},{"n":"El detective de galletas","d":"Una escena con pistas; tocar objetos para descubrir quién se comió las galletas.","w":"Resolver el caso."},{"n":"Ordena la historia","d":"4 viñetas desordenadas; arrastrarlas en orden.","w":"Historia correcta.","f":"q"},{"n":"Respira con el globo","d":"Respiración guiada: el globo crece al inspirar y baja al soltar.","w":"5 respiraciones completas.","f":"q"},{"n":"Sombras con la mano","d":"Hacer formas de animal con la mano ante la cámara; la app adivina.","w":"La app adivina 3 animales."},{"n":"Crea tu monstruo","d":"Elegir ojos, boca y cuerpo, y luego ponerle voz.","w":"Presentar el monstruo a la familia.","f":"q"},{"n":"Música de las caras","d":"Cada gesto (boca, cejas, guiño) toca una nota; repetir la melodía.","w":"Melodía completa."},{"n":"Pon cara de emoji","d":"Sale un emoji (feliz, sorpresa, triste, enfadado) y el niño enciende la cámara e imita su cara.","w":"La cámara detecta el gesto y el emoji \"choca los cinco\".","f":"s","aj":"Emojis más difíciles (guiño, lengua fuera, \"sospecha\")."},{"n":"La pluma voladora","d":"Soplando, la pluma sube por la pantalla hasta el nido.","w":"La pluma llega al nido.","f":"s","aj":"Obstáculos y viento en contra."},{"n":"La ballena glotona","d":"Abrir la boca ante la cámara hace que la ballena coma peces.","w":"La ballena come 10 peces.","f":"s","aj":"Peces malos que no se deben comer."},{"n":"Conduce con la cabeza","d":"Inclinar la cabeza a izquierda o derecha mueve un coche lento por la carretera.","w":"Llegar a casa.","f":"s","aj":"Más curvas y monedas que recoger."},{"n":"El grito de la selva","d":"El niño hace el sonido de un animal y la familia, por videollamada, toca cuál es.","w":"Que la familia acierte.","f":"cs","aj":"Animales menos conocidos."},{"n":"El cuento que eliges","d":"Un cuento narrado; en cada página el niño toca uno de dos dibujos para decidir qué pasa.","w":"Llegar al final del cuento (todos los finales son felices).","f":"qs","aj":"Tres opciones y finales distintos."}],"m1a3":[{"n":"Emoji Combo","d":"Salen secuencias de 3 emojis y hay que imitarlas en orden, cronometrado.","w":"Mejor tiempo de la partida."},{"n":"Trivial Ronald","d":"Preguntas de cultura, cine y deporte; se responde por voz o toque, en equipos familiares.","w":"Más respuestas correctas.","f":"c"},{"n":"Pictionary online","d":"Uno dibuja una palabra en pantalla; el resto adivina por voz.","w":"Adivinar antes de 45 segundos."},{"n":"Mímica de cara","d":"Representar una película o personaje solo con cara y manos por videollamada.","w":"Que la acierten en 1 minuto."},{"n":"Palabras encadenadas","d":"Cada palabra empieza por la última sílaba de la anterior, por voz.","w":"No quedarse en blanco en 5 segundos."},{"n":"Ahorcado en equipo","d":"Ahorcado por voz donde toda la familia propone letras.","w":"Adivinar la palabra antes de completar el dibujo.","f":"c"},{"n":"El nombre kilométrico","d":"Cada uno dice su nombre y algo que le gusta, repitiendo lo de todos los anteriores.","w":"Repetir la cadena completa.","f":"c"},{"n":"¿Quién es quién?","d":"Preguntas de sí o no que se responden asintiendo o negando con la cabeza.","w":"Adivinar el personaje con menos preguntas."},{"n":"Escape room de habitación","d":"Acertijos y candados digitales para salir de una sala virtual.","w":"Escapar antes del tiempo.","f":"c"},{"n":"Agentes secretos","d":"Recibir un mensaje en código (símbolos o emojis) y descifrarlo.","w":"Descifrar la misión."},{"n":"Stop por voz","d":"Sale una letra y una categoría; decir una palabra antes del temporizador.","w":"Más palabras válidas."},{"n":"Historia a tres voces","d":"Contar una historia por turnos que debe incluir 3 palabras sorpresa.","w":"Usar las 3 palabras con sentido.","f":"c"},{"n":"Ojo de halcón","d":"Ver una foto 10 segundos y responder preguntas de detalle.","w":"4 de 5 aciertos.","f":"q"},{"n":"Sudoku de símbolos","d":"Sudoku 4x4 o 6x6 con emojis en lugar de números.","w":"Completarlo.","f":"q"},{"n":"Doblaje loco","d":"Poner voz a una escena muda de dibujos animados.","w":"La familia vota el mejor doblaje."},{"n":"Cara de póker","d":"Mantener la cara seria mientras salen chistes y vídeos; la cámara detecta la sonrisa.","w":"Aguantar más que el resto."},{"n":"¿Verdad o mito?","d":"Datos curiosos de ciencia y animales; responder verdad o mito.","w":"Más aciertos."},{"n":"Tararea y adivina","d":"Uno tararea una canción y los demás la adivinan.","w":"Acertar en 30 segundos."},{"n":"Dos verdades y una mentira","d":"Cada uno cuenta 3 cosas de sí mismo y los demás votan la falsa.","w":"Engañar a más gente o acertar más."},{"n":"Rumbo a lo desconocido","d":"Aventura narrada en la que el grupo vota qué camino tomar.","w":"Llegar al tesoro.","f":"c"},{"n":"¿Dónde está este sitio?","d":"Sale la foto de un lugar del mundo y hay que situarlo en el mapa.","w":"Quedar más cerca.","f":"q"},{"n":"Morse de guiños","d":"Enviar una palabra corta en código Morse con guiños largos y cortos.","w":"El compañero la descifra.","f":"c"},{"n":"Simón de sonidos","d":"Repetir secuencias de sonidos cada vez más largas.","w":"Récord de longitud."},{"n":"Completa el refrán","d":"Sale medio refrán y se completa por voz.","w":"Más refranes completos."},{"n":"Emojipelícula","d":"Adivinar películas o canciones contadas con emojis.","w":"Más aciertos."},{"n":"Desfile de avatares","d":"Diseñar un avatar sobre un tema (\"superhéroe del hospital\") y desfilar.","w":"Votación con premio para todos."},{"n":"Cálculo contra el reloj","d":"Operaciones rápidas en equipo contra un robot.","w":"Ganar al robot.","f":"c"},{"n":"El abogado de lo absurdo","d":"Defender por voz durante 30 segundos una idea absurda (\"los lunes deberían ser domingo\").","w":"El grupo vota el mejor discurso."},{"n":"El faro","d":"Respirar al ritmo de la luz de un faro para guiar barcos a puerto.","w":"Todos los barcos en puerto.","f":"q"},{"n":"Detective de emociones","d":"Ver una escena corta y adivinar qué siente cada personaje.","w":"Más aciertos.","f":"q"},{"n":"Banda virtual","d":"Cada jugador toca un instrumento con toques y juntos suenan una canción.","w":"Canción completa sin desfase.","f":"c"},{"n":"Meme amable","d":"Poner texto a una imagen de Ronald; el grupo vota.","w":"El que más risas saque."},{"n":"Descubre al director","d":"Por videollamada, uno dirige en secreto gestos de cara que todos copian; el que estaba \"fuera\" adivina quién dirige.","w":"Adivinarlo en 3 intentos (o el director aguanta sin ser descubierto).","aj":"Gestos más sutiles y cambio de gesto cada 5 segundos."},{"n":"El cartero trae carta","d":"\"El cartero trae carta para quien lleve algo azul\": si es verdad, se pulsa el buzón.","w":"Ganan puntos todos los que respondan con sinceridad.","aj":"Preguntas sobre gustos y experiencias, para conocerse."},{"n":"Caras congeladas","d":"Suena música y se ponen caras graciosas; cuando para, hay que quedarse quieto (lo detecta la cámara).","w":"Quedar quieto 5 rondas.","aj":"Poses de cara y manos combinadas."},{"n":"Pelota imaginaria","d":"Por videollamada se \"lanza\" una pelota diciendo el nombre del otro; la app la dibuja y el que la recibe hace un gesto.","w":"Pasarla por todos sin que se \"caiga\".","f":"c","aj":"La pelota cambia (pesada, caliente, pegajosa) y hay que actuarlo."},{"n":"Crea tu monstruo","d":"Elegir ojos, boca y cuerpo, y luego ponerle voz.","w":"Presentar el monstruo a la familia.","f":"q","aj":"Inventar su historia y poderes."},{"n":"Cuento en cadena","d":"Cada jugador de la videollamada añade una frase a la historia, con una imagen como pista.","w":"Llegar a un final todos juntos.","f":"c","aj":"Con un género obligatorio (terror suave, misterio)."}],"m2a1":[{"n":"Baila y congela","d":"Suena música y todos bailan en su sitio; cuando para, estatuas.","w":"Todos quietos: estrella para el grupo.","f":"cs"},{"n":"Muévete como el animal","d":"Sale un animal y todos se mueven como él en su sitio (rana salta, serpiente se arrastra en el sitio).","w":"Completar 5 animales.","f":"s"},{"n":"El semáforo","d":"Verde: moverse; amarillo: despacio; rojo: quietos.","w":"Aguantar 1 minuto sin moverse en rojo.","f":"s"},{"n":"Toca tu nariz","d":"La voz nombra una parte del cuerpo y cada uno se toca la suya.","w":"Acertar 8 partes.","f":"s"},{"n":"Saludos sin tocar","d":"Sale un dibujo de saludo (agitar la mano, beso al aire, chocar los cinco al aire, codo al aire) y todos lo hacen hacia el compañero.","w":"Saludar a todos los del grupo.","f":"s"},{"n":"Pompas gigantes","d":"Burbujas en la pantalla grande que se explotan dando palmadas al aire (lo detecta la cámara).","w":"Explotar 20 entre todos.","f":"cs"},{"n":"Espejo a distancia","d":"Por parejas a 2 metros, uno hace gestos lentos y el otro los copia.","w":"Copiar 5 gestos.","f":"s"},{"n":"Grande y pequeño","d":"Sonido grave: hacerse grande; agudo: hacerse una bolita.","w":"Acertar 6 cambios.","f":"s"},{"n":"Sigue al líder","d":"La pantalla elige un líder que hace un gesto y todos lo copian; luego cambia.","w":"Que todos hayan sido líder.","f":"cs"},{"n":"Palmas con ritmo","d":"Palmas propias siguiendo un ritmo que muestra la pantalla.","w":"Seguir el ritmo hasta el final.","f":"s"},{"n":"El tren sin vagones","d":"En fila a distancia, cada uno hace de vagón y sigue el camino dibujado en pantalla haciendo \"chu-chu\" en su sitio.","w":"Llegar a la estación.","f":"cs"},{"n":"Osos dormilones","d":"Todos se hacen los dormidos; la pantalla muestra al oso que vigila.","w":"Quedarse quieto hasta que suena el despertador.","f":"qs"},{"n":"¿Dónde está el peluche?","d":"El adulto esconde su propio peluche en la sala; los niños lo buscan con la mirada y lo señalan desde su sitio.","w":"Señalarlo primero o todos juntos.","f":"s"},{"n":"Cuenta saltos","d":"La pantalla dice un número con puntos y todos saltan esas veces.","w":"Acertar 5 números.","f":"s"},{"n":"Pesca al aire","d":"Peces en la pantalla; se \"pescan\" con un gesto de brazo.","w":"Pescar 10 entre todos.","f":"cs"},{"n":"¿Quién habla?","d":"Suenan voces grabadas de los padres y los niños señalan a quién es.","w":"Acertar 3 voces.","f":"s"},{"n":"Viento y hojas","d":"Viento suave: moverse despacio como hojas; viento fuerte: girar en el sitio.","w":"Seguir todos los vientos.","f":"s"},{"n":"Foto de caras","d":"Sale un emoji y todos ponen esa cara; se hace foto de grupo.","w":"Álbum de caras completo.","f":"cs"},{"n":"Mi nombre y mi gesto","d":"Cada niño dice su nombre con un gesto y todos lo repiten.","w":"Que todos hayan presentado su gesto.","f":"c"},{"n":"Tormenta con el cuerpo","d":"Lluvia: dedos en las piernas; trueno: pies; viento: soplar.","w":"Hacer la tormenta completa.","f":"cs"},{"n":"Colores que mueven","d":"Rojo: saltar; azul: agacharse; verde: girar.","w":"Acertar 8 colores.","f":"s"},{"n":"Mariposas a su flor","d":"Todos aletean y vuelan a la marca del suelo de su color.","w":"Todas las mariposas en su flor.","f":"s"},{"n":"Cucú-tras en grupo","d":"La pantalla dice \"escondidos\" y todos se tapan la cara; \"¡tras!\" y aparecen.","w":"Aparecer todos a la vez.","f":"cs"},{"n":"Orquesta invisible","d":"Cada niño toca un instrumento imaginario cuando sale su dibujo.","w":"Canción completa.","f":"cs"},{"n":"El robot lento","d":"Moverse como robot a cámara lenta siguiendo la voz.","w":"Llegar a la meta sin correr.","f":"qs"},{"n":"Respira con la estrella","d":"La estrella crece y encoge; todos respiran con ella.","w":"5 respiraciones juntos.","f":"qs"},{"n":"¿De dónde viene el sonido?","d":"El adulto mueve un altavoz por la sala y los niños señalan de dónde viene.","w":"Acertar 5 veces.","f":"s"},{"n":"Yoga de animales","d":"Posturas sencillas de animal (gato, árbol, perro) imitando la pantalla.","w":"Mantener 5 posturas.","f":"qs"},{"n":"Arriba y abajo","d":"Globo en la pantalla: brazos arriba lo hacen subir, abajo lo hacen bajar.","w":"El globo llega a la nube.","f":"cs"},{"n":"La canción de los gestos","d":"Canción con gestos (cabeza, manos, pies) que se aceleran poco a poco.","w":"Seguir hasta el final.","f":"s"},{"n":"¿Quién falta?","d":"Todos se tapan los ojos, uno se esconde en su sitio tras una silla y el resto adivina quién falta.","w":"Adivinar quién es.","f":"s"},{"n":"Fiesta de despedida","d":"Baile final con gestos que propone cada niño por turnos.","w":"Todos bailan el gesto de todos.","f":"cs"}],"m2a2":[{"n":"Estatuas con pose","d":"Música; al parar, la pantalla enseña una pose y todos la copian quietos.","w":"Copiar la pose sin moverse."},{"n":"Ronald dice (cuerpo)","d":"Simón dice con todo el cuerpo, órdenes desde la pantalla.","w":"Aguantar 15 órdenes."},{"n":"Mímica por equipos","d":"La pantalla enseña una palabra a uno (sin que la vean los demás) y la representa.","w":"Que su equipo acierte en 1 minuto."},{"n":"El cartero cambia de sitio","d":"\"El cartero trae carta para quien tenga hermanos\": esos cambian a otra marca libre del suelo, sin correr.","w":"Quien no encuentra marca dice la siguiente carta (nadie se elimina)."},{"n":"Tierra, agua, aire","d":"La pantalla dice un elemento y todos saltan a la zona correcta de su sitio (delante, detrás, brazos arriba).","w":"No equivocarse en 10 rondas."},{"n":"Ardilla a su cueva","d":"Cada niño tiene su cueva marcada; al oír \"¡cambio!\" todas las ardillas van a otra cueva libre por turnos.","w":"Llegar a una cueva libre."},{"n":"Pedro llama a Pablo","d":"Ritmo de palmas propio en el que cada uno llama a otro por su nombre.","w":"No perder el ritmo."},{"n":"Al loro","d":"Cuando la pantalla dice la palabra clave, todos hacen el gesto acordado.","w":"No fallar en 10 palabras."},{"n":"Me pica","d":"\"Soy Lucía y me pica la oreja\": cada uno se rasca a sí mismo y repite lo de los anteriores.","w":"Repetir la cadena completa.","f":"c"},{"n":"Descubre al director","d":"Un niño sale, otro dirige gestos que todos copian; el que vuelve adivina quién dirige.","w":"Adivinar en 3 intentos."},{"n":"El gesto viajero","d":"Teléfono roto con gestos: cada uno ve el gesto del anterior y lo pasa al siguiente a distancia.","w":"Que llegue igual al final.","f":"c"},{"n":"Bingo en pantalla","d":"Cada niño tiene su cartón en su tablet o en papel propio; la pantalla canta.","w":"Completar línea o bingo."},{"n":"Verdadero o falso moviéndose","d":"Afirmación en pantalla: verdad, paso a la derecha; falso, a la izquierda.","w":"Más aciertos."},{"n":"Sí o no con los brazos","d":"Preguntas rápidas: brazos arriba sí, cruzados no.","w":"Más aciertos.","f":"q"},{"n":"Karaoke con aplausómetro","d":"Cantan por grupos y la pantalla mide los aplausos al aire del resto.","w":"Llenar el aplausómetro.","f":"c"},{"n":"Carrera de caracoles","d":"Avanzar hacia la meta lo más despacio posible sin pararse.","w":"Gana el último en llegar.","f":"q"},{"n":"Familias de animales","d":"Cada niño recibe un animal en secreto y, con la luz suave, busca a su familia solo por el sonido; al encontrarla, levantan la mano.","w":"Todas las familias reunidas.","f":"c"},{"n":"Pelota imaginaria","d":"Lanzar una pelota invisible diciendo el nombre del otro; la pelota cambia de tamaño y peso.","w":"Pasarla por todos sin \"caerse\".","f":"c"},{"n":"Escultor a distancia","d":"Uno da instrucciones de voz y el otro forma la estatua que sale en pantalla.","w":"Que la estatua se parezca.","f":"c"},{"n":"Control remoto","d":"Uno tiene un mando imaginario: pausa, rebobinar, cámara lenta; los demás obedecen.","w":"Seguir todas las órdenes."},{"n":"Busca el rincón","d":"La pantalla muestra una foto de un detalle de la sala; los niños lo señalan desde su sitio.","w":"Encontrarlo primero."},{"n":"Cuento motor","d":"Se narra una historia y todos hacen las acciones (nadar, escalar, remar).","w":"Llegar al final del cuento.","f":"c"},{"n":"La oca humana","d":"Casillas marcadas en el suelo con cinta; la pantalla es el dado y cada casilla trae un reto.","w":"Llegar a la meta."},{"n":"Emoji gigante","d":"Todo el grupo forma con sus cuerpos, separados, la forma de un emoji; foto desde arriba.","w":"Que la app lo reconozca.","f":"c"},{"n":"Esquiva el láser","d":"Líneas de luz en pantalla; la cámara ve si el cuerpo las esquiva agachándose o inclinándose.","w":"Esquivar 10 rayos."},{"n":"Diana al aire","d":"Lanzar una bola imaginaria con un gesto hacia la diana en pantalla.","w":"Más puntos."},{"n":"El aliento del dragón","d":"Respiraciones de dragón (suave, fuerte, fuego) siguiendo la pantalla.","w":"5 respiraciones.","f":"q"},{"n":"Relevos de mímica","d":"Equipos en fila a distancia; cada uno representa un animal hasta que su equipo acierta.","w":"El equipo que termina antes."},{"n":"Robot programado","d":"Uno es el robot; los demás le dan órdenes con flechas en pantalla para llegar a la meta.","w":"El robot llega sin chocar.","f":"c"},{"n":"Qué hay en mi espalda","d":"La pantalla enseña a todos una palabra menos a uno, que hace preguntas de sí o no.","w":"Adivinarla en 10 preguntas."},{"n":"Ritmo en cadena","d":"Cada niño añade un sonido con el cuerpo a la canción común.","w":"Canción completa.","f":"c"},{"n":"Yoga en parejas sin tocarse","d":"Posturas en espejo con un compañero a distancia.","w":"Mantener 5 posturas juntos.","f":"cq"},{"n":"Sigue al líder","d":"La pantalla elige un líder que hace un gesto y todos lo copian; luego cambia.","w":"Que todos hayan sido líder.","f":"cs","aj":"El líder encadena 3 gestos seguidos."},{"n":"El semáforo","d":"Verde: moverse; amarillo: despacio; rojo: quietos.","w":"Aguantar 1 minuto sin moverse en rojo.","f":"s","aj":"Se añaden colores con acciones nuevas."},{"n":"Colores que mueven","d":"Rojo: saltar; azul: agacharse; verde: girar.","w":"Acertar 8 colores.","f":"s","aj":"Combinaciones de dos colores a la vez."},{"n":"Espejo a distancia","d":"Por parejas a 2 metros, uno hace gestos lentos y el otro los copia.","w":"Copiar 5 gestos.","f":"s","aj":"Gestos más rápidos y con todo el cuerpo."},{"n":"¿Quién falta?","d":"Todos se tapan los ojos, uno se esconde en su sitio tras una silla y el resto adivina quién falta.","w":"Adivinar quién es.","f":"s","aj":"Dos niños se esconden a la vez."},{"n":"Yoga de animales","d":"Posturas sencillas de animal (gato, árbol, perro) imitando la pantalla.","w":"Mantener 5 posturas.","f":"qs","aj":"Posturas más largas y animales nuevos."}],"m2a3":[{"n":"Mímica de películas","d":"Equipos; la pantalla da el título al mímico y cronometra.","w":"Más títulos acertados."},{"n":"Pictionary proyectado","d":"Cada uno dibuja en su propia tablet y el dibujo se ve en la pantalla grande.","w":"Que su equipo acierte antes."},{"n":"Concurso con pulsador","d":"Trivial en el que cada uno responde desde su propio móvil o tablet.","w":"Más puntos por equipo.","f":"c"},{"n":"Dos verdades y una mentira","d":"Cada uno cuenta 3 cosas y los demás votan en su móvil cuál es falsa.","w":"Engañar a más gente."},{"n":"El guiño misterioso","d":"La app asigna en secreto un \"guiñador\" que elimina con un guiño; los demás buscan quién es.","w":"Descubrirlo antes de quedarse solos."},{"n":"Agentes secretos","d":"Cada uno recibe una misión secreta en su móvil (hacer que alguien diga \"plátano\") y la cumple sin ser descubierto.","w":"Cumplir la misión sin que te pillen."},{"n":"Palabra prohibida","d":"Describir una palabra sin decir las 4 palabras prohibidas que salen en pantalla.","w":"Que tu equipo acierte."},{"n":"¿Quién soy? en la frente","d":"Cada uno sostiene su móvil en la frente con un personaje y hace preguntas.","w":"Adivinar en 1 minuto."},{"n":"Escape room de sala","d":"Pistas digitales escondidas por la sala; solo se señalan y se fotografían, no se tocan.","w":"Abrir el último candado.","f":"c"},{"n":"El abogado","d":"Por parejas, defender dos posturas absurdas; el grupo vota en el móvil.","w":"Ganar el debate."},{"n":"Historia con dados","d":"La pantalla tira dados de imágenes y cada uno continúa la historia.","w":"Historia con final que encaje.","f":"c"},{"n":"Pedro llama a Pablo pro","d":"Ritmo más rápido con nombres y gestos.","w":"No perder el ritmo."},{"n":"Coreografía viral","d":"Aprender un baile de moda adaptado a hacerlo en el sitio; la cámara puntúa.","w":"Mejor puntuación de grupo.","f":"c"},{"n":"Show de talentos","d":"Cada uno muestra algo (chiste, truco, canción); votación en el móvil.","w":"Todos reciben premio por categoría."},{"n":"Aldea y lobos","d":"Roles secretos en el móvil; por turnos se debate quién es el lobo.","w":"Descubrir a los lobos o sobrevivir."},{"n":"¿Qué prefieres?","d":"La pantalla da dos opciones (playa o montaña) y cada uno se coloca en un lado de su sitio.","w":"No hay ganador: sirve para conocerse.","f":"c"},{"n":"Charada de emociones","d":"Representar una emoción compleja (orgullo, nervios) sin hablar.","w":"Que la acierten."},{"n":"Dibujo a ciegas","d":"Uno describe una imagen y otro la dibuja en su tablet sin verla.","w":"Mayor parecido.","f":"c"},{"n":"Gincana sin contacto","d":"Circuito de 6 retos (equilibrio, memoria, mímica, ritmo) que marca la pantalla.","w":"Completar el circuito en equipo.","f":"c"},{"n":"Muecas con ranking","d":"La cámara puntúa muecas pedidas (sorpresa máxima, cara de pirata).","w":"Mejor puntuación."},{"n":"El impostor de palabras","d":"Todos reciben la misma palabra en su móvil menos uno; cada uno dice una pista.","w":"Descubrir al impostor o que él adivine la palabra."},{"n":"Foto-reto","d":"Hacer fotos de cosas de la sala que cumplan pistas (\"algo redondo y azul\"), sin tocar nada.","w":"Completar la lista primero."},{"n":"Reto de yoga","d":"Posturas cada vez más difíciles; mantenerlas mientras corre el tiempo.","w":"Mantener más tiempo como grupo.","f":"cq"},{"n":"Percusión corporal","d":"Ritmos con palmas, pies y pecho cada vez más complejos.","w":"Seguir el ritmo completo."},{"n":"¿Quién de nosotros?","d":"Preguntas sobre los jugadores (\"¿quién ha ido a la nieve?\"); se vota en el móvil.","w":"Más aciertos."},{"n":"Mímica en cadena","d":"Uno ve un vídeo corto y lo representa al siguiente; al final se compara.","w":"Que el último se parezca.","f":"c"},{"n":"El ascensor de emociones","d":"Cada planta es una emoción; cada uno se coloca y cuenta un momento (opcional).","w":"No hay ganador: ronda de cierre.","f":"q"},{"n":"Palabras con ritmo","d":"Palabras encadenadas al ritmo de una base musical.","w":"No romper la cadena."},{"n":"Cifras y letras","d":"Pantalla con letras o números; formar la palabra más larga o llegar al número.","w":"Más puntos."},{"n":"El gesto paranoico","d":"En círculo a distancia, uno hace un gesto secreto a otro y el grupo intenta pillarlo.","w":"Hacerlo sin ser visto."},{"n":"Esto me recuerda","d":"Uno dice algo y el siguiente dice lo que le recuerda, encadenando.","w":"Volver a la palabra inicial."},{"n":"Votación de cierre","d":"Cada uno da por el móvil un \"premio\" positivo a otro jugador.","w":"Todos reciben un premio.","f":"c"},{"n":"Control remoto","d":"Uno tiene un mando imaginario: pausa, rebobinar, cámara lenta; los demás obedecen.","w":"Seguir todas las órdenes.","aj":"Más órdenes (avance rápido, silencio, idioma inventado)."},{"n":"Robot programado","d":"Uno es el robot; los demás le dan órdenes con flechas en pantalla para llegar a la meta.","w":"El robot llega sin chocar.","f":"c","aj":"Se programan secuencias de 5 órdenes antes de empezar."},{"n":"Familias de animales","d":"Cada niño recibe un animal en secreto y, con la luz suave, busca a su familia solo por el sonido; al encontrarla, levantan la mano.","w":"Todas las familias reunidas.","f":"c","aj":"Familias de películas o grupos musicales."},{"n":"Esquiva el láser","d":"Líneas de luz en pantalla; la cámara ve si el cuerpo las esquiva agachándose o inclinándose.","w":"Esquivar 10 rayos.","aj":"Velocidad mayor y patrones nuevos."},{"n":"Qué hay en mi espalda","d":"La pantalla enseña a todos una palabra menos a uno, que hace preguntas de sí o no.","w":"Adivinarla en 10 preguntas.","aj":"Personajes famosos en lugar de palabras."},{"n":"Me pica","d":"\"Soy Lucía y me pica la oreja\": cada uno se rasca a sí mismo y repite lo de los anteriores.","w":"Repetir la cadena completa.","f":"c","aj":"Con gusto o afición en vez de parte del cuerpo."}],"m3a1":[{"n":"Pinta el emoji","d":"Sale un emoji y el niño dibuja esa cara en un círculo y la enseña a la cámara.","w":"La app reconoce la cara.","m":"Folio con círculos, ceras","f":"s"},{"n":"Sopla la bolita","d":"Soplar con la pajita una bolita de papel hasta la meta de la mesa.","w":"Llegar a la meta.","m":"Pajita propia, bolita de papel, cinta","f":"s"},{"n":"Garabato musical","d":"Pintar al ritmo de la música: rápida, rayas; lenta, círculos.","w":"Dibujo terminado al acabar la canción.","m":"Folio, ceras","f":"qs"},{"n":"Pegatinas a su casa","d":"Pegar cada pegatina sobre el círculo de su color.","w":"Todos los círculos llenos.","m":"Pegatinas, folio con círculos","f":"s"},{"n":"Plastilina dice","d":"La app enseña una forma (bola, churro, serpiente) y el niño la hace.","w":"Hacer 5 formas.","m":"Plastilina individual","f":"qs"},{"n":"Calcetín parlanchín","d":"Convertir un calcetín propio en títere con rotulador y hacerlo hablar ante la cámara.","w":"Que el títere salude a todos.","m":"Calcetín, rotulador","f":"s"},{"n":"Lluvia de papel","d":"Rasgar tiras de papel y lanzarlas al aire cuando suena la lluvia.","w":"Hacer la lluvia más grande.","m":"Papel usado","f":"s"},{"n":"Huellas de colores","d":"Estampar los dedos con pintura y convertir cada huella en un bicho.","w":"Hacer 5 bichos.","m":"Pintura de dedos individual, folio","f":"qs"},{"n":"Torre de vasos","d":"Apilar vasos de papel lo más alto posible.","w":"Torre de 6 vasos sin caer.","m":"6-10 vasos de papel","f":"s"},{"n":"Pinzas en la caja","d":"Colocar pinzas en el borde de una caja según el color que dice la voz.","w":"Caja llena.","m":"Pinzas, caja de zapatos","f":"s"},{"n":"Clasifica colores","d":"Meter papelitos de colores en el vaso de su color.","w":"Todos clasificados.","m":"Papelitos, 3 vasos de color","f":"s"},{"n":"La caja que suena","d":"Agitar cajitas cerradas con cosas dentro y adivinar qué suena.","w":"Acertar 3 cajitas.","m":"Cajitas cerradas con arroz, botones o cascabeles","f":"s"},{"n":"Máscara de emoji","d":"Pintar un plato de papel con una cara y usarlo cuando sale ese emoji.","w":"Levantar la máscara correcta.","m":"Plato de papel, ceras","f":"s"},{"n":"Canasta de papel","d":"Arrugar papel y lanzarlo a su propia papelera o caja.","w":"Encestar 5.","m":"Papel, caja o cubo","f":"s"},{"n":"Camino de cinta","d":"Caminar sobre una línea de cinta en el suelo sin salirse (o seguirla con el dedo en la mesa).","w":"Llegar al final.","m":"Cinta de carrocero","f":"s"},{"n":"Sombras con linterna","d":"Poner juguetes delante de la linterna y adivinar las sombras.","w":"Adivinar 4 sombras.","m":"Linterna, juguetes propios","f":"qs"},{"n":"Collage de colores","d":"Pegar recortes de revista ya cortados de un mismo color.","w":"Collage terminado.","m":"Recortes, pegamento de barra, folio","f":"s"},{"n":"Pompas","d":"Hacer pompas y explotarlas con un dedo.","w":"Explotar 10 pompas.","m":"Pomperos individuales","f":"s"},{"n":"Maracas","d":"Hacer una maraca con una botella cerrada y tocarla al ritmo de la app.","w":"Seguir la canción.","m":"Botella pequeña, arroz, cinta","f":"s"},{"n":"Bolsa misteriosa","d":"Meter la mano en una bolsa propia y adivinar el objeto sin mirar.","w":"Adivinar 3 objetos.","m":"Bolsa de tela, objetos de casa","f":"s"},{"n":"Puzle casero","d":"Un dibujo cortado en 3 o 4 piezas grandes para recomponer.","w":"Puzle completo.","m":"Dibujo, tijeras (adulto)","f":"s"},{"n":"Estampa con esponja","d":"Estampar formas con esponja y pintura siguiendo la forma que sale en pantalla.","w":"Copiar 3 formas.","m":"Esponja, pintura, folio","f":"s"},{"n":"Barquito que sopla","d":"Soplar un barco de papel en una bandeja con agua.","w":"Cruzar la bandeja.","m":"Barco de papel, bandeja, agua","f":"s"},{"n":"Gusano de rollos","d":"Pintar rollos de papel higiénico y unirlos en un gusano.","w":"Gusano de 5 piezas.","m":"Rollos de cartón, ceras, cinta","f":"qs"},{"n":"Corona de rey","d":"Decorar una corona de cartón y desfilar al sonar la marcha.","w":"Desfile completo.","m":"Cartulina, pegatinas","f":"s"},{"n":"Dado gigante","d":"Tirar un dado hecho con una caja de cartón con dibujos de acciones y hacerla.","w":"Hacer 6 acciones.","m":"Caja de cartón, rotuladores","f":"s"},{"n":"Tesoro en la plastilina","d":"Encontrar un botón escondido dentro de una bola de plastilina propia.","w":"Encontrar el tesoro.","m":"Plastilina, botón grande","f":"qs"},{"n":"Mano con cara","d":"Calcar la mano, ponerle ojos y nombre, y presentarla.","w":"Presentarla a la familia.","m":"Folio, rotuladores","f":"s"},{"n":"Bolos de botellas","d":"Tirar botellas vacías con una pelota blanda propia.","w":"Tirar todos los bolos.","m":"6 botellas, pelota blanda","f":"s"},{"n":"Rueda de colores","d":"Girar un plato de cartón con colores y buscar algo de ese color.","w":"Encontrar 5 colores.","m":"Plato de papel, encuadernador","f":"s"},{"n":"Ponle ojos al monstruo","d":"Pegar ojos de papel en el monstruo de la pantalla o del folio.","w":"Monstruo terminado.","m":"Folio, ojos de papel o pegatina","f":"s"},{"n":"Tarjetas de emociones","d":"Pintar cuatro caras (feliz, triste, enfado, susto) y levantar la que toque cuando la voz cuenta una situación.","w":"Acertar 4 situaciones.","m":"Cartulina, ceras","f":"qs"}],"m3a2":[{"n":"Ponle la cola al burro","d":"Cada niño en su folio, con los ojos cerrados, dibuja la cola del burro siguiendo las indicaciones de voz.","w":"Quedar más cerca del sitio correcto.","m":"Folio con burro, rotulador"},{"n":"Dibujando a ciegas","d":"Uno describe un dibujo secreto y los demás lo dibujan sin verlo.","w":"El dibujo más parecido.","m":"Folios, rotuladores","f":"c"},{"n":"Pictionary de papel","d":"La app da la palabra y el niño la dibuja en su folio para su equipo.","w":"Acertar en 1 minuto.","m":"Folios, rotuladores"},{"n":"Bingo de dibujos","d":"Cartones dibujados a mano; la app canta dibujos.","w":"Línea o bingo.","m":"Cartón propio, ceras"},{"n":"Aviones de papel","d":"Construir un avión y lanzarlo hacia una diana pintada en el suelo.","w":"Más cerca del centro.","m":"Folio, cinta para la diana"},{"n":"Papiroflexia fácil","d":"Seguir el vídeo para hacer un perro o un vaso de papel.","w":"Terminar la figura.","m":"Folio cuadrado","f":"q"},{"n":"Fútbol de pajita","d":"Soplar una bolita de papel hacia una portería de cartulina en su mesa.","w":"Marcar 3 goles.","m":"Pajita, bolita, cartulina"},{"n":"Tres en raya de papel","d":"Tablero dibujado y fichas recortadas, cada uno las suyas; se juega por turnos contra la app o un compañero de su mesa.","w":"Hacer línea.","m":"Folio, fichas de papel"},{"n":"Tangram","d":"Recortar un tangram de cartulina y formar las figuras de la pantalla.","w":"Formar 3 figuras.","m":"Cartulina, tijeras","f":"q"},{"n":"Cómic de 4 viñetas","d":"Dibujar una historia corta con un personaje dado.","w":"Presentarla a la cámara.","m":"Folio en 4, rotuladores","f":"q"},{"n":"Mapa del tesoro","d":"Dibujar un mapa de la habitación para que otro encuentre un tesoro escondido (solo lo toca quien lo escondió).","w":"Encontrar el tesoro con el mapa.","m":"Folio, rotuladores","f":"c"},{"n":"Carrera de tapones","d":"Mover un tapón con un toque de dedo por un circuito de cinta en la mesa.","w":"Llegar en menos toques.","m":"Tapón propio, cinta"},{"n":"Torre de papel","d":"Construir la torre más alta con folios y cinta en equipo (cada uno su material).","w":"La torre más alta en 5 minutos.","m":"Folios, cinta","f":"c"},{"n":"Teatro de máscaras","d":"Hacer máscaras de emociones y representar una escena corta.","w":"Que el público adivine las emociones.","m":"Platos de papel, ceras"},{"n":"Ahorcado de dibujos","d":"Ahorcado con dibujos en vez de letras para los que aún no leen bien.","w":"Adivinar antes de completar el dibujo.","m":"Folio, rotulador"},{"n":"Memoria hecha a mano","d":"Dibujar 6 parejas de cartas y jugar a la memoria con su propio mazo.","w":"Encontrar todas las parejas.","m":"Cartulina, rotuladores"},{"n":"Catapulta de cuchara","d":"Lanzar bolitas de papel con una cuchara de plástico a un vaso.","w":"Encestar 3.","m":"Cuchara de plástico, bolitas, vaso"},{"n":"Laberinto en caja","d":"Dibujar un laberinto en la tapa de una caja y guiar una canica o bolita inclinándola.","w":"Llegar a la salida.","m":"Tapa de caja, rotulador, bolita"},{"n":"Lotería de sonidos","d":"Cartón con dibujos de sonidos; la app los reproduce.","w":"Completar el cartón.","m":"Cartón propio, pegatinas","f":"q"},{"n":"Mi familia en collage","d":"Collage de la familia con recortes y dibujos.","w":"Presentarlo al grupo.","m":"Revistas, pegamento, folio","f":"q"},{"n":"Corazones positivos","d":"Escribir o dibujar algo bonito para cada compañero en un corazón de papel y enseñarlo a la cámara.","w":"Todos reciben un corazón.","m":"Cartulina roja, rotuladores","f":"c"},{"n":"Cadena de papel","d":"Hacer la cadena de eslabones más larga entre todos, cada uno la suya, y medirlas juntas.","w":"Batir el récord del grupo.","m":"Tiras de papel, cinta","f":"c"},{"n":"Stop de dibujos","d":"Sale una letra o un sonido y hay que dibujar un animal y una comida que empiecen así.","w":"Más dibujos válidos.","m":"Folio, rotulador"},{"n":"Carta a alguien especial","d":"Escribir o dibujar una carta a alguien a quien quieran mandar un mensaje.","w":"No hay ganador: se comparte si se quiere.","m":"Folio, colores","f":"q"},{"n":"Diseña tu casilla","d":"Inventar una casilla nueva para el tablero de Ronald Party con su reto.","w":"La app la añade a la partida.","m":"Cartulina, rotuladores","f":"c"},{"n":"Bolos de vasos","d":"Pirámide de vasos de papel que se derriba con una bola de papel.","w":"Tirar todos los vasos.","m":"6 vasos, bola de papel"},{"n":"Monstruo reciclado","d":"Construir un monstruo con envases y presentarlo.","w":"Presentación completa.","m":"Envases limpios, cinta, rotuladores"},{"n":"Diana de papel","d":"Lanzar bolitas a una diana de folio pegada a la pared.","w":"Más puntos.","m":"Folio, cinta, bolitas"},{"n":"Marionetas de dedo","d":"Hacer marionetas de papel para los dedos e inventar un diálogo.","w":"Representar la escena.","m":"Papel, cinta, rotuladores"},{"n":"Hundir la flota fácil","d":"Tablero de 5x5 dibujado; cada uno el suyo.","w":"Hundir todos los barcos.","m":"Folio cuadriculado, lápiz"},{"n":"Amigo secreto de dibujos","d":"Cada uno dibuja algo para otro que la app le asigna en secreto; al final se descubre.","w":"Adivinar quién era tu amigo secreto.","m":"Folio, colores","f":"c"},{"n":"El cartero de papel","d":"Cada uno escribe una pregunta en un papel propio, la app las lee y todos responden.","w":"Ronda completa de preguntas.","m":"Papel, lápiz"},{"n":"Sopla la bolita","d":"Soplar con la pajita una bolita de papel hasta la meta de la mesa.","w":"Llegar a la meta.","m":"Pajita propia, bolita de papel, cinta","f":"s","aj":"Circuito con curvas y obstáculos."},{"n":"Torre de vasos","d":"Apilar vasos de papel lo más alto posible.","w":"Torre de 6 vasos sin caer.","m":"6-10 vasos de papel","f":"s","aj":"Récord por tiempo o en pirámide."},{"n":"Canasta de papel","d":"Arrugar papel y lanzarlo a su propia papelera o caja.","w":"Encestar 5.","m":"Papel, caja o cubo","f":"s","aj":"Distancia mayor y cesto que se mueve."},{"n":"Bolsa misteriosa","d":"Meter la mano en una bolsa propia y adivinar el objeto sin mirar.","w":"Adivinar 3 objetos.","m":"Bolsa de tela, objetos de casa","f":"s","aj":"Objetos parecidos entre sí."},{"n":"Tarjetas de emociones","d":"Pintar cuatro caras (feliz, triste, enfado, susto) y levantar la que toque cuando la voz cuenta una situación.","w":"Acertar 4 situaciones.","m":"Cartulina, ceras","f":"qs","aj":"Emociones nuevas (vergüenza, orgullo)."},{"n":"Sombras con linterna","d":"Poner juguetes delante de la linterna y adivinar las sombras.","w":"Adivinar 4 sombras.","m":"Linterna, juguetes propios","f":"qs","aj":"Crear sombras con las manos para que otros adivinen."}],"m3a3":[{"n":"Hundir la flota","d":"Clásico 10x10, cada uno con su hoja; se puede jugar por videollamada.","w":"Hundir toda la flota rival.","m":"Folio cuadriculado, lápiz"},{"n":"Dibujo descrito","d":"Uno describe una figura geométrica compleja y los demás la dibujan sin hacer preguntas.","w":"Mayor parecido.","m":"Folios, lápiz","f":"c"},{"n":"Stop o Tutti frutti","d":"Letra al azar en la app y 6 categorías en el papel.","w":"Más puntos.","m":"Folio, bolígrafo"},{"n":"Diccionario mentiroso","d":"La app da una palabra rara; cada uno inventa una definición y se vota la verdadera.","w":"Acertar la real o engañar a más.","m":"Papelitos, bolígrafo"},{"n":"Grulla de papel","d":"Papiroflexia guiada por vídeo, con nivel de dificultad.","w":"Terminar la figura.","m":"Folio cuadrado","f":"q"},{"n":"Puente de papel","d":"Construir con folios un puente entre dos vasos que aguante el máximo de monedas.","w":"Más monedas aguantadas.","m":"Folios, 2 vasos, monedas","f":"c"},{"n":"Torre de espaguetis","d":"Torre con espaguetis crudos y plastilina que sostenga una nube de algodón arriba.","w":"La más alta en 10 minutos.","m":"Espaguetis, plastilina, algodón","f":"c"},{"n":"Cadáver exquisito","d":"Dibujar cabeza, cuerpo y piernas en partes dobladas sin ver lo anterior; cada uno en su folio, se pasan por foto.","w":"Revelar el monstruo final.","m":"Folio doblado, rotuladores","f":"c"},{"n":"Escape room en sobres","d":"Sobres con acertijos que abren el siguiente sobre.","w":"Abrir el último sobre a tiempo.","m":"Sobres, papel, bolígrafo","f":"c"},{"n":"Cómic colaborativo","d":"Cada jugador dibuja una viñeta de una historia común.","w":"Cómic completo.","m":"Folios, rotuladores","f":"c"},{"n":"Telaraña en papel","d":"En un papel grande, cada uno con su rotulador une su nombre con el de otro y dice algo que tienen en común.","w":"Telaraña completa.","m":"Papel grande, rotuladores propios","f":"c"},{"n":"Árbol de cualidades","d":"Cada uno hace su árbol: raíces (lo que le sostiene), tronco (cualidades), frutos (logros).","w":"Presentarlo.","m":"Folio, colores","f":"q"},{"n":"Tarjetas de preguntas","d":"Tarjetas hechas por todos con preguntas para conocerse.","w":"Ronda completa.","m":"Cartulina, bolígrafo"},{"n":"Mensaje cifrado","d":"Crear un código propio, cifrar un mensaje y pasárselo a otro por foto.","w":"Descifrarlo.","m":"Folio, bolígrafo"},{"n":"Inventa un minijuego","d":"Diseñar un minijuego nuevo para Ronald Party con reglas y dibujo.","w":"El grupo lo prueba y vota.","m":"Folios, rotuladores","f":"c"},{"n":"Sudoku casero","d":"Hacer un sudoku 6x6 para que lo resuelva otro.","w":"Resolver el del compañero.","m":"Folio, lápiz","f":"q"},{"n":"Ingeniería de aviones","d":"Probar 3 diseños de avión de papel y medir distancias.","w":"Mayor distancia.","m":"Folios, cinta métrica"},{"n":"Máquina loca","d":"Diseñar una máquina imposible con material reciclado y explicar qué hace.","w":"El grupo vota la más original.","m":"Envases, cinta, rotuladores"},{"n":"Tablero de sueños","d":"Collage con cosas que quieren hacer cuando salgan del hospital.","w":"Presentarlo si se quiere.","m":"Revistas, pegamento, cartulina","f":"q"},{"n":"Pasapalabra casero","d":"Rosco de letras hecho a mano con definiciones de cada jugador.","w":"Más aciertos.","m":"Cartulina, bolígrafo"},{"n":"Refranes partidos","d":"Tarjetas con medios refranes; encontrar la otra mitad (cada uno las suyas).","w":"Unir todos.","m":"Tarjetas, bolígrafo"},{"n":"Palabra del día","d":"Juego de adivinar una palabra de 5 letras con pistas de colores, en papel.","w":"Adivinar en 6 intentos.","m":"Folio, colores"},{"n":"Carta al futuro","d":"Escribir una carta a uno mismo dentro de un año.","w":"Se guarda en un sobre: no hay ganador.","m":"Folio, sobre","f":"q"},{"n":"Tres en raya gigante","d":"Tres en raya de 9 tableros (uno dentro de otro).","w":"Ganar el tablero grande.","m":"Folio, lápiz"},{"n":"Puntos y cuadrados","d":"Unir puntos por turnos; quien cierra un cuadrado lo marca.","w":"Más cuadrados.","m":"Folio de puntos, colores"},{"n":"Monstruo por descripción","d":"Uno describe un monstruo y los demás lo dibujan; se comparan.","w":"El más parecido.","m":"Folios, rotuladores"},{"n":"Bingo musical","d":"Cartones con títulos de canciones; la app pone fragmentos.","w":"Línea o bingo.","m":"Cartón propio, bolígrafo"},{"n":"Gincana de papel","d":"Lista de misiones en papel (dibujar, cantar, adivinar) con puntos.","w":"Más puntos en 15 minutos.","m":"Lista impresa, bolígrafo","f":"c"},{"n":"Mandala en equipo","d":"Cada uno colorea una parte de un mandala común y se une por foto.","w":"Mandala completo.","m":"Mandala impreso, colores","f":"cq"},{"n":"Dados de historias","d":"Hacer dados de papel con dibujos y contar historias tirándolos.","w":"Historia que use todas las caras.","m":"Plantilla de dado, cinta"},{"n":"El periódico de la planta","d":"Escribir una noticia divertida y positiva sobre su día o el grupo.","w":"Periódico terminado.","m":"Folios, rotuladores","f":"c"},{"n":"Ruleta de retos","d":"Ruleta de cartón con retos que cada uno diseña para los demás.","w":"Completar los retos.","m":"Plato de cartón, encuadernador"},{"n":"Tangram","d":"Recortar un tangram de cartulina y formar las figuras de la pantalla.","w":"Formar 3 figuras.","m":"Cartulina, tijeras","f":"q","aj":"Figuras sin silueta de ayuda."},{"n":"Torre de papel","d":"Construir la torre más alta con folios y cinta en equipo (cada uno su material).","w":"La torre más alta en 5 minutos.","m":"Folios, cinta","f":"c","aj":"Con presupuesto de material limitado."},{"n":"Catapulta de cuchara","d":"Lanzar bolitas de papel con una cuchara de plástico a un vaso.","w":"Encestar 3.","m":"Cuchara de plástico, bolitas, vaso","aj":"Construirla con lápices y gomas y medir distancias."},{"n":"Laberinto en caja","d":"Dibujar un laberinto en la tapa de una caja y guiar una canica o bolita inclinándola.","w":"Llegar a la salida.","m":"Tapa de caja, rotulador, bolita","aj":"Laberinto con trampas y contrarreloj."},{"n":"Corazones positivos","d":"Escribir o dibujar algo bonito para cada compañero en un corazón de papel y enseñarlo a la cámara.","w":"Todos reciben un corazón.","m":"Cartulina roja, rotuladores","f":"c","aj":"Mensajes escritos más elaborados."},{"n":"Amigo secreto de dibujos","d":"Cada uno dibuja algo para otro que la app le asigna en secreto; al final se descubre.","w":"Adivinar quién era tu amigo secreto.","m":"Folio, colores","f":"c","aj":"Durante varias sesiones, con pistas."}]};
+const MODOS=[
+ {n:'Solo online',d:'Desde la cama: cara, voz, soplido o un toque. Nadie tiene que levantarse.',safe:''},
+ {n:'Mixto sin contacto',d:'Juntos en la misma sala, cada uno en su sitio a 1,5-2 m. Nadie se toca.',safe:'Sin contacto físico, 1,5-2 metros entre jugadores, nada compartido y manos limpias antes y después.'},
+ {n:'Mixto con materiales',d:'Con material de casa: cada niño con su propio kit, nada se comparte.',safe:'Cada niño con su propio kit y nada compartido. Tijeras de punta redonda y con un adulto en 2-4 años.'}
+];
+const EDADES=['2-4 años','5-8 años','+9 años'];
+const KIT='Kit base de cada niño (en una bolsa con su nombre): folios, ceras o rotuladores, cinta de carrocero, pajita, vasos de papel, plastilina individual y pegatinas.';
+const FL={c:'Coop',q:'Tranquilo',s:'Sin lectura'};
+
+/* ---------- Datos del tablero ---------- */
+const SH='<svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z" fill="#2f7df6" stroke="#10243a" stroke-width="1.6"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const STAR='<svg viewBox="0 0 24 24"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#fff6b0" stroke="#10243a" stroke-width="1.6"/></svg>';
+const VS='<svg viewBox="0 0 24 24"><g stroke="#10243a" stroke-width="1.4"><circle cx="7" cy="12" r="5" fill="#fff"/><circle cx="17" cy="12" r="5" fill="#ffd23f"/></g></svg>';
+const SWAP='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>';
+const T={
+ n:{c:'#58c7f5',c2:'#1f86c2',l:'',nm:'Normal'},
+ x:{c:'#ffd23f',c2:'#d39a00',l:'×2',nm:'Tira otra vez'},
+ a:{c:'#38d27b',c2:'#179353',l:'+3',nm:'Avanza 3'},
+ r:{c:'#ff4d5e',c2:'#b8192b',l:'−3',nm:'Retrocede 3'},
+ s:{c:'#eef4fa',c2:'#9bb3c9',l:SH,nm:'Escudo'},
+ t:{c:'#ff9f1c',c2:'#c76a00',l:'!',nm:'Reto'},
+ d:{c:'#ff74b0',c2:'#c63a7a',l:VS,nm:'Duelo'},
+ c:{c:'#9b84ff',c2:'#5d43d6',l:SWAP,nm:'Cambio'},
+ go:{c:'#ffffff',c2:'#9bb3c9',l:'SALIDA',nm:'Salida'},
+ end:{c:'#ffd23f',c2:'#d39a00',l:STAR,nm:'Meta'}
+};
+const B=['go','n','t','x','n','r','s','n','d','a','n','t','r','n','x','c','n','d','s','n','r','t','a','n','x','d','r','n','c','t','s','n','r','x','d','n','r','t','a','end'];
+const LAST=B.length-1;
+const COLORS=['#ff4d5e','#2f7df6','#f2b705','#22a861','#ff8a1f','#e8458f','#7c5cff','#0fb0bf','#8a5a3c'];
+
+/* ---------- Utilidades ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const xy=i=>{const row=Math.floor(i/8),k=i%8,col=row%2?7-k:k;return[(col+.5)*12.5,(row+.5)*20]};
+const PIP={1:[[50,50]],2:[[28,28],[72,72]],3:[[28,28],[50,50],[72,72]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[28,28],[72,28],[50,50],[28,72],[72,72]],6:[[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]]};
+const pips=n=>'<svg viewBox="0 0 100 100">'+PIP[n].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="10" fill="'+(n==1?'#e8203f':'#10243a')+'"/>').join('')+'</svg>';
+const pawn=(c,ch,sh)=>'<svg viewBox="0 0 60 90"><defs><radialGradient id="g'+c.slice(1)+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="M10 86c0-8 4-12 8-16l4-22h16l4 22c4 4 8 8 8 16z" fill="'+c+'" stroke="#10243a" stroke-width="3"/><path d="M10 86c0-8 4-12 8-16l4-22h16l4 22c4 4 8 8 8 16z" fill="url(#g'+c.slice(1)+')"/><circle cx="30" cy="28" r="17" fill="'+c+'" stroke="#10243a" stroke-width="3"/><circle cx="30" cy="28" r="17" fill="url(#g'+c.slice(1)+')"/><text x="30" y="35" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="20" fill="#fff" stroke="#10243a" stroke-width="1.2">'+esc(ch)+'</text>'+(sh?'<g transform="translate(36 52) scale(1)">'+SH.replace('<svg viewBox="0 0 24 24">','<svg width="22" height="22" viewBox="0 0 24 24">')+'</g>':'')+'</svg>';
+
+/* ---------- Ajustes de luz y sonido ---------- */
+let P0={vol:60,calm:false,voice:true};
+try{Object.assign(P0,JSON.parse(localStorage.getItem('rp-prefs'))||{})}catch(e){}
+const savePrefs=()=>{try{localStorage.setItem('rp-prefs',JSON.stringify(P0))}catch(e){}};
+const applyPrefs=()=>{document.documentElement.classList.toggle('calm',!!P0.calm)};
+applyPrefs();
+
+/* ---------- Sonido ---------- */
+let AC=null;
+const VOL=()=>P0.vol/100;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state=='suspended')AC.resume();return AC}
+function tone(f,d,o={}){const a=ac();if(!a||!P0.vol)return;const{type='square',to=0,t=0,vib=0}=o;const v=(o.v||.1)*VOL()*(P0.calm?.6:1);const s=a.currentTime+t,os=a.createOscillator(),g=a.createGain();os.type=P0.calm&&type!='sine'?'triangle':type;os.frequency.setValueAtTime(f,s);if(to)os.frequency.exponentialRampToValueAtTime(to,s+d);
+ if(vib){const l=a.createOscillator(),lg=a.createGain();l.frequency.value=vib;lg.gain.value=f*.03;l.connect(lg).connect(os.frequency);l.start(s);l.stop(s+d+.05)}
+ g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(Math.max(v,.0002),s+.015);g.gain.exponentialRampToValueAtTime(.0001,s+d);os.connect(g).connect(a.destination);os.start(s);os.stop(s+d+.05)}
+function noise(d,o={}){const a=ac();if(!a||!P0.vol)return;const{t=0,f=1500,q=1}=o;const v=(o.v||.1)*VOL()*(P0.calm?.5:1);const s=a.currentTime+t,b=a.createBuffer(1,Math.ceil(a.sampleRate*d),a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
+ const src=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();src.buffer=b;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=q;g.gain.setValueAtTime(Math.max(v,.0002),s);g.gain.exponentialRampToValueAtTime(.0001,s+d);src.connect(fl).connect(g).connect(a.destination);src.start(s)}
+const seq=(notes,o={})=>{let t=o.t||0;notes.forEach(([f,d])=>{if(f)tone(f,d*1.1,{...o,t});t+=d})};
+const SFX={
+ click:()=>tone(660,.06,{type:'triangle',v:.06,to:990}),
+ step:k=>{tone(260+k*35,.12,{type:'triangle',v:.13,to:520+k*35});noise(.04,{f:3000,v:.03})},
+ back:k=>tone(520-k*40,.14,{type:'triangle',v:.12,to:260-k*20}),
+ dice:()=>{for(let i=0;i<12;i++)noise(.035,{t:i*.07,f:2500+Math.random()*1500,v:.18,q:3})},
+ again:()=>seq([[523,.08],[659,.08],[784,.08],[1047,.25]],{type:'square',v:.07}),
+ turbo:()=>{tone(200,.6,{type:'sawtooth',to:1400,v:.06});seq([[1568,.06],[2093,.15]],{type:'sine',v:.08,t:.55})},
+ sad:()=>{seq([[392,.32],[370,.32],[349,.32]],{type:'sawtooth',v:.06});tone(330,1.1,{type:'sawtooth',v:.06,t:.96,vib:6,to:300})},
+ shield:()=>seq([[1047,.07],[1319,.07],[1568,.07],[2093,.4]],{type:'sine',v:.1}),
+ drum:(d=1.4)=>{const n=Math.floor(d/.045);for(let i=0;i<n;i++)noise(.05,{t:i*.045,f:900,v:.04+.12*i/n,q:.8});noise(.8,{t:d,f:4000,v:.2,q:.5})},
+ sting:()=>{tone(147,.3,{type:'sawtooth',v:.09});tone(139,.3,{type:'sawtooth',v:.09,t:.35});tone(131,1.3,{type:'sawtooth',v:.1,t:.7,vib:5})},
+ slide:()=>{tone(400,.4,{type:'sine',v:.12,to:1600});tone(1600,.45,{type:'sine',v:.12,to:350,t:.42})},
+ tick:()=>tone(1400,.03,{type:'square',v:.05}),
+ tada:()=>{seq([[523,.1],[0,.03],[784,.55]],{type:'square',v:.08});seq([[659,.1],[0,.03],[988,.55]],{type:'triangle',v:.06})},
+ yes:()=>seq([[880,.1],[1320,.3]],{type:'square',v:.07}),
+ buzz:()=>{tone(110,.6,{type:'sawtooth',v:.1});tone(116,.6,{type:'square',v:.06})},
+ boing:()=>tone(150,.35,{type:'sine',v:.18,to:700,vib:12}),
+ suspense:()=>{for(let i=0;i<8;i++)tone(i%2?233:220,.18,{type:'triangle',v:.07,t:i*.18})},
+ fanfare:()=>{seq([[523,.12],[523,.12],[523,.12],[659,.5],[0,.06],[587,.12],[659,.12],[784,.8]],{type:'square',v:.07});seq([[262,.36],[330,.5],[0,.06],[294,.24],[392,.8]],{type:'triangle',v:.08});noise(1.2,{t:1.5,f:5000,v:.12,q:.4})}
+};
+/* Voz: lee las instrucciones para quien aún no lee */
+function say(txt){try{const s=window.speechSynthesis;if(!s)return false;s.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='es-ES';u.rate=.92;u.volume=Math.max(.1,VOL());const v=s.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;s.speak(u);return true}catch(e){return false}}
+const hush=()=>{try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
+
+/* ---------- Estado compartido ---------- */
+let S=null,hist=[];
+let ON={code:null,mine:null};          // sala online y jugadores de este dispositivo
+try{Object.assign(ON,JSON.parse(localStorage.getItem('rp-online'))||{})}catch(e){}
+const saveON=()=>{try{localStorage.setItem('rp-online',JSON.stringify(ON))}catch(e){}};
+let DB=null,unsub=null,spectator=false,netOk=null,loadTimer=null;
+const P2P=typeof window.Peer=='function';   // versión web pública: dispositivos conectados entre sí
+let NETOK=P2P;
+const online=()=>!!ON.code;
+const canAct=i=>!spectator&&(!online()||!ON.mine||ON.mine.includes(i));
+const anyMine=()=>!spectator;
+const segKey=c=>'m'+(c.m+1)+'a'+(c.a+1);
+function pool(c,only){
+  const all=MGD[segKey(c)].map((g,i)=>({g,i}));
+  let p=all.filter(x=>(!c.coop||/c/.test(x.g.f||''))&&(!c.calmg||/q/.test(x.g.f||''))&&(!only||only(x.g)));
+  if(!p.length)p=all.filter(x=>!only||only(x.g));
+  if(!p.length)p=all;
+  return p;
+}
+function pick(c,only){
+  const p=pool(c,only);S.used=S.used||[];
+  let free=p.filter(x=>!S.used.includes(x.i));
+  if(!free.length){S.used=S.used.filter(i=>!p.some(x=>x.i==i));free=p}
+  const x=rnd(free);S.used.push(x.i);return x;
+}
+const G=i=>MGD[segKey(S.cfg)][i]||MGD[segKey(S.cfg)][0];
+const gameText=g=>g.n+'. '+g.d+' '+g.w+(g.aj?' Ajuste: '+g.aj:'');
+
+/* Limpia una partida que llega de otro dispositivo */
+function clean(r){
+  if(!r||!Array.isArray(r.players)||!r.players.length||r.players.length>9||!r.cfg)return null;
+  const int=(v,a,b,d)=>{v=Math.round(+v);return isFinite(v)?Math.max(a,Math.min(b,v)):d};
+  const n=r.players.length;
+  const o={players:r.players.map((p,i)=>({name:String(p&&p.name||'Jugador '+(i+1)).slice(0,16),color:COLORS[i],pos:int(p&&p.pos,0,LAST,0),shield:!!(p&&p.shield)})),
+   cfg:{m:int(r.cfg.m,0,2,0),a:int(r.cfg.a,0,2,0),coop:!!r.cfg.coop,calmg:!!r.cfg.calmg},
+   cur:int(r.cur,0,n-1,0),round:int(r.round,1,9999,1),phase:r.phase=='bonus'?'bonus':'normal',
+   bonus:Array.isArray(r.bonus)?r.bonus.map(x=>int(x,0,n-1,0)).slice(0,9):[],again:!!r.again,
+   used:Array.isArray(r.used)?r.used.map(x=>int(x,0,99,0)).slice(0,60):[],over:!!r.over,
+   seq:int(r.seq,0,1e9,0),w:String(r.w||'').slice(0,12),pid:int(r.pid,0,1e9,0),pend:null,mv:null,lastRoll:null};
+  const L=MGD[segKey(o.cfg)].length;
+  if(r.pend&&typeof r.pend=='object'){const p=r.pend,k=String(p.k);
+    if(['x','a','r','saved','s','t','d','c','duel','mg','win'].includes(k))o.pend={k,id:int(p.id,0,1e9,0),i:int(p.i,0,n-1,0),j:int(p.j,0,n-1,0),g:int(p.g,0,L-1,0),coop:!!p.coop}}
+  if(r.mv&&Array.isArray(r.mv.s))o.mv={k:int(r.mv.k,0,1e9,0),s:r.mv.s.slice(0,6).map(x=>({i:int(x&&x.i,0,n-1,0),to:int(x&&x.to,0,LAST,0),jump:!!(x&&x.jump)}))};
+  if(r.lastRoll)o.lastRoll={i:int(r.lastRoll.i,0,n-1,0),n:int(r.lastRoll.n,1,6,1),k:int(r.lastRoll.k,0,1e9,0)};
+  return o;
+}
+
+/* ---------- Guardar y sincronizar ---------- */
+let wq=null,writing=false;
+async function flush(){
+  if(P2P){if(wq){const d=wq;wq=null;p2pSend(d.s)}return}
+  if(writing||!DB||!online())return;writing=true;
+  while(wq){const d=wq;wq=null;
+    try{await DB.doc('salas/'+ON.code).set(d)}
+    catch(e){if(e&&e.code=='invalid_argument'){spectator=true;render()}else if(e&&e.code=='quota_exceeded'){toast('No se ha podido guardar la sala: el espacio está lleno.')}else{wq=wq||d;await sleep(1500+Math.random()*1000)}}}
+  writing=false;
+}
+function commit(){
+  S.seq=(S.seq||0)+1;S.w=Math.random().toString(36).slice(2,10);
+  try{localStorage.setItem(online()?'rp-party-online':'rp-party',JSON.stringify(S))}catch(e){}
+  if(online()&&!spectator){wq={s:JSON.stringify(S),at:Date.now()};flush()}
+  onState();
+}
+function subscribe(){
+  if(P2P)return p2pStart();
+  if(unsub){unsub();unsub=null}
+  if(!DB||!online())return;
+  netOk=null;clearTimeout(loadTimer);loadTimer=setTimeout(()=>{if(netOk===null){netOk=false;render()}},10000);
+  unsub=DB.doc('salas/'+ON.code).onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){netOk=true;clearTimeout(loadTimer)}
+    if(!snap.exists||snap.metadata.hasPendingWrites){render();return}
+    let r=null;try{r=clean(JSON.parse(snap.data().s))}catch(e){}
+    if(!r){render();return}
+    adopt(r);
+  },e=>{netOk=false;clearTimeout(loadTimer);render()});
+}
+function adopt(r){
+    if(!S||r.seq>S.seq||(r.seq===S.seq&&r.w!==S.w)){
+      const old=S;S=r;
+      if(old&&old.cfg&&segKey(old.cfg)!=segKey(r.cfg))drawBoard();
+      if(r.lastRoll&&(!old||!old.lastRoll||old.lastRoll.k!==r.lastRoll.k)&&!canAct(r.lastRoll.i))toast(S.players[r.lastRoll.i].name+' ha sacado un '+r.lastRoll.n);
+      if(!old||!dpos.length||dpos.length!=S.players.length)dpos=S.players.map(p=>p.pos);
+      if(ON.mine)ON.mine=ON.mine.filter(i=>i<S.players.length);
+      onState();
+      if(localOpen=='wait')closeLocal();
+      return true;
+    }
+    render();return false;
+}
+
+/* ---------- Conexión directa entre dispositivos (PeerJS) ---------- */
+const PFX='ronaldparty-v1-';
+let peer=null,conns=[],hostConn=null,retryT=null,fails=0,joinWait=null;
+function p2pStop(){clearTimeout(retryT);try{peer&&peer.destroy()}catch(e){}peer=null;conns=[];hostConn=null}
+function p2pRetry(ms=4000){clearTimeout(retryT);retryT=setTimeout(()=>{if(online())p2pStart()},ms)}
+function p2pSend(str){
+  const m={t:'s',s:str};
+  if(ON.host)conns.forEach(c=>{try{c.open&&c.send(m)}catch(e){}});
+  else if(hostConn&&hostConn.open){try{hostConn.send(m)}catch(e){}}
+}
+setInterval(()=>{  // latido: detecta dispositivos que se han ido sin avisar
+  if(!P2P||!peer)return;const now=Date.now();
+  const list=ON.host?conns:hostConn?[hostConn]:[];
+  list.forEach(c=>{if(!c.open)return;try{c.send({t:'p'})}catch(e){}
+    if(c._heard&&now-c._heard>7000){try{c.close()}catch(e){}
+      if(ON.host){conns=conns.filter(x=>x!==c);render()}else if(hostConn===c){hostConn=null;netOk=false;render();p2pRetry(500)}}});
+},3000);
+function p2pData(d,from){
+  if(from)from._heard=Date.now();
+  if(!d||d.t!=='s'||typeof d.s!=='string'||d.s.length>200000)return;
+  let r=null;try{r=clean(JSON.parse(d.s))}catch(e){}
+  if(!r)return;
+  if(joinWait){const f=joinWait;joinWait=null;f(r);return}
+  const changed=adopt(r);
+  if(ON.host&&changed)conns.forEach(c=>{if(c!==from){try{c.open&&c.send(d)}catch(e){}}});
+}
+function p2pStart(){
+  p2pStop();if(!online())return;
+  netOk=null;render();
+  if(ON.host){
+    peer=new Peer(PFX+ON.code,window.RP_PEER||{});
+    peer.on('open',()=>{netOk=true;fails=0;render()});
+    peer.on('connection',c=>{
+      c.on('open',()=>{c._heard=Date.now();conns.push(c);render();if(S)try{c.send({t:'s',s:JSON.stringify(S)})}catch(e){}});
+      c.on('data',d=>p2pData(d,c));
+      c.on('close',()=>{conns=conns.filter(x=>x!==c);render()});
+      c.on('error',()=>{});
+    });
+    peer.on('disconnected',()=>{netOk=false;render();setTimeout(()=>{try{peer&&!peer.destroyed&&peer.reconnect()}catch(e){}},2000)});
+    peer.on('error',e=>{
+      if(e.type=='unavailable-id'){ON.host=false;saveON();return p2pRetry(300)}   // otro dispositivo ya lleva la sala
+      if(e.type=='peer-unavailable')return;
+      netOk=false;render();p2pRetry();
+    });
+  }else{
+    peer=new Peer(window.RP_PEER||{});
+    peer.on('open',()=>{
+      const c=peer.connect(PFX+ON.code,{reliable:true});hostConn=c;
+      c.on('open',()=>{c._heard=Date.now();netOk=true;fails=0;render();if(S&&!joinWait)try{c.send({t:'s',s:JSON.stringify(S)})}catch(e){}});
+      c.on('data',d=>p2pData(d,c));
+      c.on('close',()=>{if(hostConn===c){netOk=false;render();p2pRetry(1500)}});
+      c.on('error',()=>{});
+    });
+    peer.on('error',e=>{
+      netOk=false;render();
+      if(e.type=='peer-unavailable'){
+        fails++;
+        if(joinWait&&!S){const f=joinWait;joinWait=null;f(null);return}
+        if(S&&fails>=1){ON.host=true;saveON();return p2pRetry(300+Math.random()*1500)}  // nadie lleva la sala: la lleva este dispositivo
+      }
+      p2pRetry(2500);
+    });
+  }
+}
+
+/* ---------- Animación de fichas ---------- */
+let dpos=[],Q=[],lastMv=null,animT=null;
+const settled=()=>!Q.length&&S&&S.players.every((p,i)=>dpos[i]===p.pos);
+function onState(){
+  if(!S)return;
+  if(dpos.length!=S.players.length)dpos=S.players.map(p=>p.pos);
+  if(S.mv&&S.mv.k!==lastMv){lastMv=S.mv.k;Q.push(...S.mv.s.map(x=>({...x})))}
+  render();anim();
+}
+function anim(){
+  if(animT)return;
+  const step=()=>{
+    animT=null;if(!S)return;
+    if(!Q.length)S.players.forEach((p,i)=>{if(dpos[i]!==p.pos)Q.push({i,to:p.pos,jump:Math.abs(dpos[i]-p.pos)>8})});
+    if(!Q.length){render();renderPend();return}
+    const h=Q[0];
+    if(h.i>=dpos.length){Q.shift();return step()}
+    if(h.jump||dpos[h.i]===h.to){if(dpos[h.i]!==h.to)SFX.slide();dpos[h.i]=h.to;Q.shift()}
+    else{const d=Math.sign(h.to-dpos[h.i]);dpos[h.i]+=d;d>0?SFX.step(Math.abs(h.to-dpos[h.i])%6):SFX.back(2);if(dpos[h.i]===h.to)Q.shift()}
+    render(h.i);
+    const el=$('sq'+dpos[h.i]);if(el){el.classList.remove('hot');void el.offsetWidth;el.classList.add('hot')}
+    animT=setTimeout(step,P0.calm?340:260);
+  };
+  animT=setTimeout(step,0);
+}
+
+/* ---------- Tablero ---------- */
+const FLAG='<svg class="flag" viewBox="0 0 60 110"><path d="M8 108V6" stroke="#5a3a1e" stroke-width="5" stroke-linecap="round"/><path d="M10 8h44l-10 14 10 14H10z" fill="#e8203f" stroke="#10243a" stroke-width="2.5"/><circle cx="8" cy="6" r="5" fill="#ffd23f" stroke="#10243a" stroke-width="2"/></svg>';
+const PALM='<svg class="palm" viewBox="0 0 80 110"><path d="M40 108c2-30 0-55-6-78" stroke="#8a5a2c" stroke-width="8" fill="none" stroke-linecap="round"/><g fill="#22a861" stroke="#145c35" stroke-width="2"><path d="M34 30C20 18 6 22 2 34c12-6 22-6 32-4z"/><path d="M34 30C46 14 64 16 74 28 60 24 48 26 34 30z"/><path d="M34 30C26 12 34 2 46 2 40 10 36 20 34 30z"/><path d="M34 30C22 34 14 46 16 56c6-12 12-20 18-26z"/><path d="M34 30c14 2 24 12 26 22-8-10-16-16-26-22z"/></g><circle cx="36" cy="32" r="4" fill="#8a4b22"/><circle cx="31" cy="34" r="4" fill="#8a4b22"/></svg>';
+function drawBoard(){
+  const pts=B.map((_,i)=>{const[x,y]=xy(i);return(x*8)+','+(y*5)}).join(' ');
+  let h='<svg viewBox="0 0 800 500"><polyline points="'+pts+'" fill="none" stroke="#c9a25a" stroke-width="50" stroke-linejoin="round" stroke-linecap="round" transform="translate(0,5)"/><polyline points="'+pts+'" fill="none" stroke="#f6e2a6" stroke-width="44" stroke-linejoin="round" stroke-linecap="round"/><polyline points="'+pts+'" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round" opacity=".9"/></svg>';
+  h+=B.map((t,i)=>{const[x,y]=xy(i),k=T[t];return'<div class="sq'+(t=='go'||t=='end'?' big':'')+'" id="sq'+i+'" style="left:'+x+'%;top:'+y+'%;--c:'+k.c+';--c2:'+k.c2+'" title="'+esc(k.nm)+'">'+(i&&i<LAST?'<i>'+i+'</i>':'')+k.l+'</div>'}).join('');
+  const[fx,fy]=xy(LAST);
+  h+='<div class="up" style="left:'+(fx+4.5)+'%;top:'+(fy-3)+'%">'+FLAG+'</div>';
+  h+='<div class="up" style="left:-3%;top:-3%">'+PALM+'</div><div class="up" style="left:103%;top:40%">'+PALM+'</div><div class="up" style="left:-3%;top:102%">'+PALM+'</div>';
+  h+='<div id="toks"></div>';
+  $('board').innerHTML=h;
+  $('legend').innerHTML=['x','a','r','s','t','d','c'].map(t=>'<span><em style="background:'+T[t].c+'">'+T[t].l+'</em>'+T[t].nm+'</span>').join('');
+}
+
+function render(hop=-1){
+  const sb=$('salaBox');
+  if(online()){
+    sb.hidden=false;
+    $('salaCode').textContent=ON.code;
+    $('salaNet').textContent=P2P?(netOk?(ON.host?'Este dispositivo lleva la sala'+(conns.length?' · '+(conns.length+1)+' dispositivos conectados':' · esperando a los demás'):'Conectado: todos ven el mismo tablero.'):netOk===false?'Buscando la sala… se reconecta sola.':'Conectando…'):spectator?'Solo puedes mirar: para jugar, el dueño del juego tiene que invitarte como editor.':netOk===false?'Sin conexión: se reconecta sola. Lo que hagáis se enviará al volver.':netOk?'Conectado: todos los dispositivos ven el mismo tablero.':'Conectando…';
+    $('salaMine').textContent=S&&ON.mine?'En este dispositivo: '+(ON.mine.length==S.players.length?'todos':ON.mine.map(i=>S.players[i]?S.players[i].name:'').join(', ')):'';
+  }else sb.hidden=true;
+  $('bSala').textContent=online()?'Sala '+ON.code:'Jugar online';
+  if(!S)return;
+  const P=S.players,cur=P[S.cur];
+  const groups={};
+  P.forEach((p,i)=>{const q=dpos[i]??p.pos;(groups[q]=groups[q]||[]).push(i)});
+  $('toks').innerHTML=P.map((p,i)=>{
+    const q=dpos[i]??p.pos,g=groups[q],k=g.indexOf(i),n=g.length;
+    let[x,y]=xy(q);
+    if(n>1){const a=k/n*Math.PI*2;x+=Math.cos(a)*2.8;y+=Math.sin(a)*4.4}
+    return'<div class="tok'+(i==S.cur&&!S.over?' on':'')+(i==hop?' hop':'')+'" style="left:'+x+'%;top:'+y+'%;z-index:'+Math.round(y*10)+'"><div class="shd"></div><div class="pawn">'+pawn(p.color,p.name.trim().charAt(0).toUpperCase()||'?',p.shield)+'</div></div>'}).join('');
+  const t=$('turn');
+  t.style.backgroundColor=cur.color;
+  t.innerHTML='<small>'+(S.phase=='bonus'?'Tirada extra por ganar el minijuego':'Ronda '+S.round+' · turno de')+'</small><h2>'+esc(cur.name)+'</h2>'+(online()&&!canAct(S.cur)&&!S.over?'<small>Tira desde su dispositivo</small>':'');
+  $('round').textContent='Ronda '+S.round+' · gana quien llegue primero a la meta (casilla '+LAST+')';
+  const c=S.cfg;
+  $('seg').textContent=MODOS[c.m].n+' · '+EDADES[c.a]+(c.coop?' · solo cooperativos':'')+(c.calmg?' · solo tranquilos':'');
+  const order=P.map((p,i)=>i).sort((a,b)=>P[b].pos-P[a].pos);
+  $('plist').innerHTML=order.map(i=>{const p=P[i];return'<li class="'+(i==S.cur?'on':'')+'"><span class="dot" style="background:'+p.color+'"></span><div class="nm"><div>'+esc(p.name)+(p.shield?' · con escudo':'')+(online()&&canAct(i)&&ON.mine&&ON.mine.length<P.length?' · aquí':'')+'</div><div class="bar"><b style="width:'+(p.pos/LAST*100)+'%;background:'+p.color+'"></b></div></div><span class="pos">'+(p.pos==LAST?'Meta':'Casilla '+p.pos)+'</span></li>'}).join('');
+  const off=!!(S.over||S.pend||!settled()||!canAct(S.cur)||rolling);
+  document.querySelectorAll('.dice button,#vroll').forEach(b=>b.disabled=off);
+}
+
+/* ---------- Ventanas ---------- */
+let localOpen=null,shownPend=null,curGame=null,picks=new Set();
+function show(h){$('mc').innerHTML=h;$('ov').classList.add('show');const f=$('mc').querySelector('button:not(:disabled),input');if(f)f.focus()}
+function modal(h,kind='local'){localOpen=kind;show(h)}
+function closeLocal(){hush();localOpen=null;$('ov').classList.remove('show');shownPend=null;if(!S)return setup();renderPend()}
+const tag=t=>'<span class="tag" style="background:'+T[t].c+'">'+T[t].nm+'</span>';
+const pdot=i=>'<span class="dot" style="width:18px;height:18px;background:'+S.players[i].color+'"></span> '+esc(S.players[i].name);
+const dis=ok=>ok?'':' disabled';
+const waitFor=i=>S.players[i]?'<p class="note">Esperando a que '+esc(S.players[i].name)+' conteste desde su dispositivo.</p>':'';
+function gameCard(g,c){
+  const pills=(g.f||'').split('').filter(Boolean).map(k=>'<span class="pill '+k+'">'+FL[k]+'</span>').join('')+(g.aj?'<span class="pill r">De una edad menor</span>':'');
+  return (pills?'<div class="pills">'+pills+'</div>':'')+'<div class="act"><b>Cómo se juega</b>'+esc(g.d)+'<b>Cómo se gana</b><div class="win">'+esc(g.w)+'</div>'+(g.aj?'<div class="aj">Ajuste para esta edad: '+esc(g.aj)+'</div>':'')+(g.m?'<b>Materiales</b>'+esc(g.m):'')+'</div>'+
+   (c.m==0?'<p class="note">En el tablero la cámara y el micro no se usan: un adulto mira y decide si lo ha conseguido.'+(online()?' Si jugáis desde casas distintas, hacedlo por videollamada.':'')+'</p>':'')+
+   (MODOS[c.m].safe?'<div class="safe">'+esc(MODOS[c.m].safe)+'</div>':'')+
+   '<div class="row"><button class="spk" data-a="speak">Escuchar las instrucciones</button></div>';
+}
+const autoSay=()=>{if(P0.voice&&curGame&&S&&S.cfg.a==0)say(gameText(curGame))};
+
+async function renderPend(){
+  if(localOpen||!S)return;
+  const p=S.pend;
+  if(!p){if($('ov').classList.contains('show')){hush();$('ov').classList.remove('show')}shownPend=null;return}
+  if(!settled())return;
+  if(shownPend===p.id)return;
+  const first=shownPend!==p.id;shownPend=p.id;picks=new Set();
+  const pl=S.players[p.i],nm='<b>'+esc(pl?pl.name:'')+'</b>',me=canAct(p.i);
+  const seguir='<div class="row"><button class="go" data-a="next"'+dis(me)+'>Seguir</button></div>'+(me?'':waitFor(p.i));
+  curGame=null;
+  if(p.k=='x'){SFX.again();return show(tag('x')+'<h2>¡Tira otra vez!</h2><p>'+nm+' vuelve a tirar el dado.</p>'+seguir)}
+  if(p.k=='a'){SFX.turbo();return show(tag('a')+'<h2>¡Turbo!</h2><p>'+nm+' ha salido disparado 3 casillas.</p>'+seguir)}
+  if(p.k=='r'){SFX.sad();return show(tag('r')+'<h2>¡Ooooh, no!</h2><p>'+nm+' retrocede 3 casillas.</p>'+seguir)}
+  if(p.k=='saved'){SFX.shield();return show(tag('r')+'<h2>¡Salvado por los pelos!</h2><p>El escudo de '+nm+' le libra de retroceder. Se ha gastado.</p>'+seguir)}
+  if(p.k=='s'){SFX.shield();return show(tag('s')+'<h2>¡Escudo!</h2><p>'+nm+' lleva escudo: la próxima casilla roja no le hará nada.</p>'+seguir)}
+  if(p.k=='c'){SFX.slide();const q=S.players[p.j];return show(tag('c')+'<h2>¡Cambio!</h2><p>'+nm+' cambia su sitio con <b>'+esc(q.name)+'</b>.</p><p>'+nm+' va a la casilla '+pl.pos+' y <b>'+esc(q.name)+'</b> a la '+q.pos+'.</p>'+seguir)}
+  if(p.k=='d'){SFX.sting();const others=S.players.map((q,k)=>k).filter(k=>k!=p.i);
+    return show(tag('d')+'<h2>¡Duelo!</h2><p>'+nm+', ¿a quién retas a un minijuego?</p><div class="chips">'+others.map(k=>'<button class="chip" data-a="rival" data-v="'+k+'"'+dis(me)+'>'+pdot(k)+'</button>').join('')+'</div>'+(me?'':waitFor(p.i)))}
+  if(p.k=='win'){show('<span class="tag" style="background:var(--sun)">Meta</span><h2>¡'+esc(pl.name)+' gana la Ronald Party!</h2><p>Ha llegado primero a la meta en la ronda '+S.round+'. ¡Gracias a todos por jugar!</p><div class="row"><button class="go" data-a="new">Nueva partida</button><button data-a="hide">Ver tablero</button></div>');SFX.fanfare();confetti();return}
+  const g=G(p.g);curGame=g;
+  const id=p.id;
+  const spin=async(title)=>{
+    if(!first)return;
+    show(title+'<p class="roul" id="rl">…</p>');
+    const all=MGD[segKey(S.cfg)],n=P0.calm?4:14;
+    for(let r=0;r<n;r++){if(!S||!S.pend||S.pend.id!==id||localOpen)return;const el=$('rl');if(el)el.textContent=rnd(all).n;SFX.tick();await sleep(60+r*14)}
+  };
+  if(p.k=='t'){
+    const h=tag('t')+'<h2>¡Reto para '+esc(pl.name)+'!</h2>';SFX.drum(1);await spin(h);
+    if(!S||!S.pend||S.pend.id!==id||localOpen)return;SFX.tada();
+    show(h+'<p class="roul">'+esc(g.n)+'</p>'+gameCard(g,S.cfg)+'<p><b>¿Lo ha conseguido?</b></p><div class="row"><button class="ok" data-a="reto" data-v="2"'+dis(me)+'>Sí: avanza 2</button><button data-a="reto" data-v="-1"'+dis(me)+'>Casi: retrocede 1</button></div>'+(me?'':waitFor(p.i)));autoSay();return}
+  if(p.k=='duel'){
+    const q=S.players[p.j],me2=me||canAct(p.j);
+    const h=tag('d')+'<h2>'+esc(pl.name)+' <span class="vs">VS</span> '+esc(q.name)+'</h2>';SFX.drum(.9);await spin(h);
+    if(!S||!S.pend||S.pend.id!==id||localOpen)return;SFX.tada();
+    show(h+'<p class="roul">'+esc(g.n)+'</p>'+gameCard(g,S.cfg)+'<p><b>¿Quién ha ganado?</b> Avanza 3 casillas.</p><div class="row"><button class="ok" data-a="duelwin" data-v="'+p.i+'"'+dis(me2)+'>'+esc(pl.name)+'</button><button class="ok" data-a="duelwin" data-v="'+p.j+'"'+dis(me2)+'>'+esc(q.name)+'</button><button data-a="next"'+dis(me2)+'>Empate</button></div>');autoSay();return}
+  if(p.k=='mg'){
+    const coop=p.coop,ok=anyMine();
+    const h='<span class="tag" style="background:var(--sun)">Fin de la ronda '+S.round+'</span><h2>¡Minijuego!</h2><div class="mode">'+(coop?'Todos juntos':'Todos contra todos')+'</div>';
+    if(first)SFX.suspense();await spin(h);
+    if(!S||!S.pend||S.pend.id!==id||localOpen)return;SFX.tada();
+    const who=coop
+     ?'<p><b>Es cooperativo: se gana juntos.</b> Si lo conseguís, todos volvéis a tirar.</p><div class="row"><button class="ok" data-a="coopwin"'+dis(ok)+'>¡Lo hemos conseguido!</button><button data-a="skipgame"'+dis(ok)+'>Esta vez no</button></div>'
+     :'<p><b>¿Quién ha ganado?</b> Toca a los ganadores (puede haber varios). Cada ganador vuelve a tirar.</p><div class="chips">'+S.players.map((x,k)=>'<button class="chip" data-a="pick" data-v="'+k+'"'+dis(ok)+'>'+pdot(k)+'</button>').join('')+'</div><div class="row"><button class="ok" data-a="winners"'+dis(ok)+'>Confirmar ganadores</button></div>';
+    show(h+'<p class="roul">'+esc(g.n)+'</p>'+gameCard(g,S.cfg)+who+'<div class="row"><button data-a="regame"'+dis(ok)+'>Otro minijuego</button><button data-a="skipgame"'+dis(ok)+'>Saltar</button></div>'+(online()?'<p class="note">Cualquiera puede confirmar el resultado: el primero que lo haga cuenta para todos.</p>':''));autoSay();return}
+}
+
+/* ---------- Reglas del juego ---------- */
+let MV=[];
+const setPos=(i,to,jump=false)=>{to=Math.max(0,Math.min(LAST,to));S.players[i].pos=to;MV.push({i,to,jump})};
+const newPend=o=>{S.pid=(S.pid||0)+1;o.id=S.pid;S.pend=o};
+function act(fn){
+  if(!S)return;
+  hist.push(JSON.stringify(S));if(hist.length>40)hist.shift();
+  MV=[];fn();
+  if(MV.length)S.mv={k:(S.mv?S.mv.k:0)+1,s:MV};
+  commit();
+}
+function win(i){S.over=true;newPend({k:'win',i})}
+function advance(){
+  if(S.over)return;
+  if(S.again){S.again=false;return}
+  if(S.phase=='bonus'){if(S.bonus.length)S.cur=S.bonus.shift();else{S.phase='normal';S.cur=0;S.round++}return}
+  if(S.cur<S.players.length-1){S.cur++;return}
+  const x=pick(S.cfg);newPend({k:'mg',i:0,g:x.i,coop:/c/.test(x.g.f||'')});
+}
+function endRound(w){
+  S.pend=null;S.bonus=w.slice();
+  if(S.bonus.length){S.phase='bonus';S.cur=S.bonus.shift()}else{S.phase='normal';S.cur=0;S.round++}
+}
+function land(i){
+  const p=S.players[i],t=B[p.pos];
+  if(p.pos==LAST)return win(i);
+  if(t=='n'){S.again=false;return advance()}
+  if(t=='x'){S.again=true;return newPend({k:'x',i})}
+  if(t=='a'){S.again=false;setPos(i,p.pos+3);if(p.pos==LAST)return win(i);return newPend({k:'a',i})}
+  if(t=='r'){if(p.shield){p.shield=false;return newPend({k:'saved',i})}setPos(i,p.pos-3);return newPend({k:'r',i})}
+  if(t=='s'){p.shield=true;return newPend({k:'s',i})}
+  if(t=='t'){return newPend({k:'t',i,g:pick(S.cfg).i})}
+  const others=S.players.map((q,k)=>k).filter(k=>k!=i);
+  if(t=='d'){if(!others.length)return advance();return newPend({k:'d',i})}
+  if(t=='c'){if(!others.length)return advance();const k=rnd(others),q=S.players[k],a=p.pos,b=q.pos;setPos(i,b,true);setPos(k,a,true);newPend({k:'c',i,j:k});if(p.pos==LAST)return win(i);if(q.pos==LAST)return win(k);return}
+  advance();
+}
+let rolling=false;
+function roll(n){
+  if(!S||S.over||S.pend||!settled()||!canAct(S.cur))return;
+  act(()=>{const i=S.cur,p=S.players[i];S.lastRoll={i,n,k:(S.lastRoll?S.lastRoll.k:0)+1};setPos(i,p.pos+n);land(i)});
+}
+
+/* ---------- Avisos ---------- */
+let toastT=null;
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),3500)}
+
+function confetti(){
+  if(P0.calm||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#ff4d5e','#ffd23f','#2f7df6','#38d27b','#ff74b0','#fff'];
+  const ps=Array.from({length:180},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,v:2+Math.random()*4,s:6+Math.random()*8,r:Math.random()*6,w:Math.random()*.2-.1,c:rnd(cols)}));
+  let f=0;
+  (function tick(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.y/30)*1.5;p.r+=p.w;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<280)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height)})();
+}
+
+/* ---------- Configuración ---------- */
+let draft={names:['',''],m:0,a:1,coop:false,calmg:false,where:'here'};
+try{Object.assign(draft,JSON.parse(localStorage.getItem('rp-draft'))||{})}catch(e){}
+function setup(){
+  const rows=draft.names.map((n,i)=>'<div class="r"><span class="dot" style="background:'+COLORS[i]+'"></span><input type="text" id="nm'+i+'" value="'+esc(n)+'" placeholder="Jugador '+(i+1)+'" maxlength="16" aria-label="Nombre del jugador '+(i+1)+'"><button data-a="del" data-v="'+i+'" aria-label="Quitar"'+(draft.names.length<=1?' disabled':'')+'>×</button></div>').join('');
+  const c={m:draft.m,a:draft.a,coop:draft.coop,calmg:draft.calmg};
+  const n=pool(c).length,tot=MGD[segKey(c)].length;
+  const W=[['here','En un solo dispositivo','Todos juntos con esta pantalla.'],['create','Online, cada uno en el suyo','Se crea una sala con código para jugar desde varios móviles, tablets u ordenadores.']];
+  modal('<div class="setup"><h2>¿Cómo jugamos?</h2>'+
+   '<h3>1. ¿Dónde jugáis?</h3><div class="modes w2">'+W.map(([k,t,d])=>'<button class="'+(draft.where==k?'sel':'')+'" data-a="where" data-w="'+k+'"'+(k!='here'&&!NETOK?' disabled':'')+'>'+t+'<span>'+d+'</span></button>').join('')+'</div>'+
+   (NETOK?'<div class="row"><button data-a="joinform">Unirme a una sala con código</button></div>':'<p class="note">'+(dbTried?'El modo online solo funciona abriendo el juego en Claude con la sesión iniciada.':'Preparando el modo online…')+'</p>')+
+   (online()&&draft.where=='create'?'<p class="note">Se usará tu sala actual, '+esc(ON.code)+': quien ya esté dentro verá la nueva partida.</p>':'')+
+   '<h3>2. Modo de juego</h3><div class="modes">'+MODOS.map((m,k)=>'<button class="'+(k==draft.m?'sel':'')+'" data-a="mode" data-v="'+k+'">'+esc(m.n)+'<span>'+esc(m.d)+'</span></button>').join('')+'</div>'+
+   (draft.m==2?'<p class="kit">'+esc(KIT)+' Cada minijuego dice qué material necesita.</p>':'')+
+   '<h3>3. Edad</h3><div class="ages">'+EDADES.map((e,k)=>'<button class="'+(k==draft.a?'sel':'')+'" data-a="age" data-v="'+k+'">'+e+'</button>').join('')+'</div>'+
+   (draft.a==0?'<p class="note">En 2-4 años las instrucciones se leen en voz alta solas.</p>':'')+
+   '<label class="tg"><input type="checkbox" id="oCoop"'+(draft.coop?' checked':'')+'> Solo minijuegos cooperativos (se gana juntos)</label>'+
+   '<label class="tg"><input type="checkbox" id="oCalm"'+(draft.calmg?' checked':'')+'> Solo minijuegos tranquilos (para días con poca energía)</label>'+
+   '<p class="note">'+(n<tot?n+' de '+tot:tot)+' minijuegos para este modo y edad.</p>'+
+   '<h3>4. ¿Quién juega?</h3><p class="note">De 1 a 9 jugadores. Se tira un dado de verdad y se mete el número, o se tira en la pantalla.'+(draft.where=='create'?' Escribid aquí a todos, también a los que jugarán desde otro dispositivo.':'')+'</p>'+rows+
+   '<div class="row"><button data-a="add"'+(draft.names.length>=9?' disabled':'')+'>Añadir jugador</button><button class="go" data-a="start">'+(draft.where=='create'?'Crear la sala':'¡Empezar la fiesta!')+'</button></div>'+
+   '<p class="note">Al final de cada ronda sale un minijuego de este modo y edad. Los ganadores vuelven a tirar; en los cooperativos, si lo conseguís, tiráis todos.</p></div>','setup');
+}
+const readDraft=()=>{draft.names=draft.names.map((n,i)=>{const el=$('nm'+i);return el?el.value:n});const a=$('oCoop'),b=$('oCalm');if(a)draft.coop=a.checked;if(b)draft.calmg=b.checked;try{localStorage.setItem('rp-draft',JSON.stringify(draft))}catch(e){}};
+const CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+async function newCode(){
+  if(P2P)return Array.from({length:5},()=>rnd([...CH])).join('');
+  for(let t=0;t<6;t++){const c=Array.from({length:5},()=>rnd([...CH])).join('');
+    try{const s=await DB.doc('salas/'+c).get();if(!s.exists)return c}catch(e){return c}}
+  return Array.from({length:6},()=>rnd([...CH])).join('');
+}
+async function startGame(){
+  readDraft();
+  const fresh={players:draft.names.map((n,i)=>({name:n.trim().slice(0,16)||'Jugador '+(i+1),color:COLORS[i],pos:0,shield:false})),cfg:{m:draft.m,a:draft.a,coop:draft.coop,calmg:draft.calmg},cur:0,round:1,phase:'normal',bonus:[],again:false,used:[],over:false,pend:null,mv:null,seq:S&&online()?S.seq:0,pid:0,lastRoll:null};
+  if(draft.where=='create'&&NETOK){
+    if(!online()){modal('<h2>Creando la sala…</h2>','wait');ON.code=await newCode();ON.mine=null;ON.host=true;spectator=false;}
+    S=fresh;dpos=S.players.map(()=>0);Q=[];hist=[];drawBoard();
+    subscribe();commit();saveON();
+    return chooseMine(true);
+  }
+  if(online())leave(false);
+  S=fresh;dpos=S.players.map(()=>0);Q=[];hist=[];drawBoard();
+  localOpen=null;$('ov').classList.remove('show');commit();SFX.fanfare();
+}
+function chooseMine(created){
+  const sel=ON.mine||S.players.map((p,i)=>i);
+  modal('<div class="setup"><h2>'+(created?'¡Sala creada!':'¿Quién juega aquí?')+'</h2>'+
+   (created?'<p class="big-code">'+esc(ON.code)+'</p><p>Los demás abren este mismo juego en su dispositivo, tocan <b>Jugar online</b> y escriben este código.</p>':'')+
+   '<h3>¿Quién juega en este dispositivo?</h3><p class="note">Solo podrá tirar el dado por los jugadores marcados. Los demás lo harán desde su dispositivo.</p><div class="chips">'+S.players.map((p,i)=>'<button class="chip'+(sel.includes(i)?' sel':'')+'" data-a="mine" data-v="'+i+'">'+pdot(i)+'</button>').join('')+'</div>'+
+   '<div class="row"><button class="go" data-a="mineok">¡A jugar!</button></div></div>','mine');
+}
+function joinForm(msg){
+  modal('<div class="setup"><h2>Unirme a una sala</h2><p>Escribe el código que aparece en el dispositivo de quien creó la partida.</p><input type="text" id="jc" maxlength="6" autocomplete="off" placeholder="Código, por ejemplo K7PRM" aria-label="Código de la sala" style="text-transform:uppercase;font:24px Lilita One,sans-serif;letter-spacing:.1em;text-align:center">'+(msg?'<p class="warn">'+esc(msg)+'</p>':'')+'<div class="row"><button data-a="back">Volver</button><button class="go" data-a="join">Entrar</button></div></div>','join');
+}
+async function join(){
+  const code=($('jc').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(code.length<4)return joinForm('El código tiene 5 letras o números.');
+  modal('<h2>Buscando la sala…</h2>','wait');
+  if(P2P){
+    if(online())leave(false);
+    ON.code=code;ON.host=false;ON.mine=[];S=null;fails=0;
+    const r=await new Promise(res=>{joinWait=res;p2pStart();setTimeout(()=>{if(joinWait===res){joinWait=null;res(null)}},12000)});
+    if(!r){p2pStop();ON={code:null,mine:null};saveON();return joinForm('No encuentro esa sala abierta. Revisa el código, y que el dispositivo que la creó tenga el juego abierto.')}
+    S=r;dpos=S.players.map(p=>p.pos);Q=[];lastMv=S.mv?S.mv.k:null;hist=[];shownPend=null;
+    drawBoard();saveON();render();return chooseMine(false);
+  }
+  let s=null;try{s=await DB.doc('salas/'+code).get()}catch(e){return joinForm('No se ha podido conectar. Prueba otra vez en un momento.')}
+  let r=null;try{r=s.exists?clean(JSON.parse(s.data().s)):null}catch(e){}
+  if(!r)return joinForm('No hay ninguna partida con ese código. Revisa las letras.');
+  if(online()&&ON.code!==code)leave(false);
+  ON.code=code;ON.mine=[];spectator=false;S=r;dpos=S.players.map(p=>p.pos);Q=[];lastMv=S.mv?S.mv.k:null;hist=[];shownPend=null;
+  drawBoard();saveON();subscribe();render();chooseMine(false);
+}
+function leave(go=true){
+  if(P2P)p2pStop();
+  if(unsub){unsub();unsub=null}
+  ON={code:null,mine:null};saveON();spectator=false;netOk=null;
+  if(go){S=load();if(S)dpos=S.players.map(p=>p.pos);Q=[];shownPend=null;localOpen=null;$('ov').classList.remove('show');if(S){render();renderPend()}else setup()}
+}
+const load=()=>{try{return clean(JSON.parse(localStorage.getItem('rp-party')))}catch(e){return null}};
+function salaInfo(){
+  if(!online())return setup();
+  modal('<div class="setup"><h2>Sala '+esc(ON.code)+'</h2><p class="big-code">'+esc(ON.code)+'</p><p>Para entrar desde otro dispositivo: abrid este juego, tocad <b>Jugar online</b>, luego <b>Unirme a una sala</b>, y escribid el código.</p>'+(P2P?'<p class="note">No hace falta cuenta. La sala funciona mientras al menos un dispositivo tenga el juego abierto; si se cierran todos, la partida queda guardada y sigue cuando alguien vuelva a entrar con el código.</p>':'<p class="note">Cada persona necesita abrir el juego con su cuenta de Claude, y el dueño del juego tiene que habérselo compartido como editor. Sin eso, solo se puede mirar.</p>')+'<div class="row"><button data-a="minechg">Cambiar quién juega aquí</button><button data-a="leave">Salir de la sala</button><button class="go" data-a="back">Seguir</button></div></div>','sala');
+}
+
+function prefs(){
+  modal('<div class="setup"><h2>Luz y sonido</h2><p class="note">Para niños con sensibilidad a la luz o al ruido. Se guarda en este dispositivo.</p>'+
+   '<h3>Volumen de efectos y voz</h3><input class="rng" type="range" min="0" max="100" step="10" id="pVol" value="'+P0.vol+'" aria-label="Volumen"><p class="note" id="pVolT">'+(P0.vol?P0.vol+' %':'Sin sonido')+'</p>'+
+   '<label class="tg"><input type="checkbox" id="pCalm"'+(P0.calm?' checked':'')+'> Luz suave: colores más apagados, sin animaciones, sin confeti y sonidos más blandos</label>'+
+   '<label class="tg"><input type="checkbox" id="pVoice"'+(P0.voice?' checked':'')+'> Leer en voz alta los minijuegos de 2-4 años</label>'+
+   '<div class="row"><button data-a="testsnd">Probar sonido</button><button class="go" data-a="back">Listo</button></div></div>','prefs');
+  $('pVol').addEventListener('input',e=>{P0.vol=+e.target.value;$('pVolT').textContent=P0.vol?P0.vol+' %':'Sin sonido';savePrefs()});
+  $('pCalm').addEventListener('change',e=>{P0.calm=e.target.checked;applyPrefs();savePrefs()});
+  $('pVoice').addEventListener('change',e=>{P0.voice=e.target.checked;savePrefs()});
+}
+function catalog(){
+  const c=S?S.cfg:{m:draft.m,a:draft.a};
+  const list=MGD[segKey(c)];
+  modal('<h2>Minijuegos</h2><p><b>'+esc(MODOS[c.m].n)+' · '+EDADES[c.a]+'</b> · '+list.length+' juegos</p><div class="cat">'+list.map(g=>{
+    const pills=(g.f||'').split('').filter(Boolean).map(k=>'<span class="pill '+k+'">'+FL[k]+'</span>').join('')+(g.aj?'<span class="pill r">De una edad menor</span>':'');
+    return'<details><summary>'+esc(g.n)+' '+pills+'</summary><p>'+esc(g.d)+'</p><p><b>Se gana:</b> '+esc(g.w)+'</p>'+(g.aj?'<p><b>Ajuste:</b> '+esc(g.aj)+'</p>':'')+(g.m?'<p><b>Materiales:</b> '+esc(g.m)+'</p>':'')+'</details>'}).join('')+'</div><div class="row"><button class="go" data-a="back">Cerrar</button></div>','cat');
+}
+
+/* ---------- Eventos ---------- */
+$('dice').innerHTML=[1,2,3,4,5,6].map(n=>'<button data-a="roll" data-v="'+n+'" aria-label="Ha salido un '+n+'">'+pips(n)+'</button>').join('');
+document.addEventListener('click',async e=>{
+  ac();
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
+  const a=b.dataset.a,v=+b.dataset.v,P=S&&S.pend;
+  if(a!='roll')SFX.click();
+  if(a=='roll')return roll(v);
+  if(a=='speak'){if(curGame&&!say(gameText(curGame)))b.textContent='Este navegador no puede leer en voz alta';return}
+  if(a=='testsnd')return SFX.tada();
+  if(a=='back')return closeLocal();
+  if(a=='hide'){hush();$('ov').classList.remove('show');return}
+  if(a=='where'){readDraft();draft.where=b.dataset.w;return setup()}
+  if(a=='mode'){readDraft();draft.m=v;return setup()}
+  if(a=='age'){readDraft();draft.a=v;return setup()}
+  if(a=='add'){readDraft();if(draft.names.length<9)draft.names.push('');return setup()}
+  if(a=='del'){readDraft();draft.names.splice(v,1);return setup()}
+  if(a=='start')return startGame();
+  if(a=='joinform')return joinForm();
+  if(a=='join')return join();
+  if(a=='mine'){b.classList.toggle('sel');return}
+  if(a=='mineok'){ON.mine=[...document.querySelectorAll('[data-a=mine].sel')].map(x=>+x.dataset.v);saveON();closeLocal();render();return}
+  if(a=='minechg')return chooseMine(false);
+  if(a=='leave')return leave(true);
+  if(a=='new'){localOpen=null;if(S)draft.names=S.players.map(p=>p.name);draft.where=online()?'create':'here';return setup()}
+  if(a=='newok'){if(S)draft.names=S.players.map(p=>p.name);draft.where=online()?'create':'here';return setup()}
+  if(!P||shownPend!==P.id)return;
+  if(a=='next')return act(()=>{S.pend=null;advance()});
+  if(a=='reto')return act(()=>{const i=P.i;S.pend=null;setPos(i,S.players[i].pos+v);if(S.players[i].pos==LAST)return win(i);S.again=false;advance()});
+  if(a=='rival')return act(()=>{newPend({k:'duel',i:P.i,j:v,g:pick(S.cfg,g=>!/c/.test(g.f||'')).i})});
+  if(a=='duelwin')return act(()=>{S.pend=null;setPos(v,S.players[v].pos+3);if(S.players[v].pos==LAST)return win(v);advance()});
+  if(a=='pick'){b.classList.toggle('sel');picks[b.classList.contains('sel')?'add':'delete'](v);return}
+  if(a=='winners'){const w=[...picks].sort((x,y)=>x-y);return act(()=>endRound(w))}
+  if(a=='coopwin')return act(()=>endRound(S.players.map((p,i)=>i)));
+  if(a=='regame')return act(()=>{const x=pick(S.cfg);newPend({k:'mg',i:0,g:x.i,coop:/c/.test(x.g.f||'')})});
+  if(a=='skipgame')return act(()=>endRound([]));
+});
+$('vroll').addEventListener('click',async()=>{
+  if(!S||S.over||S.pend||!settled()||!canAct(S.cur)||rolling)return;
+  rolling=true;render();SFX.dice();
+  modal('<h2>Dado virtual</h2><div class="big-die'+(P0.calm?'':' spin')+'" id="die">'+pips(1)+'</div>','die');
+  for(let r=0;r<12;r++){$('die').innerHTML=pips(1+Math.floor(Math.random()*6));await sleep(70)}
+  const n=1+Math.floor(Math.random()*6);
+  $('die').classList.remove('spin');$('die').innerHTML=pips(n);SFX.boing();
+  await sleep(800);rolling=false;localOpen=null;$('ov').classList.remove('show');roll(n);
+});
+$('bCfg').addEventListener('click',()=>{ac();prefs()});
+$('bCat').addEventListener('click',()=>{if(!rolling)catalog()});
+$('bSala').addEventListener('click',()=>{if(rolling)return;if(online())return salaInfo();readDraft();draft.where=NETOK?'create':'here';if(S)draft.names=S.players.map(p=>p.name);setup()});
+$('bUndo').addEventListener('click',()=>{if(rolling||!hist.length||!settled())return;const seq=S.seq;S=JSON.parse(hist.pop());S.seq=seq;dpos=S.players.map(p=>p.pos);Q=[];lastMv=S.mv?S.mv.k:null;shownPend=null;localOpen=null;$('ov').classList.remove('show');commit()});
+$('bNew').addEventListener('click',()=>{if(rolling)return;if(!S)return setup();modal('<h2>¿Nueva partida?</h2><p>'+(online()?'Todos los de la sala verán la partida nueva.':'Se perderá la partida actual.')+'</p><div class="row"><button class="go" data-a="newok">Sí, empezar otra</button><button data-a="back">Seguir jugando</button></div>','confirm')});
+document.addEventListener('keydown',e=>{
+  if(e.key=='Enter'&&e.target.id=='jc'){e.preventDefault();return join()}
+  if($('ov').classList.contains('show')||!S||e.target.tagName=='INPUT')return;
+  if(e.key>='1'&&e.key<='6'){ac();roll(+e.key)}
+});
+
+/* ---------- Arranque ---------- */
+let dbTried=false;
+drawBoard();
+if(online()){
+  try{S=clean(JSON.parse(localStorage.getItem('rp-party-online')))}catch(e){S=null}
+  if(S){dpos=S.players.map(p=>p.pos);lastMv=S.mv?S.mv.k:null;render()}
+  else modal('<h2>Conectando a la sala '+esc(ON.code)+'…</h2>','wait');
+}else{
+  S=load();
+  if(S){dpos=S.players.map(p=>p.pos);lastMv=S.mv?S.mv.k:null;render();renderPend()}else setup();
+}
+render();
+(async()=>{
+  if(P2P){dbTried=true;if(online())p2pStart();if(localOpen=='setup')setup();render();return}
+  try{DB=window.claude&&claude.use?await claude.use('db'):null}catch(e){DB=null}
+  NETOK=!!DB;
+  dbTried=true;
+  if(DB&&online())subscribe();
+  else if(!DB&&online()){toast('No se puede conectar a la sala desde aquí.');leave(true)}
+  if(localOpen=='setup')setup();
+  render();
+})();
+
+}
+</script>
+</body>
+</html>
