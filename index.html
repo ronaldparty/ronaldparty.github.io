@@ -210,6 +210,8 @@ main{max-width:1240px;margin:0 auto;padding:4px 16px 40px;display:grid;grid-temp
 .cat summary .pill{font-size:12px}
 .rng{width:100%;accent-color:var(--acc);min-height:44px}
 .spk{background:#2f7df6;color:#fff;box-shadow:0 4px 0 #1a4fae}
+.carta{background:linear-gradient(135deg,#fff6d6,#ffe08a);color:#10243a;border:3px solid #10243a;border-radius:20px;padding:14px;margin:14px 0;box-shadow:0 5px 0 #10243a}.clab{font-weight:900;margin:0 0 6px;font-size:14px}.cq{font:clamp(24px,5vw,34px) 'Lilita One',sans-serif;line-height:1.15;margin:6px 0}.cq.hid{font-size:56px;opacity:.5}.ca{font-weight:900;font-size:20px;color:#a5122a;margin-top:6px}.cans{background:#fff}.cl3{text-align:left;margin:6px 0;padding-left:22px;font-weight:800;font-size:18px}.cl3 li{margin:4px 0}.carta .row{margin-top:8px}.carta button:not(.go){background:#fff;color:#10243a}
+.crono{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:10px 0}.ct{font:40px 'Lilita One',sans-serif;min-width:3.5ch;color:var(--ink)}.ct.end{color:var(--acc)}
 .modes.w2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){.modes.w2{grid-template-columns:minmax(0,1fr)}}
 .big-code{font:clamp(44px,10vw,64px) 'Lilita One',sans-serif;letter-spacing:.12em;color:var(--acc);text-align:center;margin:6px 0}
 .warn{color:var(--acc);font-weight:900}
@@ -535,19 +537,152 @@ function render(hop=-1){
 
 /* ---------- Ventanas ---------- */
 let localOpen=null,shownPend=null,curGame=null,picks=new Set();
-function show(h){$('mc').innerHTML=h;$('ov').classList.add('show');const f=$('mc').querySelector('button:not(:disabled),input');if(f)f.focus()}
+function show(h){$('mc').innerHTML=h;showCard();$('ov').classList.add('show');const f=$('mc').querySelector('button:not(:disabled),input');if(f)f.focus()}
 function modal(h,kind='local'){localOpen=kind;show(h)}
 function closeLocal(){hush();localOpen=null;$('ov').classList.remove('show');shownPend=null;if(!S)return setup();renderPend()}
 const tag=t=>'<span class="tag" style="background:'+T[t].c+'">'+T[t].nm+'</span>';
 const pdot=i=>'<span class="dot" style="width:18px;height:18px;background:'+S.players[i].color+'"></span> '+esc(S.players[i].name);
 const dis=ok=>ok?'':' disabled';
 const waitFor=i=>S.players[i]?'<p class="note">Esperando a que '+esc(S.players[i].name)+' conteste desde su dispositivo.</p>':'';
+/* ---------- Cartas e ideas para los minijuegos ---------- */
+const DK={
+ emoji:['😀 Feliz','😮 Sorpresa','😢 Triste','😠 Enfadado','😴 Dormido','😂 Muerto de risa','😱 Susto','😋 Rico, rico','😉 Guiño','😛 Lengua fuera','🤔 Pensando','😎 Chulito','🥶 Mucho frío','🥵 Mucho calor','😍 Enamorado','🤢 Puaj, qué asco','😇 Angelito','🤪 Loco loco','😬 Uy, qué apuro','🥱 Bostezo','😗 Silbando','🤫 Silencio','🤓 Empollón','🥳 De fiesta'],
+ animal:['🐶 Perro','🐱 Gato','🐮 Vaca','🐷 Cerdo','🐸 Rana','🦁 León','🐵 Mono','🐔 Gallina','🦆 Pato','🐑 Oveja','🐴 Caballo','🐘 Elefante','🐍 Serpiente','🐝 Abeja','🦉 Búho','🐺 Lobo','🐻 Oso','🐧 Pingüino','🐰 Conejo','🦒 Jirafa','🐊 Cocodrilo','🐬 Delfín','🦀 Cangrejo','🐢 Tortuga','🦖 Dinosaurio','🐌 Caracol','🦋 Mariposa','🐙 Pulpo','🦩 Flamenco','🐨 Koala'],
+ peli:['El Rey León','Frozen','Toy Story','Buscando a Nemo','Shrek','Coco','Up','Cars','Los Increíbles','Ratatouille','Encanto','Vaiana','Spider-Man','Mi villano favorito','Del revés','La Sirenita','Aladdín','Peter Pan','Pinocho','Blancanieves','Mary Poppins','Jurassic Park','E.T.','Kung Fu Panda','Madagascar','Zootrópolis','Monstruos S.A.','WALL·E','Los Minions','Harry Potter','La Bella y la Bestia','Cenicienta','El libro de la selva','Dumbo','Tarzán','Lilo y Stitch','Hotel Transilvania','Gru','Paddington','Super Mario Bros'],
+ personaje:['Pikachu','Spider-Man','Elsa','Mickey Mouse','Bob Esponja','Peppa Pig','Batman','Superman','Harry Potter','Shrek','Buzz Lightyear','Woody','Nemo','Simba','Mario','Hulk','Caperucita Roja','Papá Noel','Un pirata','Una bruja','Un astronauta','Un superhéroe','Un dragón','Un robot','Un fantasma','Una sirena','Un rey','Una princesa','Un vampiro','Un mago','Messi','Una momia'],
+ palabra:['Cohete','Helado','Bicicleta','Pizza','Paraguas','Dinosaurio','Castillo','Avión','Guitarra','Tortuga','Volcán','Robot','Fantasma','Pirata','Tren','Arcoíris','Cumpleaños','Playa','Nieve','Barco','Payaso','Mariposa','Teléfono','Cepillo de dientes','Escoba','Reloj','Globo','Tarta','Zapato','Pelota','Libro','Caracol','Sol','Luna','Estrella','Árbol','Flor','Coche','Sombrero','Gafas'],
+ dibujo:['Sol','Casa','Gato','Árbol','Pez','Flor','Coche','Nube','Corazón','Estrella','Barco','Manzana','Pájaro','Helado','Luna','Globo','Seta','Caracol','Mariposa','Pelota','Tarta','Cohete','Fantasma','Dragón','Robot','Castillo','Paraguas','Gafas','Reloj','Arcoíris'],
+ accion:['Cepillarse los dientes','Nadar','Ser bombero apagando un fuego','Cocinar una tortilla','Ser médico','Conducir un autobús','Pescar','Montar en bici','Bailar ballet','Jugar al fútbol','Ponerse los zapatos','Comer espaguetis','Hacer la cama','Peinarse','Ser un mago','Lavar el coche','Escalar una montaña','Tocar el piano','Hacer surf','Ser un astronauta en la luna','Pintar una pared','Hacer una foto','Pasear al perro','Ser un robot','Abrir un regalo','Comer un limón','Patinar sobre hielo','Volar como un pájaro','Inflar un globo','Ser camarero con una bandeja'],
+ emocion:['Alegría','Tristeza','Enfado','Miedo','Sorpresa','Asco','Orgullo','Vergüenza','Nervios','Calma','Aburrimiento','Celos','Ilusión','Cansancio','Confusión','Ternura','Timidez','Emoción de cumpleaños','Impaciencia','Alivio','Curiosidad','Agradecimiento'],
+ pose:['🌳 Árbol: un pie apoyado en la otra pierna y brazos arriba','🐱 Gato: a cuatro patas, espalda redonda','🐶 Perro: manos y pies en el suelo, culete arriba','🦩 Flamenco: a la pata coja','⭐ Estrella: piernas abiertas y brazos en cruz','🐍 Cobra: tumbado boca abajo, levanta el pecho','🦋 Mariposa: sentado, plantas de los pies juntas, mueve las rodillas','🐸 Rana: en cuclillas con las manos en el suelo','🐢 Tortuga: sentado, abrázate las rodillas','🦒 Jirafa: de puntillas, cuello muy estirado','🌙 Luna: brazos arriba e inclínate a un lado','🐻 Oso: camina despacio con pasos grandes','🦅 Águila: brazos abiertos como alas','🌉 Puente: tumbado boca arriba, levanta la cadera','🪑 Silla invisible: rodillas dobladas como si te sentaras'],
+ gesto:['Saca la lengua','Cejas arriba','Mejillas hinchadas','Guiño con un ojo','Boca de pez','Nariz arrugada','Sonrisa enorme','Cara de sorpresa','Ojos bizcos','Morritos de beso','Boca muy abierta','Mueve las orejas (o inténtalo)','Cara de dormido','Cara de león rugiendo'],
+ orden:['Ronald dice: saca la lengua','Ronald dice: toca tu nariz','Levanta un brazo','Ronald dice: cierra los ojos','Ronald dice: aplaude dos veces','Sonríe','Ronald dice: tócate una oreja','Ronald dice: mueve la cabeza','Guiña un ojo','Ronald dice: pon cara de susto','Ronald dice: levanta las cejas','Saluda con la mano','Ronald dice: sopla fuerte','Ronald dice: tócate la cabeza','Ponte de pie','Ronald dice: haz como un gato','Da una palmada','Ronald dice: imita un mono'],
+ color:['🔴 Rojo','🔵 Azul','🟡 Amarillo','🟢 Verde','🟠 Naranja','🟣 Morado','⚪ Blanco','⚫ Negro','🟤 Marrón','🩷 Rosa'],
+ forma:['Bola','Churro','Serpiente','Estrella','Corazón','Caracol','Gusano','Plátano','Seta','Muñeco de nieve','Cuadrado','Triángulo','Nube','Flor','Pez'],
+ cuerpo:['Nariz','Orejas','Rodillas','Codos','Barriga','Cabeza','Hombros','Pies','Manos','Ojos','Boca','Espalda','Tobillos','Pelo','Barbilla','Mejillas'],
+ sino:['¿El pez vuela?','¿La vaca dice muu?','¿Los coches comen helado?','¿El sol sale de noche?','¿Los perros ladran?','¿Las jirafas tienen el cuello corto?','¿La nieve es caliente?','¿Los pájaros tienen plumas?','¿Las tortugas corren mucho?','¿Las manzanas crecen en los árboles?','¿Los elefantes vuelan?','¿El agua moja?','¿Los gatos dicen guau?','¿La luna es de queso?','¿Los bebés usan chupete?','¿Las ranas saltan?'],
+ verdad:['Los pulpos tienen tres corazones|Verdad','Los camellos guardan agua en la joroba|Mito: guardan grasa','Las jirafas duermen muy poco|Verdad','Los peces de colores solo recuerdan 3 segundos|Mito: recuerdan meses','La miel nunca se estropea|Verdad','Los murciélagos son ciegos|Mito: ven y además usan el eco','El corazón de una ballena azul es tan grande como un coche|Verdad','Las vacas tienen cuatro estómagos|Mito: tienen uno con cuatro partes','Un caracol puede dormir tres años|Verdad','La Gran Muralla China se ve desde la Luna|Mito','Los pingüinos viven en el Polo Norte|Mito: viven en el sur','Las abejas bailan para hablar entre ellas|Verdad','Los tiburones existían antes que los dinosaurios|Verdad','Los avestruces esconden la cabeza en la tierra|Mito','Tu nariz y tus orejas no paran de crecer|Verdad','Los toros se enfadan con el color rojo|Mito: no distinguen bien el rojo'],
+ trivial:['¿Cuántas patas tiene una araña?|8','¿Cuál es el planeta más grande?|Júpiter','¿De qué color es la sangre del pulpo?|Azul','¿Cuántos días tiene una semana?|7','¿Qué animal es el más alto?|La jirafa','¿En qué país están las pirámides de Guiza?|Egipto','¿Cuántos colores tiene el arcoíris?|7','¿Qué deporte juega Messi?|Fútbol','¿Cuál es el océano más grande?|El Pacífico','¿Qué planeta es el planeta rojo?|Marte','¿Cuántos jugadores hay en un equipo de baloncesto en la pista?|5','¿Qué gas respiramos para vivir?|Oxígeno','¿Cómo se llama el muñeco de nieve de Frozen?|Olaf','¿Cuántos huesos tiene el cuerpo de un adulto, más o menos?|206','¿Qué instrumento tiene teclas blancas y negras?|El piano','¿Cuál es la capital de Francia?|París','¿Qué animal pone huevos y da leche?|El ornitorrinco','¿Cuántos minutos tiene una hora?|60','¿De qué se alimentan los pandas?|Bambú','¿Qué ciudad tiene la Torre Eiffel?|París'],
+ trabalenguas:['Tres tristes tigres tragaban trigo en un trigal','Pablito clavó un clavito, ¿qué clavito clavó Pablito?','El perro de San Roque no tiene rabo','Pepe Pecas pica papas con un pico','Erre con erre cigarro, erre con erre barril','Como poco coco como, poco coco compro','Mi mamá me mima mucho','Pancha plancha con cuatro planchas','Juan junta juncos junto a la zanja','Un tigre, dos tigres, tres tigres'],
+ refran:['A quien madruga…|…Dios le ayuda','Más vale pájaro en mano…|…que ciento volando','No por mucho madrugar…|…amanece más temprano','Perro ladrador…|…poco mordedor','En boca cerrada…|…no entran moscas','Ojos que no ven…|…corazón que no siente','A buen hambre…|…no hay pan duro','Dime con quién andas…|…y te diré quién eres','Camarón que se duerme…|…se lo lleva la corriente','Más vale tarde…|…que nunca','Quien siembra vientos…|…recoge tempestades','Cría cuervos…|…y te sacarán los ojos','Al mal tiempo…|…buena cara','Del dicho al hecho…|…hay mucho trecho','El que la sigue…|…la consigue'],
+ historia:['Había una vez un dragón que tenía miedo a la oscuridad…','Un día, el perro de la abuela empezó a hablar…','En el fondo del mar había un castillo de caramelo…','Una mañana, todos los zapatos del mundo desaparecieron…','Un niño encontró una puerta secreta debajo de su cama…','La luna se cayó del cielo y aterrizó en el patio…','Un robot quería aprender a bailar…','Un pirata perdió su mapa del tesoro en una pizzería…','El hospital se llenó de globos que hablaban…','Una tortuga decidió correr una maratón…'],
+ prohibida:['Playa: arena, mar, sol, bañador','Pizza: queso, tomate, Italia, horno','Perro: ladrar, mascota, guau, hueso','Navidad: regalos, árbol, diciembre, Papá Noel','Fútbol: balón, gol, portero, equipo','Colegio: profesor, clase, deberes, aula','Helado: frío, verano, cucurucho, chocolate','Médico: hospital, enfermo, bata, curar','Avión: volar, aeropuerto, piloto, alas','Cumpleaños: tarta, velas, regalos, años','Elefante: trompa, grande, gris, orejas','Nieve: frío, blanco, invierno, muñeco','Teléfono: llamar, móvil, hablar, pantalla','Dinosaurio: extinguido, grande, Jurassic, prehistoria','Pirata: barco, parche, tesoro, loro'],
+ prefieres:['¿Playa o montaña?','¿Volar o ser invisible?','¿Pizza o hamburguesa?','¿Perro o gato?','¿Frío o calor?','¿Dulce o salado?','¿Leer un libro o ver una peli?','¿Vivir en un castillo o en una nave espacial?','¿Hablar con los animales o hablar todos los idiomas?','¿Ser un dragón o un unicornio?','¿Desayunar tortitas o cereales?','¿Mañana o noche?','¿Superfuerza o supervelocidad?','¿Viajar al pasado o al futuro?','¿Helado de chocolate o de fresa?'],
+ absurdo:['Los lunes deberían ser domingo','Los perros deberían ir al colegio','El helado debería ser la comida principal','Todos deberíamos llevar sombrero de pirata','Las camas deberían tener ruedas','Los deberes deberían hacerlos los padres','Deberíamos hablar cantando','Los coches deberían volar','Las vacaciones deberían durar todo el año','Los calcetines desparejados son mejores','La pizza con piña es la mejor del mundo','Los dinosaurios deberían volver'],
+ cartero:['…para quien lleve algo azul','…para quien tenga hermanos','…para quien le guste la pizza','…para quien tenga mascota','…para quien lleve calcetines','…para quien haya visto el mar','…para quien sepa silbar','…para quien tenga el pelo largo','…para quien le guste dibujar','…para quien haya desayunado leche','…para quien lleve algo rojo','…para quien tenga un peluche favorito','…para quien le guste bailar','…para quien haya montado en avión'],
+ quien:['¿Quién de nosotros ha ido a la nieve?','¿Quién se ríe más fuerte?','¿Quién come más despacio?','¿Quién canta mejor en la ducha?','¿Quién sería el mejor superhéroe?','¿Quién cuenta los mejores chistes?','¿Quién se despierta antes?','¿Quién tiene más imaginación?','¿Quién sería el mejor cocinero?','¿Quién baila mejor?'],
+ preguntas:['¿Cuál es tu comida favorita?','Si fueras un animal, ¿cuál serías?','¿Qué superpoder te gustaría tener?','¿Cuál es el mejor día que recuerdas?','¿Qué te hace reír siempre?','¿A dónde te gustaría viajar?','¿Qué quieres ser de mayor?','¿Cuál es tu película favorita?','¿Qué es lo primero que harás al salir del hospital?','¿Qué canción te pone contento?','Si tuvieras un dragón, ¿cómo se llamaría?','¿Cuál es tu juego favorito?'],
+ mision:['Consigue que alguien diga «plátano»','Haz que alguien se ría sin que sepa por qué','Consigue que alguien diga tu nombre tres veces','Haz que alguien levante la mano','Consigue que alguien diga «¿qué?»','Haz que alguien cante algo','Consigue que alguien hable de animales','Haz que alguien te pregunte la hora','Consigue que alguien diga «vale»','Haz que alguien se toque la nariz'],
+ rara:['Zascandil|Persona inquieta que va de un lado a otro sin hacer nada útil','Bigardo|Persona vaga','Petricor|El olor de la tierra mojada después de llover','Cuchipanda|Comida alegre entre varias personas','Gaznápiro|Persona torpe o simplona','Morrocotudo|Muy grande o importante','Zarandaja|Cosa sin importancia','Pichiglás|Planta silvestre parecida a la manzanilla','Ñiquiñaque|Persona o cosa despreciable','Abrazafarolas|Persona muy torpe y vaga','Cantimplora|Botella para llevar agua de excursión','Chisgarabís|Persona entrometida y de poco provecho'],
+ emojipeli:['🦁👑|El Rey León','❄️👸⛄|Frozen','🐠🔍|Buscando a Nemo','🧸🤠🚀|Toy Story','🎈🏠👴|Up','🕷️🧑|Spider-Man','🐀👨‍🍳|Ratatouille','🦖🏝️|Jurassic Park','🧜‍♀️🌊|La Sirenita','👽📞🏠|E.T.','🐼🥋|Kung Fu Panda','🚗⚡|Cars','💀🎸🌼|Coco','🧙‍♂️⚡👓|Harry Potter','👹🚪👧|Monstruos S.A.','🤖🌱|WALL·E'],
+ tararea:['Cumpleaños feliz','Los pollitos dicen','Un elefante se balanceaba','Debajo de un botón','Estrellita, ¿dónde estás?','La vaca Lola','Soy una taza','Cinco lobitos','El patio de mi casa','Hola, Don Pepito','Libre soy (Frozen)','Hakuna Matata','Jingle Bells','La cucaracha','Baby Shark','Arroz con leche'],
+ remoto:['⏸️ Pausa','⏪ Rebobinar','🐢 Cámara lenta','⏩ Avance rápido','🔇 Silencio','🔁 Repetir','🔄 Al revés','🎵 Modo musical','🤖 Modo robot','🌙 Modo dormido'],
+ muecas:['Cara de pirata','Sorpresa máxima','Cara de limón ácido','Cara de monstruo','Cara de sueño','Cara de pez','Cara de vampiro','Cara de abuelito','Cara de rey enfadado','Cara de bebé'],
+ sitio:['Torre Eiffel|París, Francia','Pirámides de Guiza|Egipto','Estatua de la Libertad|Nueva York, Estados Unidos','Gran Muralla|China','Sagrada Familia|Barcelona, España','Coliseo|Roma, Italia','Big Ben|Londres, Reino Unido','Machu Picchu|Perú','Taj Mahal|India','Ópera de Sídney|Australia','Cristo Redentor|Río de Janeiro, Brasil','Alhambra|Granada, España','Torre de Pisa|Italia','Monte Fuji|Japón'],
+ cumplido:['Me encanta cómo te ríes','Eres muy valiente','Siempre tienes buenas ideas','Haces que los demás se sientan bien','Eres muy divertido','Ayudas a todo el mundo','Dibujas genial','Me gusta jugar contigo','Eres muy buen amigo','Nunca te rindes','Tienes mucha imaginación','Cuentas las mejores historias'],
+ premio:['Premio a la mejor risa','Premio al más valiente','Premio a la mejor idea','Premio al mejor compañero','Premio al más gracioso','Premio a la mejor mímica','Premio al más paciente','Premio al mejor animador'],
+ tema:['Un superhéroe del hospital','Un animal inventado','Mi día perfecto','Una aventura en el espacio','Una fiesta de dinosaurios','Un viaje bajo el mar','El robot que cocinaba','Un castillo encantado','Lo que haré cuando salga','Mi mascota imaginaria','Un mundo de caramelo','La carrera más loca'],
+ talento:['Contar un chiste','Hacer un truco de magia','Cantar un trozo de canción','Imitar a un animal','Hacer una mueca imposible','Recitar un trabalenguas','Bailar 10 segundos','Hacer un dibujo rápido','Silbar una canción','Hacer una voz graciosa'],
+ reto:['Di 5 animales en 10 segundos','Imita a un animal sin hablar','Pon 3 caras distintas seguidas','Cuenta hasta 10 al revés','Di un trabalenguas sin fallar','Canta un trozo de canción','Haz reír a alguien sin tocarle','Aguanta 10 segundos sin parpadear','Di 3 cosas de color rojo','Inventa un nombre para un monstruo','Haz una pose de superhéroe','Di tu comida favorita como un robot'],
+ monstruo:['Tres ojos, alas de murciélago y zapatillas','Cuerpo de gelatina verde y un solo diente','Cabeza de pulpo, patas de pollo y gafas','Peludo, con cuernos de colores y cola de pez','Cuadrado, con ruedas y antenas que brillan','Largo como una serpiente, con mil patitas y sombrero','Redondo como un balón, con brazos larguísimos','Mitad dragón, mitad gato, con lazo en la cola'],
+ sonidoCasa:['🔔 Timbre','🚿 Grifo','🌀 Aspiradora','📞 Teléfono','🚪 Puerta','⏰ Despertador','🐶 Perro ladrando','🍳 Sartén friendo','🚗 Coche','💨 Secador de pelo','🫖 Tetera hirviendo','🧺 Lavadora'],
+ instrumento:['🥁 Tambor','🎸 Guitarra','🎹 Piano','🎺 Trompeta','🎻 Violín','🪇 Maracas','🎷 Saxofón','🪈 Flauta','🔔 Campana','🪘 Bongó'],
+ impostor:['Playa / Piscina','Perro / Gato','Pizza / Hamburguesa','Fútbol / Baloncesto','Avión / Helicóptero','Helado / Yogur','Sol / Luna','Libro / Revista','Tren / Autobús','Guitarra / Violín','Manzana / Pera','Castillo / Palacio'],
+ elemento:['🌍 ¡Tierra! (salta hacia delante)','💧 ¡Agua! (salta hacia atrás)','💨 ¡Aire! (brazos arriba)'],
+ semaforo:['🟢 Verde: muévete','🟡 Amarillo: despacio','🔴 Rojo: ¡quietos!'],
+ colorMov:['🔴 Rojo: salta','🔵 Azul: agáchate','🟢 Verde: gira'],
+ sonidoTam:['Sonido grave: ¡hazte grande!','Sonido agudo: ¡hazte una bolita!'],
+ viento:['🍃 Viento suave: muévete despacio','🌪️ Viento fuerte: gira en tu sitio'],
+ tormenta:['🌧️ Lluvia: dedos en las piernas','⚡ Trueno: pies en el suelo','💨 Viento: sopla'],
+ saludo:['👋 Agita la mano','😘 Beso al aire','🙌 Choca los cinco al aire','💪 Codo al aire','🙇 Reverencia','🤟 Saludo de rockero','🫡 Saludo militar','👍 Pulgar arriba'],
+ ritmo:['👏 👏 · 👏','👏 · 👏 👏','🦶 👏 🦶 👏','👏 👏 👏 · 🦶','🦶 🦶 👏','👏 · 🦶 · 👏 👏','🤚 pecho · 👏 · 🦶 🦶'],
+ respira:['Inspira por la nariz contando hasta 4, suelta el aire despacio contando hasta 6. Repetid 5 veces.'],
+ sombra:['🐦 Pájaro','🐶 Perro','🐰 Conejo','🦆 Pato','🐍 Serpiente','🦀 Cangrejo','🦋 Mariposa','🐌 Caracol'],
+ detalle:['Algo redondo y azul','Algo que haga ruido','Algo más pequeño que tu mano','Algo que empiece por «m»','Algo blando','Algo de dos colores','Algo que brille','Algo con letras','Algo que se pueda abrir','Algo verde'],
+ recuerda:['Playa','Cumpleaños','Nieve','Abuela','Verano','Chocolate','Música','Viaje','Perro','Lluvia','Fiesta','Domingo'],
+ escape:['Acertijo: Tengo agujas pero no pincho. ¿Qué soy?|Un reloj','Acertijo: Cuanto más le quitas, más grande se hace. ¿Qué es?|Un agujero','Acertijo: Blanco por dentro, verde por fuera; si quieres que te lo diga, espera.|La pera','Acertijo: Tiene dientes y no come, tiene cabeza y no es hombre.|El ajo','Acertijo: Vuela sin alas, llora sin ojos.|La nube','Acertijo: ¿Qué se moja mientras seca?|La toalla','Acertijo: Oro parece, plata no es.|El plátano','Acertijo: Tiene ojos y no ve, tiene agua y no la bebe.|El coco']
+};
+/* Mazos que se generan al momento */
+const LETRAS='ABCDEFGILMNOPRSTV';
+const CATS=['Animales','Comida','Nombres','Países','Colores','Cosas de casa','Profesiones','Frutas','Ropa','Deportes','Juguetes','Ciudades'];
+const GEN={
+ stop:()=>'Letra '+rnd([...LETRAS])+' · '+rnd(CATS),
+ letra:()=>'Letra '+rnd([...LETRAS]),
+ emoji3:()=>[0,1,2].map(()=>rnd(DK.emoji).split(' ')[0]).join('  '),
+ num:()=>{const n=1+Math.floor(Math.random()*6);return'●'.repeat(n)+'  ('+n+')'},
+ calc:()=>{const a=2+Math.floor(Math.random()*12),b=1+Math.floor(Math.random()*9),o=rnd(['+','−','×']);return a+' '+o+' '+b+' = ?|'+(o=='+'?a+b:o=='−'?a-b:a*b)},
+ palabras3:()=>{const p=[...DK.palabra];return[0,1,2].map(()=>p.splice(Math.floor(Math.random()*p.length),1)[0]).join(' · ')},
+ morse:()=>{const w=rnd(['SOL','MAR','OSO','PAN','LUZ','SI','NO']);const M={A:'·−',B:'−···',L:'·−··',M:'−−',N:'−·',O:'−−−',P:'·−−·',R:'·−·',S:'···',I:'··',U:'··−',Z:'−−··'};return w+'|'+[...w].map(c=>M[c]).join('  ')},
+ cifras:()=>{const n=[1,2,3,4,5,6,7,8,9,10,25,50];const s=[0,1,2,3,4].map(()=>rnd(n));return'Llega al '+(100+Math.floor(Math.random()*400))+' con: '+s.join(', ')}
+};
+/* Qué carta lleva cada minijuego: mazo, modo (s secreta para quien juega, o a la vista, l tres ideas) y segundos de cronómetro */
+const MAP={
+ 'Pon cara de emoji':'emoji o 30','Emoji Express':'emoji o 30','Emoji Combo':'emoji3 o 30','Pinta el emoji':'emoji o 120','Máscara de emoji':'emoji o 60','Foto de caras':'emoji o 20','Emoji gigante':'emoji o 60','¿Cómo me siento?':'emoji s 30','Tarjetas de emociones':'emocion o 20',
+ 'Habla como el animal':'animal o 20','El grito de la selva':'animal s 30','¿Quién hace este ruido?':'animal s 30','Muévete como el animal':'animal o 30','Karaoke animal':'animal o 60','Adivina quién soy':'animal s 60','Familias de animales':'animal s 60','Relevos de mímica':'animal s 60','Sombras con la mano':'sombra o 30','Sombras con linterna':'sombra o 30',
+ 'Mímica de películas':'peli s 60','Mímica de cara':'peli s 60','Mímica en cadena':'accion s 60','Mímica por equipos':'palabra s 60','Emojipelícula':'emojipeli o 45',
+ '¿Quién soy? en la frente':'personaje f 60','¿Quién es quién?':'personaje f 120','Qué hay en mi espalda':'palabra f 90',
+ 'Dibuja y adivina':'dibujo s 60','Pictionary online':'dibujo s 60','Pictionary proyectado':'dibujo s 60','Pictionary de papel':'dibujo s 60','Dibujando a ciegas':'dibujo s 90','Dibujo a ciegas':'dibujo s 90','Dibujo descrito':'dibujo s 90','Ahorcado de dibujos':'dibujo s 120','Ahorcado en equipo':'palabra s 120','Bingo de dibujos':'dibujo o 0','Monstruo por descripción':'monstruo s 120','Crea tu monstruo':'monstruo o 120','Ponle ojos al monstruo':'monstruo o 60',
+ 'Charada de emociones':'emocion s 45','Detective de emociones':'emocion s 45','Teatro de máscaras':'emocion o 120','El ascensor de emociones':'emocion o 0',
+ 'Yoga de animales':'pose o 20','Reto de yoga':'pose o 30','Yoga en parejas sin tocarse':'pose o 30','Estatuas con pose':'pose o 30',
+ 'El espejo mágico':'gesto o 30','Espejo a distancia':'gesto o 45','Sigue al líder':'gesto o 45','Descubre al director':'gesto o 60','Caras congeladas':'muecas o 30','Galería de muecas':'muecas o 30','Muecas con ranking':'muecas o 20','Cara de póker':'reto o 30','Música de las caras':'gesto o 30','El gesto viajero':'gesto s 60','El gesto paranoico':'gesto s 60',
+ 'Ronald dice':'orden o 0','Ronald dice (cuerpo)':'orden o 0','Toca tu nariz':'cuerpo o 0','Me pica':'cuerpo o 0',
+ '¡Todo rojo!':'color o 30','Veo veo de cerca':'color o 30','Pececitos':'color o 20','Clasifica colores':'color o 60','Pinzas en la caja':'color o 60','Rueda de colores':'color o 30','Collage de colores':'color o 180','Notas de colores':'color o 0','Mariposas a su flor':'color o 20','Pegatinas a su casa':'color o 60',
+ 'Plastilina dice':'forma o 45','Estampa con esponja':'forma o 60',
+ 'Cuenta con los dedos':'num o 0','Cuenta saltos':'num o 0','Tambor eco':'ritmo o 0','Palmas con ritmo':'ritmo o 0','Percusión corporal':'ritmo o 0','Ritmo en cadena':'ritmo o 0','Ritmo de guiños':'ritmo o 0','Pedro llama a Pablo':'ritmo o 0','Pedro llama a Pablo pro':'ritmo o 0','Simón de sonidos':'ritmo o 0',
+ 'Sí o no con la cabeza':'sino o 0','Sí o no con los brazos':'sino o 0','Verdadero o falso moviéndose':'verdad o 0','¿Verdad o mito?':'verdad o 0',
+ 'Trivial Ronald':'trivial o 20','Concurso con pulsador':'trivial o 20','Ojo de halcón':'trivial o 20',
+ 'Trabalenguas fácil':'trabalenguas o 30','Completa el refrán':'refran o 20','Refranes partidos':'refran o 20',
+ 'Cuento en cadena':'historia o 120','Historia con dados':'historia o 120','Dados de historias':'historia o 120','Rumbo a lo desconocido':'historia o 120','El cuento que eliges':'historia o 0','Cuento motor':'accion o 60','Ordena la historia':'historia o 0','Historia a tres voces':'palabras3 o 120','Cómic de 4 viñetas':'tema o 300','Cómic colaborativo':'tema o 300','Doblaje loco':'tema o 60','Desfile de avatares':'tema o 180','Meme amable':'tema o 60','Mi familia en collage':'tema o 300','Tablero de sueños':'tema o 300','El periódico de la planta':'tema o 300',
+ 'Palabra prohibida':'prohibida s 60','¿Qué prefieres?':'prefieres o 0','El abogado de lo absurdo':'absurdo o 30','El abogado':'absurdo o 60',
+ 'El cartero trae carta':'cartero o 0','El cartero cambia de sitio':'cartero o 0','¿Quién de nosotros?':'quien o 0','Tarjetas de preguntas':'preguntas o 0','El cartero de papel':'preguntas o 0','Dos verdades y una mentira':'preguntas o 60','El nombre kilométrico':'preguntas o 0','Telaraña en papel':'preguntas o 0',
+ 'Agentes secretos':'mision s 300','Diccionario mentiroso':'rara o 120','Tararea y adivina':'tararea s 30','Bingo musical':'tararea o 0','Control remoto':'remoto o 0','¿Dónde está este sitio?':'sitio o 30',
+ 'Corazones positivos':'cumplido l 180','Votación de cierre':'premio l 0','Árbol de cualidades':'cumplido l 300','Carta a alguien especial':'tema o 300','Carta al futuro':'tema o 300',
+ 'Show de talentos':'talento l 60','La oca humana':'reto o 30','Gincana sin contacto':'reto o 60','Gincana de papel':'reto o 60','Ruleta de retos':'reto o 30','Dado gigante':'reto o 30','Diseña tu casilla':'reto l 180','Inventa un minijuego':'tema o 300',
+ '¿Qué suena en casa?':'sonidoCasa s 20','Lotería de sonidos':'sonidoCasa o 0','La caja que suena':'sonidoCasa o 30','Orquesta invisible':'instrumento o 30','Banda virtual':'instrumento o 60',
+ 'El impostor de palabras':'impostor s 120','Tierra, agua, aire':'elemento o 0','El semáforo':'semaforo o 0','Colores que mueven':'colorMov o 0','Grande y pequeño':'sonidoTam o 0','Viento y hojas':'viento o 0','Tormenta con el cuerpo':'tormenta o 0','Saludos sin tocar':'saludo o 0','Fiesta de despedida':'saludo o 60',
+ 'Respira con el globo':'respira o 60','Respira con la estrella':'respira o 60','El faro':'respira o 60','El aliento del dragón':'respira o 60','A dormir, osito':'respira o 10',
+ 'Foto-reto':'detalle o 60','Busca el rincón':'detalle o 30','Escape room de habitación':'escape o 300','Escape room de sala':'escape o 300','Escape room en sobres':'escape o 300','Esto me recuerda':'recuerda o 60',
+ 'Stop por voz':'stop o 20','Stop o Tutti frutti':'stop o 90','Stop de dibujos':'letra o 90','Sonidos con letra':'letra o 20','Palabras encadenadas':'palabra o 60','Palabras con ritmo':'palabra o 60','Pasapalabra casero':'letra o 0',
+ 'Cálculo contra el reloj':'calc o 15','Cifras y letras':'cifras o 60','Morse de guiños':'morse s 60','Mensaje cifrado':'mision o 300','Palabra del día':'palabra s 300','Al loro':'palabra o 0','Hola, adiós':'saludo o 0'
+};
+/* El resto de minijuegos (torres, construir, lanzar, memoria…) solo llevan cronómetro */
+const TIMEDEF=60;
+function cardOf(g){
+  const m=(MAP[g.n]||'').split(' ');
+  return m[0]?{deck:m[0],mode:m[1],secs:+m[2]}:{deck:null,mode:null,secs:TIMEDEF};
+}
+const draw=d=>GEN[d]?GEN[d]():rnd(DK[d]);
+const DECKNAME={emoji:'tu emoji',emoji3:'tus emojis',animal:'tu animal',peli:'tu película',personaje:'tu personaje',palabra:'tu palabra',dibujo:'lo que hay que dibujar',accion:'tu acción',emocion:'tu emoción',pose:'la postura',gesto:'el gesto',orden:'la orden',color:'el color',forma:'la forma',cuerpo:'la parte del cuerpo',sino:'la pregunta',verdad:'la frase',trivial:'la pregunta',trabalenguas:'el trabalenguas',refran:'el refrán',historia:'el comienzo del cuento',palabras3:'las 3 palabras sorpresa',tema:'el tema',prohibida:'tu palabra y las prohibidas',prefieres:'la pregunta',absurdo:'la idea que defender',cartero:'el cartero trae carta…',quien:'la pregunta',preguntas:'la pregunta',mision:'tu misión secreta',rara:'la palabra rara',tararea:'tu canción',remoto:'el botón del mando',sitio:'el sitio',cumplido:'ideas para decir',premio:'ideas de premios',talento:'ideas de talentos',reto:'el reto',monstruo:'el monstruo',sonidoCasa:'el sonido',instrumento:'el instrumento',impostor:'las palabras (una para el impostor)',elemento:'la orden',semaforo:'la luz',colorMov:'la orden',sonidoTam:'la orden',viento:'el viento',tormenta:'la orden',saludo:'el saludo',ritmo:'el ritmo',respira:'cómo respirar',sombra:'la sombra',detalle:'lo que hay que buscar',recuerda:'la palabra de salida',escape:'el acertijo',stop:'letra y categoría',letra:'la letra',num:'el número',calc:'la cuenta',morse:'la palabra',cifras:'el reto'};
+
+let cur={k:null,v:null},tmr=null;
+const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+function cardHTML(v){const [q,a]=String(v).split('|');return '<div class="cq">'+esc(q)+'</div>'+(a?'<button class="cans" data-a="cans">Ver la respuesta</button><div class="ca" hidden>'+esc(a)+'</div>':'')}
+function drawCard(k){if(k.mode=='l'){const p=[...DK[k.deck]],o=[];for(let i=0;i<3&&p.length;i++)o.push(p.splice(Math.floor(Math.random()*p.length),1)[0]);return o}return draw(k.deck)}
+function showCard(){const el=$('cv');if(!el||!cur.k)return;const k=cur.k;
+  if((k.mode=='s'||k.mode=='f')&&!cur.open){el.innerHTML='<div class="cq hid">🂠</div>';return}
+  el.innerHTML=k.mode=='l'?'<ul class="cl3">'+cur.v.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':cardHTML(cur.v);
+  const b=$('cshow');if(b)b.textContent=cur.open?'Ocultar la carta':'Ver la carta secreta'}
+function cardBox(g){
+  const k=cardOf(g);clearInterval(tmr);tmr=null;cur={k:k.deck?k:null,v:k.deck?drawCard(k):null,open:false};
+  let h='';
+  if(k.deck)h+='<div class="carta"><p class="clab">'+(k.mode=='s'?'Carta secreta, solo para quien juega':k.mode=='f'?'Carta secreta: la ven todos menos quien tiene que adivinar':k.mode=='l'?'Ideas':'Carta')+': '+esc(DECKNAME[k.deck]||'')+'</p><div id="cv"></div><div class="row">'+((k.mode=='s'||k.mode=='f')?'<button class="go" id="cshow" data-a="cshow">Ver la carta secreta</button>':'')+'<button data-a="cnew">'+(k.mode=='l'?'Otras ideas':'Otra carta')+'</button></div></div>';
+  if(k.secs)h+='<div class="crono"><span class="ct" id="ct">'+fmt(k.secs)+'</span><button data-a="tgo" data-v="'+k.secs+'" id="tgo">Empezar cronómetro</button></div>';
+  return h;
+}
+function timer(secs){
+  clearInterval(tmr);let t=secs;const el=$('ct'),b=$('tgo');if(!el)return;
+  if(b&&b.dataset.run){delete b.dataset.run;b.textContent='Empezar cronómetro';el.textContent=fmt(secs);el.classList.remove('end');return}
+  if(b){b.dataset.run=1;b.textContent='Parar'}
+  el.textContent=fmt(t);el.classList.remove('end');
+  tmr=setInterval(()=>{const e=$('ct');if(!e){clearInterval(tmr);return}t--;e.textContent=fmt(Math.max(0,t));if(t<=5&&t>0)SFX.tick();
+    if(t<=0){clearInterval(tmr);e.textContent='¡Tiempo!';e.classList.add('end');SFX.buzz();const bb=$('tgo');if(bb){delete bb.dataset.run;bb.textContent='Otra vez'}}},1000);
+}
 function gameCard(g,c){
   const pills=(g.f||'').split('').filter(Boolean).map(k=>'<span class="pill '+k+'">'+FL[k]+'</span>').join('')+(g.aj?'<span class="pill r">De una edad menor</span>':'');
   return (pills?'<div class="pills">'+pills+'</div>':'')+'<div class="act"><b>Cómo se juega</b>'+esc(g.d)+'<b>Cómo se gana</b><div class="win">'+esc(g.w)+'</div>'+(g.aj?'<div class="aj">Ajuste para esta edad: '+esc(g.aj)+'</div>':'')+(g.m?'<b>Materiales</b>'+esc(g.m):'')+'</div>'+
    (c.m==0?'<p class="note">En el tablero la cámara y el micro no se usan: un adulto mira y decide si lo ha conseguido.'+(online()?' Si jugáis desde casas distintas, hacedlo por videollamada.':'')+'</p>':'')+
    (MODOS[c.m].safe?'<div class="safe">'+esc(MODOS[c.m].safe)+'</div>':'')+
-   '<div class="row"><button class="spk" data-a="speak">Escuchar las instrucciones</button></div>';
+   '<div class="row"><button class="spk" data-a="speak">Escuchar las instrucciones</button></div>'+cardBox(g);
 }
 const autoSay=()=>{if(P0.voice&&curGame&&S&&S.cfg.a==0)say(gameText(curGame))};
 
@@ -783,6 +918,10 @@ document.addEventListener('click',async e=>{
   if(a=='leave')return leave(true);
   if(a=='new'){localOpen=null;if(S)draft.names=S.players.map(p=>p.name);draft.where=online()?'create':'here';return setup()}
   if(a=='newok'){if(S)draft.names=S.players.map(p=>p.name);draft.where=online()?'create':'here';return setup()}
+  if(a=='cshow'){cur.open=!cur.open;return showCard()}
+  if(a=='cnew'){if(cur.k){cur.v=drawCard(cur.k);showCard()}return}
+  if(a=='cans'){const n=b.nextElementSibling;if(n){n.hidden=false;b.remove()}return}
+  if(a=='tgo')return timer(v);
   if(!P||shownPend!==P.id)return;
   if(a=='next')return act(()=>{S.pend=null;advance()});
   if(a=='reto')return act(()=>{const i=P.i;S.pend=null;setPos(i,S.players[i].pos+v);if(S.players[i].pos==LAST)return win(i);S.again=false;advance()});
