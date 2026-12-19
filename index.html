@@ -226,7 +226,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
 </style>
 <div class="ov" id="ov"><div class="mc" id="mc"></div></div>
 <canvas id="cf"></canvas>
-<script src="peerjs.min.js"></script>
+<script src="mqtt.min.js"></script>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -321,7 +321,7 @@ try{Object.assign(ON,JSON.parse(localStorage.getItem('rp-online'))||{})}catch(e)
 const DEV=(()=>{const mk=()=>Math.random().toString(36).slice(2,10);try{let d=localStorage.getItem('rp-dev');if(!d){d=mk();localStorage.setItem('rp-dev',d)}return d}catch(e){return mk()}})();
 const saveON=()=>{try{localStorage.setItem('rp-online',JSON.stringify(ON))}catch(e){}};
 let DB=null,unsub=null,spectator=false,netOk=null,loadTimer=null;
-const P2P=typeof window.Peer=='function';   // versión web pública: dispositivos conectados entre sí
+const P2P=!!(window.mqtt&&mqtt.connect&&window.crypto&&crypto.subtle);   // versión web pública: salas por internet sin cuenta
 let NETOK=P2P;
 const online=()=>!!ON.code;
 const canAct=i=>!spectator&&(!online()||!ON.mine||ON.mine.includes(i));
@@ -407,70 +407,62 @@ function adopt(r){
     render();return false;
 }
 
-/* ---------- Conexión directa entre dispositivos (PeerJS) ---------- */
-const PFX='ronaldparty-v1-';
-let peer=null,conns=[],hostConn=null,retryT=null,fails=0,joinWait=null;
-function p2pStop(){clearTimeout(retryT);try{peer&&peer.destroy()}catch(e){}peer=null;conns=[];hostConn=null}
-function p2pRetry(ms=4000){clearTimeout(retryT);retryT=setTimeout(()=>{if(online())p2pStart()},ms)}
-function p2pSend(str){
-  const m={t:'s',s:str};
-  if(ON.host)conns.forEach(c=>{try{c.open&&c.send(m)}catch(e){}});
-  else if(hostConn&&hostConn.open){try{hostConn.send(m)}catch(e){}}
+/* ---------- Salas por internet: servidor de mensajes público (MQTT), todo cifrado con el código de la sala ---------- */
+const BROKERS=window.RP_BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+let cls=[],conns=[],heard={},joinWait=null,fails=0,netGen=0,netKey=null,netTopic='',presT=null,dirty=false,lastFix=0;
+const te=new TextEncoder(),td=new TextDecoder();
+const toB64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const fromB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function netKeys(code){
+  const h=new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('ronaldparty-sala:'+code)));
+  netTopic='ronaldparty/v2/'+[...h.slice(0,12)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const base=await crypto.subtle.importKey('raw',te.encode('ronaldparty:'+code),'PBKDF2',false,['deriveKey']);
+  netKey=await crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('ronaldparty-v2'),iterations:60000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 }
-setInterval(()=>{  // latido: detecta dispositivos que se han ido sin avisar
-  if(!P2P||!peer)return;const now=Date.now();
-  const list=ON.host?conns:hostConn?[hostConn]:[];
-  list.forEach(c=>{if(!c.open)return;try{c.send({t:'p'})}catch(e){}
-    if(c._heard&&now-c._heard>7000){try{c.close()}catch(e){}
-      if(ON.host){conns=conns.filter(x=>x!==c);render()}else if(hostConn===c){hostConn=null;netOk=false;render();p2pRetry(500)}}});
-},3000);
-function p2pData(d,from){
-  if(from)from._heard=Date.now();
-  if(!d||d.t!=='s'||typeof d.s!=='string'||d.s.length>200000)return;
+async function seal(o){const iv=crypto.getRandomValues(new Uint8Array(12));const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},netKey,te.encode(JSON.stringify(o))));const b=new Uint8Array(12+c.length);b.set(iv);b.set(c,12);return toB64(b)}
+async function unseal(s){try{const b=fromB64(s);return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},netKey,b.slice(12))))}catch(e){return null}}
+const netUp=()=>cls.some(c=>c.connected);
+function updNet(){const k=Date.now();conns=Object.keys(heard).filter(d=>k-heard[d]<16000);netOk=netUp()?true:(cls.length?false:null);render()}
+function p2pStop(){netGen++;clearInterval(presT);presT=null;cls.forEach(c=>{try{c.end(false)}catch(e){}});cls=[];heard={};conns=[];netKey=null}
+function p2pRetry(){if(online())p2pStart()}
+async function pub(sub,o,retain){
+  if(!netKey)return false;const g=netGen,p=await seal(o);if(g!==netGen)return false;
+  let ok=false;cls.forEach(c=>{if(c.connected){try{c.publish(netTopic+'/'+sub,p,{qos:0,retain:!!retain});ok=true}catch(e){}}});return ok;
+}
+async function p2pSend(str){dirty=true;if(await pub('s',{s:str},true))dirty=false}
+const ping=q=>pub('p',{d:DEV,q:q?1:0},false);
+async function onMsg(t,m){
+  const d=await unseal(String(m));if(!d)return;
+  if(t.endsWith('/p')){
+    if(typeof d.d!='string'||d.d===DEV)return;
+    heard[d.d]=Date.now();updNet();
+    if(d.q&&S&&!joinWait)p2pSend(JSON.stringify(S));   // alguien acaba de entrar: le mandamos la partida
+    return;
+  }
+  if(typeof d.s!='string'||d.s.length>200000)return;
   let r=null;try{r=clean(JSON.parse(d.s))}catch(e){}
   if(!r)return;
   if(joinWait){const f=joinWait;joinWait=null;f(r);return}
-  const changed=adopt(r);
-  if(ON.host&&changed)conns.forEach(c=>{if(c!==from){try{c.open&&c.send(d)}catch(e){}}});
+  const old=S&&S.seq;
+  if(!adopt(r)&&S&&r.seq<old&&Date.now()-lastFix>1500){lastFix=Date.now();p2pSend(JSON.stringify(S))}  // la guardada era más vieja: se corrige
 }
-function p2pStart(){
+async function p2pStart(){
   p2pStop();if(!online())return;
-  netOk=null;render();
-  if(ON.host){
-    peer=new Peer(PFX+ON.code,window.RP_PEER||{});
-    peer.on('open',()=>{netOk=true;fails=0;render()});
-    peer.on('connection',c=>{
-      c.on('open',()=>{c._heard=Date.now();conns.push(c);render();if(S)try{c.send({t:'s',s:JSON.stringify(S)})}catch(e){}});
-      c.on('data',d=>p2pData(d,c));
-      c.on('close',()=>{conns=conns.filter(x=>x!==c);render()});
-      c.on('error',()=>{});
-    });
-    peer.on('disconnected',()=>{netOk=false;render();setTimeout(()=>{try{peer&&!peer.destroyed&&peer.reconnect()}catch(e){}},2000)});
-    peer.on('error',e=>{
-      if(e.type=='unavailable-id'){ON.host=false;saveON();return p2pRetry(300)}   // otro dispositivo ya lleva la sala
-      if(e.type=='peer-unavailable')return;
-      netOk=false;render();p2pRetry();
-    });
-  }else{
-    peer=new Peer(window.RP_PEER||{});
-    peer.on('open',()=>{
-      const c=peer.connect(PFX+ON.code,{reliable:true});hostConn=c;
-      c.on('open',()=>{c._heard=Date.now();netOk=true;fails=0;render();if(S&&!joinWait)try{c.send({t:'s',s:JSON.stringify(S)})}catch(e){}});
-      c.on('data',d=>p2pData(d,c));
-      c.on('close',()=>{if(hostConn===c){netOk=false;render();p2pRetry(1500)}});
-      c.on('error',()=>{});
-    });
-    peer.on('error',e=>{
-      netOk=false;render();
-      if(e.type=='peer-unavailable'){
-        fails++;
-        if(joinWait&&!S){const f=joinWait;joinWait=null;f(null);return}
-        if(S&&fails>=1){ON.host=true;saveON();return p2pRetry(300+Math.random()*1500)}  // nadie lleva la sala: la lleva este dispositivo
-      }
-      p2pRetry(2500);
-    });
-  }
+  const g=netGen;netOk=null;render();
+  try{await netKeys(ON.code)}catch(e){netOk=false;render();return}
+  if(g!==netGen)return;
+  BROKERS.forEach(url=>{
+    let c;try{c=mqtt.connect(url,{clientId:'rp_'+DEV+'_'+Math.random().toString(36).slice(2,7),keepalive:20,reconnectPeriod:2000,connectTimeout:8000,clean:true,resubscribe:true})}catch(e){return}
+    c.on('connect',()=>{if(g!==netGen)return;c.subscribe([netTopic+'/s',netTopic+'/p'],{qos:0},()=>{if(g!==netGen)return;ping(1);if(dirty&&S&&!joinWait)p2pSend(JSON.stringify(S))});updNet()});
+    c.on('message',(t,m)=>{if(g===netGen)onMsg(t,m)});
+    c.on('close',()=>{if(g===netGen)updNet()});
+    c.on('offline',()=>{if(g===netGen)updNet()});
+    c.on('error',()=>{});
+    cls.push(c);
+  });
+  presT=setInterval(()=>{if(g!==netGen)return;ping(0);updNet()},5000);
 }
+document.addEventListener('visibilitychange',()=>{if(P2P&&online()&&document.visibilityState=='visible'){cls.forEach(c=>{if(!c.connected){try{c.reconnect()}catch(e){}}});if(cls.length)ping(1)}});
 
 /* ---------- Animación de fichas ---------- */
 let dpos=[],Q=[],lastMv=null,animT=null;
@@ -518,7 +510,7 @@ function render(hop=-1){
   if(online()){
     sb.hidden=false;
     $('salaCode').textContent=ON.code;
-    $('salaNet').textContent=P2P?(netOk?(ON.host?'Este dispositivo lleva la sala'+(conns.length?' · '+(conns.length+1)+' dispositivos conectados':' · esperando a los demás'):'Conectado: todos ven el mismo tablero.'):netOk===false?'Buscando la sala… se reconecta sola.':'Conectando…'):spectator?'Solo puedes mirar: para jugar, el dueño del juego tiene que invitarte como editor.':netOk===false?'Sin conexión: se reconecta sola. Lo que hagáis se enviará al volver.':netOk?'Conectado: todos los dispositivos ven el mismo tablero.':'Conectando…';
+    $('salaNet').textContent=P2P?(netOk?'✅ Conectado'+(conns.length?' · '+(conns.length+1)+' dispositivos en la sala':' · esperando a los demás'):netOk===false?'⏳ Sin conexión… se reconecta sola.':'⏳ Conectando…'):spectator?'Solo puedes mirar: para jugar, el dueño del juego tiene que invitarte como editor.':netOk===false?'Sin conexión: se reconecta sola. Lo que hagáis se enviará al volver.':netOk?'Conectado: todos los dispositivos ven el mismo tablero.':'Conectando…';
     $('salaMine').textContent=S&&ON.mine?'En este dispositivo: '+(!ON.mine.length?'nadie (solo miras)':ON.mine.length==S.players.length?'todos':ON.mine.map(i=>S.players[i]?S.players[i].name:'').join(', ')):'';
   }else sb.hidden=true;
   $('bSala').textContent=online()?'🌐 Sala '+ON.code:'🌐 Jugar online';
@@ -917,8 +909,8 @@ async function join(){
   if(P2P){
     if(online())leave(false);
     ON.code=code;ON.host=false;ON.mine=[];S=null;fails=0;
-    const r=await new Promise(res=>{joinWait=res;p2pStart();setTimeout(()=>{if(joinWait===res){joinWait=null;res(null)}},12000)});
-    if(!r){p2pStop();ON={code:null,mine:null};saveON();S=load();if(S){dpos=S.players.map(p=>p.pos);render()}return joinForm('No encuentro esa sala. Revisa el código, y que el dispositivo que la creó tenga el juego abierto.')}
+    const r=await new Promise(res=>{joinWait=res;p2pStart();setTimeout(()=>{if(joinWait===res){joinWait=null;res(null)}},15000)});
+    if(!r){p2pStop();ON={code:null,mine:null};saveON();S=load();if(S){dpos=S.players.map(p=>p.pos);render()}return joinForm(navigator.onLine===false?'No hay internet en este dispositivo.':'No encuentro esa sala. Revisa las letras del código.')}
     S=r;dpos=S.players.map(p=>p.pos);Q=[];lastMv=S.mv?S.mv.k:null;hist=[];shownPend=null;
     drawBoard();saveON();render();return chooseMine(false);
   }
@@ -938,7 +930,7 @@ function leave(go=true){
 const load=()=>{try{return clean(JSON.parse(localStorage.getItem('rp-party')))}catch(e){return null}};
 function salaInfo(){
   if(!online())return home();
-  modal('<div class="wiz"><h2>🌐 Sala online</h2><p class="big-code">'+esc(ON.code)+'</p><p>📲 Para entrar desde otro dispositivo: abrid el juego, tocad <b>🔗 Entrar en una sala</b> y escribid el código.</p>'+(P2P?'<p class="note">No hace falta cuenta. La sala sigue mientras un dispositivo tenga el juego abierto.</p>':'<p class="note">Cada persona necesita abrir el juego con su cuenta de Claude, y el dueño tiene que habérselo compartido como editor.</p>')+'<div class="row"><button data-a="minechg">👥 Cambiar quién soy</button><button data-a="leaveask">🚪 Salir de la sala</button><button class="go" data-a="back">▶️ Seguir</button></div></div>','sala');
+  modal('<div class="wiz"><h2>🌐 Sala online</h2><p class="big-code">'+esc(ON.code)+'</p><p>📲 Para entrar desde otro dispositivo: abrid el juego, tocad <b>🔗 Entrar en una sala</b> y escribid el código.</p>'+(P2P?'<p class="note">No hace falta cuenta. La partida queda guardada en internet: si se cierran todos los dispositivos, podéis volver a entrar con el mismo código.</p>':'<p class="note">Cada persona necesita abrir el juego con su cuenta de Claude, y el dueño tiene que habérselo compartido como editor.</p>')+'<div class="row"><button data-a="minechg">👥 Cambiar quién soy</button><button data-a="leaveask">🚪 Salir de la sala</button><button class="go" data-a="back">▶️ Seguir</button></div></div>','sala');
 }
 function leaveAsk(){modal('<div class="wiz"><h2>🚪 ¿Salir de la sala?</h2><p>Luego podéis entrar en otra sala, o volver a esta con el mismo código.</p><div class="row"><button class="go" data-a="leave">🚪 Sí, salir</button><button data-a="back">⬅️ Quedarme</button></div></div>','confirm')}
 
