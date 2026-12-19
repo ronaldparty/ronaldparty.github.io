@@ -214,7 +214,7 @@ main{max-width:1240px;margin:0 auto;padding:4px 16px 40px;display:grid;grid-temp
 .wiz{text-align:center}.wiz h3{margin:14px 0 4px}.wiz h3 small{font:13px Nunito;font-weight:700;opacity:.7}.wk{font:18px 'Lilita One',sans-serif;margin:0;color:var(--acc)}.steps{display:flex;gap:8px;justify-content:center;margin:6px 0 4px}.steps i{width:14px;height:14px;border-radius:50%;background:#0002}.steps i.on{background:var(--acc)}.seg2{font-weight:900}.seg2 .mini{padding:4px 10px;min-height:0;font-size:14px;margin-left:6px}
 .more{background:var(--soft);border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left}.more summary{font:19px 'Lilita One',sans-serif;cursor:pointer;list-style:none;text-align:center}.more summary::-webkit-details-marker{display:none}.more ol{margin:10px 0 2px;padding-left:24px}.more li{margin:7px 0;font-weight:700;font-size:16px}
 .cnt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 10px}.cnt div{background:var(--soft);border-radius:14px;padding:6px 10px;display:flex;align-items:center;gap:8px;font-weight:900}.cnt b{font:28px 'Lilita One',sans-serif;min-width:2ch;text-align:center;font-weight:400}.cnt button{min-width:44px;padding:4px 8px;font-size:22px}.cntl{text-align:center;margin-top:10px}
-.ct.big{font-size:72px;color:var(--acc)}.chip.lock{opacity:.5}.sala .lv{margin-top:8px;width:100%}
+.ct.big{font-size:72px;color:var(--acc)}.cam{margin:10px 0;text-align:center}.camv{position:relative;display:inline-block;max-width:100%}.camv video,.camimg{display:block;width:min(100%,420px);border-radius:18px;border:3px solid var(--ink);background:#000;margin:0 auto}.camv video.mir{transform:scaleX(-1)}.camc{position:absolute;inset:0;display:grid;place-items:center;font:96px 'Lilita One',sans-serif;color:#fff;text-shadow:0 4px 10px #000a;pointer-events:none}.camin{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;flex-direction:column;gap:8px;width:min(240px,45vw)}.cin{position:relative;background:#10243a;color:#fff;border-radius:16px;padding:6px;box-shadow:0 6px 18px #0006}.cin b{display:block;font-size:14px;margin:0 30px 4px 4px}.cin img{display:block;width:100%;border-radius:10px}.cin button{position:absolute;top:2px;right:2px;min-height:0;min-width:0;padding:2px 6px;background:none;color:#fff;box-shadow:none;font-size:16px}.chip.lock{opacity:.5}.sala .lv{margin-top:8px;width:100%}
 .carta{background:linear-gradient(135deg,#fff6d6,#ffe08a);color:#10243a;border:3px solid #10243a;border-radius:20px;padding:14px;margin:14px 0;box-shadow:0 5px 0 #10243a}.clab{font-weight:900;margin:0 0 6px;font-size:14px}.cq{font:clamp(24px,5vw,34px) 'Lilita One',sans-serif;line-height:1.15;margin:6px 0}.cq.hid{font-size:56px;opacity:.5}.ca{font-weight:900;font-size:20px;color:#a5122a;margin-top:6px}.cans{background:#fff}.cl3{text-align:left;margin:6px 0;padding-left:22px;font-weight:800;font-size:18px}.cl3 li{margin:4px 0}.carta .row{margin-top:8px}.carta button:not(.go){background:#fff;color:#10243a}
 .crono{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:10px 0}.ct{font:40px 'Lilita One',sans-serif;min-width:3.5ch;color:var(--ink)}.ct.end{color:var(--acc)}
 .modes.w2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){.modes.w2{grid-template-columns:minmax(0,1fr)}}
@@ -433,6 +433,7 @@ async function p2pSend(str){dirty=true;if(await pub('s',{s:str},true))dirty=fals
 const ping=q=>pub('p',{d:DEV,q:q?1:0},false);
 async function onMsg(t,m){
   const d=await unseal(String(m));if(!d)return;
+  if(t.endsWith('/f'))return camIn(d);
   if(t.endsWith('/p')){
     if(typeof d.d!='string'||d.d===DEV)return;
     heard[d.d]=Date.now();updNet();
@@ -453,7 +454,7 @@ async function p2pStart(){
   if(g!==netGen)return;
   BROKERS.forEach(url=>{
     let c;try{c=mqtt.connect(url,{clientId:'rp_'+DEV+'_'+Math.random().toString(36).slice(2,7),keepalive:20,reconnectPeriod:2000,connectTimeout:8000,clean:true,resubscribe:true})}catch(e){return}
-    c.on('connect',()=>{if(g!==netGen)return;c.subscribe([netTopic+'/s',netTopic+'/p'],{qos:0},()=>{if(g!==netGen)return;ping(1);if(dirty&&S&&!joinWait)p2pSend(JSON.stringify(S))});updNet()});
+    c.on('connect',()=>{if(g!==netGen)return;c.subscribe([netTopic+'/s',netTopic+'/p',netTopic+'/f'],{qos:0},()=>{if(g!==netGen)return;ping(1);if(dirty&&S&&!joinWait)p2pSend(JSON.stringify(S))});updNet()});
     c.on('message',(t,m)=>{if(g===netGen)onMsg(t,m)});
     c.on('close',()=>{if(g===netGen)updNet()});
     c.on('offline',()=>{if(g===netGen)updNet()});
@@ -537,7 +538,7 @@ function render(hop=-1){
 
 /* ---------- Ventanas ---------- */
 let localOpen=null,shownPend=null,curGame=null,picks=new Set();
-function show(h){$('mc').innerHTML=h;showCard();$('ov').classList.add('show');const f=$('mc').querySelector('button:not(:disabled),input');if(f)f.focus()}
+function show(h){if(camS||liveT)camStop();$('mc').innerHTML=h;showCard();$('ov').classList.add('show');const f=$('mc').querySelector('button:not(:disabled),input');if(f)f.focus()}
 function modal(h,kind='local'){localOpen=kind;show(h)}
 function closeLocal(){hush();localOpen=null;$('ov').classList.remove('show');shownPend=null;if(!S)return home();renderPend()}
 const tag=t=>'<span class="tag" style="background:'+T[t].c+'">'+T[t].nm+'</span>';
@@ -670,7 +671,7 @@ function cardBox(g){
   if(k.deck)h+='<div class="carta"><p class="clab">'+(k.mode=='s'?'🤫 Carta secreta: solo la mira quien juega':k.mode=='f'?'🙈 Carta secreta: la ven todos menos quien adivina':k.mode=='l'?'💡 Ideas':'🃏 Carta')+' · '+esc(DECKNAME[k.deck]||'')+'</p><div id="cv"></div><div class="row">'+((k.mode=='s'||k.mode=='f')?'<button class="go" id="cshow" data-a="cshow">👀 Ver la carta secreta</button>':'')+'<button data-a="cnew">'+(k.mode=='l'?'💡 Otras ideas':'🔄 Otra carta')+'</button></div></div>';
   h+=k.secs?'<div class="crono"><span class="ct" id="ct">'+fmt(k.secs)+'</span><button data-a="tgo" data-v="'+k.secs+'" id="tgo">⏱️ Empezar</button></div>'
    :'<div class="crono"><span class="ct" id="ct">🚦</span><button data-a="cd321">🚦 3, 2, 1… ¡Ya!</button></div>';
-  return h;
+  return h+camBox();
 }
 async function count321(el){
   const tok=tmrTok;el.classList.remove('end');el.classList.add('big');
@@ -703,6 +704,7 @@ function explain(g,c,k,cntOn){
   String(g.d).split(/(?<=[.!?])\s+/).filter(x=>x.trim()).forEach(x=>s.push(x));
   s.push(k.secs?'Tocad «Empezar»: sale 3, 2, 1, ¡ya! y tenéis '+durTxt(k.secs)+'.':'Para empezar todos a la vez, tocad «3, 2, 1… ¡Ya!».');
   if(cntOn)s.push('Apuntad los puntos con los botones + y −.');
+  if(/c[aá]mara|foto|v[ií]deo/i.test(g.d+' '+g.w))s.push('Tocad «📷 Abrir la cámara» para veros. Con «📸 Hacer foto» sale 3, 2, 1 y se saca la foto; en una sala online se puede enviar a todos o dejar que os vean en directo.');
   s.push('Gana: '+g.w);
   if(g.aj)s.push('Para vuestra edad: '+g.aj);
   if(c.m==0)s.push('La cámara y el micro no se usan: un adulto mira y dice si se ha conseguido.');
@@ -830,6 +832,73 @@ function confetti(){
   let f=0;
   (function tick(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.y/30)*1.5;p.r+=p.w;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<280)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height)})();
 }
+
+/* ---------- Cámara: verse, hacer fotos y mandarlas a la sala ---------- */
+let camS=null,camFace='user',liveT=null,liveEnd=0,shot=null;
+const camNet=()=>P2P&&online()&&netOk;
+const myName=()=>S&&ON.mine&&ON.mine.length&&S.players[ON.mine[0]]?S.players[ON.mine[0]].name:(String(draft.names[0]||'').trim()||'Alguien');
+const camBox=()=>'<div class="cam" id="cam"><button data-a="camon">📷 Abrir la cámara</button></div>';
+function camStop(){clearInterval(liveT);if(liveT&&camNet())pub('f',{d:DEV,end:1},false);liveT=null;if(camS){camS.getTracks().forEach(t=>t.stop());camS=null}}
+async function camOn(){
+  const box=$('cam');if(!box)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){box.innerHTML='<p class="warn">Aquí no se puede usar la cámara.</p>';return}
+  camStop();box.innerHTML='<p class="note">📷 Abriendo la cámara…</p>';
+  try{camS=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFace,width:{ideal:640},height:{ideal:480}},audio:false})}
+  catch(e){box.innerHTML='<p class="warn">No se ha podido abrir la cámara. Hay que darle permiso al navegador (el candado junto a la dirección).</p><div class="row"><button data-a="camon">📷 Probar otra vez</button></div>';return}
+  if(!$('cam')){camStop();return}
+  const net=camNet();
+  box.innerHTML='<div class="camv"><video id="camv" autoplay playsinline muted'+(camFace=='user'?' class="mir"':'')+'></video><span class="camc" id="camc"></span></div>'+
+   '<div class="row"><button class="go" data-a="camshot">📸 Hacer foto</button>'+(net?'<button data-a="camlive" id="camlive">📡 Que me vean en directo</button>':'')+'<button data-a="camflip">🔄 Girar</button><button data-a="camoff">✖️ Cerrar</button></div>'+
+   (net?'<p class="note">Solo lo ven los de esta sala y no se guarda en ningún sitio.</p>':online()?'':'<p class="note">Para que lo vean otros desde su móvil, jugad en una sala online.</p>');
+  const v=$('camv');v.srcObject=camS;try{await v.play()}catch(e){}
+}
+function grab(w){
+  const v=$('camv');if(!v||!v.videoWidth)return null;
+  const h=Math.round(w*v.videoHeight/v.videoWidth),c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');x.drawImage(v,0,0,w,h);return c.toDataURL('image/jpeg',.7);
+}
+async function camShot(){
+  const el=$('camc');if(!el)return;
+  for(const n of ['3','2','1']){if(!$('camc'))return;el.textContent=n;SFX.tick();await sleep(700)}
+  if(!$('camc'))return;el.textContent='';
+  shot=grab(480);if(!shot)return;SFX.boing();
+  const wasLive=!!liveT;camStop();
+  const box=$('cam');if(!box)return;const net=camNet();
+  box.innerHTML='<img class="camimg" id="camimg" alt="Foto"><div class="row">'+(net?'<button class="go" data-a="camsend">📤 Enviar a todos</button>':'')+'<button data-a="camon">📷 Otra foto</button><button data-a="camoff">✖️ Cerrar</button></div>';
+  $('camimg').src=shot;
+}
+function camLive(){
+  const b=$('camlive');
+  if(liveT){clearInterval(liveT);liveT=null;if(camNet())pub('f',{d:DEV,end:1},false);if(b)b.textContent='📡 Que me vean en directo';return}
+  liveEnd=Date.now()+120000;if(b)b.textContent='⏹️ Parar el directo';
+  const send=()=>{if(!$('camv')||Date.now()>liveEnd){camLive();return}const f=grab(240);if(f)pub('f',{d:DEV,n:myName(),live:1,img:f},false)};
+  liveT=setInterval(send,800);send();
+}
+async function camSend(){if(!shot||!camNet())return;const ok=await pub('f',{d:DEV,n:myName(),img:shot,id:Math.random().toString(36).slice(2,10)},false);const box=$('cam');if(box)box.querySelector('[data-a=camsend]')?.replaceWith(Object.assign(document.createElement('span'),{className:'note',textContent:ok?'✅ Enviada':'No se ha podido enviar'}))}
+/* Fotos y directos que llegan de otros dispositivos */
+const inc={},seenF=new Set();
+function camIn(d){
+  if(typeof d.d!='string'||d.d===DEV)return;
+  const box=$('camIn');if(!box)return;
+  const k=d.d+':l';
+  if(d.end){if(inc[k]){inc[k].el.remove();delete inc[k]}box.hidden=!box.children.length;return}
+  if(typeof d.img!='string'||d.img.length>300000||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d.img))return;
+  if(!d.live){const id=String(d.id||'');if(!id||seenF.has(id))return;seenF.add(id)}
+  const n=String(d.n||'Alguien').slice(0,16);
+  let it=d.live?inc[k]:null;
+  if(!it){
+    const el=document.createElement('div');el.className='cin';
+    const t=document.createElement('b');t.textContent=(d.live?'🔴 ':'📸 ')+n;
+    const x=document.createElement('button');x.textContent='✖️';x.setAttribute('aria-label','Cerrar');
+    const im=document.createElement('img');im.alt='Foto de '+n;
+    x.addEventListener('click',()=>{el.remove();if(inc[k]&&inc[k].el===el)delete inc[k];box.hidden=!box.children.length});
+    el.append(t,x,im);box.prepend(el);it={el,im,t:0};if(d.live)inc[k]=it;else{SFX.tada();toast('📸 '+n+' ha mandado una foto')}
+    while(box.children.length>4)box.lastChild.remove();
+  }
+  it.im.src=d.img;it.t=Date.now();box.hidden=false;
+}
+setInterval(()=>{const box=$('camIn');Object.keys(inc).forEach(k=>{if(Date.now()-inc[k].t>6000){inc[k].el.remove();delete inc[k]}});if(box)box.hidden=!box.children.length},2000);
+(()=>{const b=document.createElement('div');b.id='camIn';b.className='camin';b.hidden=true;document.body.appendChild(b)})();
 
 /* ---------- Configuración ---------- */
 let draft={names:['',''],m:0,a:1,coop:false,calmg:false,where:'here',kind:'board',step:0};
@@ -1013,6 +1082,12 @@ document.addEventListener('click',async e=>{
   if(a=='cans'){const n=b.nextElementSibling;if(n){n.hidden=false;b.remove()}return}
   if(a=='tgo')return timer(v);
   if(a=='cd321')return go321();
+  if(a=='camon')return camOn();
+  if(a=='camoff'){camStop();const bx=$('cam');if(bx)bx.outerHTML=camBox();return}
+  if(a=='camflip'){camFace=camFace=='user'?'environment':'user';return camOn()}
+  if(a=='camshot')return camShot();
+  if(a=='camlive')return camLive();
+  if(a=='camsend')return camSend();
   if(a=='cplus'||a=='cminus'){cnt[v]=Math.max(0,(cnt[v]||0)+(a=='cplus'?1:-1));const el=$('cn'+v);if(el)el.textContent=cnt[v];if(a=='cplus')SFX.tick();return}
   if(!P||shownPend!==P.id)return;
   if(a=='next')return act(()=>{S.pend=null;advance()});
