@@ -71,11 +71,11 @@ header{max-width:1240px;margin:0 auto;padding:22px 16px 6px;display:flex;align-i
     <div class="seg" id="seg">Elige modo y edad para empezar</div>
   </div>
   <div class="hbtn">
-    <button id="bSala">Jugar online</button>
-    <button id="bCat">Minijuegos</button>
-    <button id="bCfg">Luz y sonido</button>
-    <button id="bUndo">Deshacer</button>
-    <button id="bNew">Nueva partida</button>
+    <button id="bSala">🌐 Jugar online</button>
+    <button id="bCat">⭐ Minijuegos</button>
+    <button id="bCfg">🔆 Luz y sonido</button>
+    <button id="bUndo">↩️ Deshacer</button>
+    <button id="bNew">🏠 Inicio</button>
   </div>
 </header>
 
@@ -152,7 +152,7 @@ main{max-width:1240px;margin:0 auto;padding:4px 16px 40px;display:grid;grid-temp
     <p class="q">Clasificación</p>
     <ul class="pl" id="plist"></ul>
   </div>
-  <div class="sala" id="salaBox" hidden><p class="q">Sala online <b id="salaCode"></b></p><p id="salaNet"></p><p id="salaMine"></p></div>
+  <div class="sala" id="salaBox" hidden><p class="q">Sala online <b id="salaCode"></b></p><p id="salaNet"></p><p id="salaMine"></p><button data-a="leaveask" class="lv">🚪 Salir de la sala</button></div>
   <p class="saved">La partida se guarda sola: podéis cerrar y seguir otro día.</p>
 </aside>
 </main>
@@ -210,6 +210,11 @@ main{max-width:1240px;margin:0 auto;padding:4px 16px 40px;display:grid;grid-temp
 .cat summary .pill{font-size:12px}
 .rng{width:100%;accent-color:var(--acc);min-height:44px}
 .spk{background:#2f7df6;color:#fff;box-shadow:0 4px 0 #1a4fae}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 8px;border-radius:22px;background:var(--soft);color:var(--ink);border:3px solid transparent;min-height:120px;text-align:center;box-shadow:0 4px 0 #0002}.tile .ic{font-size:48px;line-height:1.1}.tile b{font:20px 'Lilita One',sans-serif;font-weight:400;line-height:1.1}.tile small{font-size:13px;font-weight:700;opacity:.8}.tile.sel{border-color:var(--ink);background:var(--sun);color:#10243a}.tile:disabled{opacity:.45}.tiles.big .tile{min-height:160px}.tiles.big .ic{font-size:64px}.tiles.one{grid-template-columns:1fr}.tiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles.three .tile{padding:12px 4px}.tiles.one .tile{background:var(--sun);color:#10243a;min-height:110px}.tiles.sm{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.tiles.sm .tile{min-height:96px;padding:10px 6px}.tiles.sm .ic{font-size:34px}.tiles.sm b{font-size:16px}
+.wiz{text-align:center}.wiz h3{margin:14px 0 4px}.wiz h3 small{font:13px Nunito;font-weight:700;opacity:.7}.wk{font:18px 'Lilita One',sans-serif;margin:0;color:var(--acc)}.steps{display:flex;gap:8px;justify-content:center;margin:6px 0 4px}.steps i{width:14px;height:14px;border-radius:50%;background:#0002}.steps i.on{background:var(--acc)}.seg2{font-weight:900}.seg2 .mini{padding:4px 10px;min-height:0;font-size:14px;margin-left:6px}
+.more{background:var(--soft);border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left}.more summary{font:19px 'Lilita One',sans-serif;cursor:pointer;list-style:none;text-align:center}.more summary::-webkit-details-marker{display:none}.more ol{margin:10px 0 2px;padding-left:24px}.more li{margin:7px 0;font-weight:700;font-size:16px}
+.cnt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 10px}.cnt div{background:var(--soft);border-radius:14px;padding:6px 10px;display:flex;align-items:center;gap:8px;font-weight:900}.cnt b{font:28px 'Lilita One',sans-serif;min-width:2ch;text-align:center;font-weight:400}.cnt button{min-width:44px;padding:4px 8px;font-size:22px}.cntl{text-align:center;margin-top:10px}
+.ct.big{font-size:72px;color:var(--acc)}.chip.lock{opacity:.5}.sala .lv{margin-top:8px;width:100%}
 .carta{background:linear-gradient(135deg,#fff6d6,#ffe08a);color:#10243a;border:3px solid #10243a;border-radius:20px;padding:14px;margin:14px 0;box-shadow:0 5px 0 #10243a}.clab{font-weight:900;margin:0 0 6px;font-size:14px}.cq{font:clamp(24px,5vw,34px) 'Lilita One',sans-serif;line-height:1.15;margin:6px 0}.cq.hid{font-size:56px;opacity:.5}.ca{font-weight:900;font-size:20px;color:#a5122a;margin-top:6px}.cans{background:#fff}.cl3{text-align:left;margin:6px 0;padding-left:22px;font-weight:800;font-size:18px}.cl3 li{margin:4px 0}.carta .row{margin-top:8px}.carta button:not(.go){background:#fff;color:#10243a}
 .crono{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:10px 0}.ct{font:40px 'Lilita One',sans-serif;min-width:3.5ch;color:var(--ink)}.ct.end{color:var(--acc)}
 .modes.w2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){.modes.w2{grid-template-columns:minmax(0,1fr)}}
@@ -235,7 +240,7 @@ const MODOS=[
 ];
 const EDADES=['2-4 años','5-8 años','+9 años'];
 const KIT='Kit base de cada niño (en una bolsa con su nombre): folios, ceras o rotuladores, cinta de carrocero, pajita, vasos de papel, plastilina individual y pegatinas.';
-const FL={c:'Coop',q:'Tranquilo',s:'Sin lectura'};
+const FL={c:'🤝 En equipo',q:'😌 Tranquilo',s:'👀 Sin leer'};
 
 /* ---------- Datos del tablero ---------- */
 const SH='<svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z" fill="#2f7df6" stroke="#10243a" stroke-width="1.6"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
@@ -313,6 +318,7 @@ const hush=()=>{try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 let S=null,hist=[];
 let ON={code:null,mine:null};          // sala online y jugadores de este dispositivo
 try{Object.assign(ON,JSON.parse(localStorage.getItem('rp-online'))||{})}catch(e){}
+const DEV=(()=>{const mk=()=>Math.random().toString(36).slice(2,10);try{let d=localStorage.getItem('rp-dev');if(!d){d=mk();localStorage.setItem('rp-dev',d)}return d}catch(e){return mk()}})();
 const saveON=()=>{try{localStorage.setItem('rp-online',JSON.stringify(ON))}catch(e){}};
 let DB=null,unsub=null,spectator=false,netOk=null,loadTimer=null;
 const P2P=typeof window.Peer=='function';   // versión web pública: dispositivos conectados entre sí
@@ -352,6 +358,7 @@ function clean(r){
   if(r.pend&&typeof r.pend=='object'){const p=r.pend,k=String(p.k);
     if(['x','a','r','saved','s','t','d','c','duel','mg','win'].includes(k))o.pend={k,id:int(p.id,0,1e9,0),i:int(p.i,0,n-1,0),j:int(p.j,0,n-1,0),g:int(p.g,0,L-1,0),coop:!!p.coop}}
   if(r.mv&&Array.isArray(r.mv.s))o.mv={k:int(r.mv.k,0,1e9,0),s:r.mv.s.slice(0,6).map(x=>({i:int(x&&x.i,0,n-1,0),to:int(x&&x.to,0,LAST,0),jump:!!(x&&x.jump)}))};
+  o.own={};if(r.own&&typeof r.own=='object')for(let i=0;i<n;i++){const v=r.own[i];if(typeof v=='string'&&v)o.own[i]=v.slice(0,12)}
   if(r.lastRoll)o.lastRoll={i:int(r.lastRoll.i,0,n-1,0),n:int(r.lastRoll.n,1,6,1),k:int(r.lastRoll.k,0,1e9,0)};
   return o;
 }
@@ -392,6 +399,7 @@ function adopt(r){
       if(r.lastRoll&&(!old||!old.lastRoll||old.lastRoll.k!==r.lastRoll.k)&&!canAct(r.lastRoll.i))toast(S.players[r.lastRoll.i].name+' ha sacado un '+r.lastRoll.n);
       if(!old||!dpos.length||dpos.length!=S.players.length)dpos=S.players.map(p=>p.pos);
       if(ON.mine)ON.mine=ON.mine.filter(i=>i<S.players.length);
+      if(ON.mine&&S.own){const lost=ON.mine.filter(i=>S.own[i]&&S.own[i]!==DEV);if(lost.length){ON.mine=ON.mine.filter(i=>!lost.includes(i));saveON();toast('🔒 '+lost.map(i=>S.players[i].name).join(', ')+' ya está en otro dispositivo')}}
       onState();
       if(localOpen=='wait')closeLocal();
       return true;
@@ -511,9 +519,9 @@ function render(hop=-1){
     sb.hidden=false;
     $('salaCode').textContent=ON.code;
     $('salaNet').textContent=P2P?(netOk?(ON.host?'Este dispositivo lleva la sala'+(conns.length?' · '+(conns.length+1)+' dispositivos conectados':' · esperando a los demás'):'Conectado: todos ven el mismo tablero.'):netOk===false?'Buscando la sala… se reconecta sola.':'Conectando…'):spectator?'Solo puedes mirar: para jugar, el dueño del juego tiene que invitarte como editor.':netOk===false?'Sin conexión: se reconecta sola. Lo que hagáis se enviará al volver.':netOk?'Conectado: todos los dispositivos ven el mismo tablero.':'Conectando…';
-    $('salaMine').textContent=S&&ON.mine?'En este dispositivo: '+(ON.mine.length==S.players.length?'todos':ON.mine.map(i=>S.players[i]?S.players[i].name:'').join(', ')):'';
+    $('salaMine').textContent=S&&ON.mine?'En este dispositivo: '+(!ON.mine.length?'nadie (solo miras)':ON.mine.length==S.players.length?'todos':ON.mine.map(i=>S.players[i]?S.players[i].name:'').join(', ')):'';
   }else sb.hidden=true;
-  $('bSala').textContent=online()?'Sala '+ON.code:'Jugar online';
+  $('bSala').textContent=online()?'🌐 Sala '+ON.code:'🌐 Jugar online';
   if(!S)return;
   const P=S.players,cur=P[S.cur];
   const groups={};
@@ -539,7 +547,7 @@ function render(hop=-1){
 let localOpen=null,shownPend=null,curGame=null,picks=new Set();
 function show(h){$('mc').innerHTML=h;showCard();$('ov').classList.add('show');const f=$('mc').querySelector('button:not(:disabled),input');if(f)f.focus()}
 function modal(h,kind='local'){localOpen=kind;show(h)}
-function closeLocal(){hush();localOpen=null;$('ov').classList.remove('show');shownPend=null;if(!S)return setup();renderPend()}
+function closeLocal(){hush();localOpen=null;$('ov').classList.remove('show');shownPend=null;if(!S)return home();renderPend()}
 const tag=t=>'<span class="tag" style="background:'+T[t].c+'">'+T[t].nm+'</span>';
 const pdot=i=>'<span class="dot" style="width:18px;height:18px;background:'+S.players[i].color+'"></span> '+esc(S.players[i].name);
 const dis=ok=>ok?'':' disabled';
@@ -661,30 +669,67 @@ function drawCard(k){if(k.mode=='l'){const p=[...DK[k.deck]],o=[];for(let i=0;i<
 function showCard(){const el=$('cv');if(!el||!cur.k)return;const k=cur.k;
   if((k.mode=='s'||k.mode=='f')&&!cur.open){el.innerHTML='<div class="cq hid">🂠</div>';return}
   el.innerHTML=k.mode=='l'?'<ul class="cl3">'+cur.v.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':cardHTML(cur.v);
-  const b=$('cshow');if(b)b.textContent=cur.open?'Ocultar la carta':'Ver la carta secreta'}
+  const b=$('cshow');if(b)b.textContent=cur.open?'🙈 Ocultar la carta':'👀 Ver la carta secreta'}
+let tmrTok=0,cnt={};
+const COUNT=/\d|más (puntos|aciert|veces|lejos|alt|cosas|palabras|tiempo|rápido|cerca)|puntos|aciert|récord|cuenta/i;
 function cardBox(g){
-  const k=cardOf(g);clearInterval(tmr);tmr=null;cur={k:k.deck?k:null,v:k.deck?drawCard(k):null,open:false};
+  const k=cardOf(g);clearInterval(tmr);tmr=null;tmrTok++;cur={k:k.deck?k:null,v:k.deck?drawCard(k):null,open:false};
   let h='';
-  if(k.deck)h+='<div class="carta"><p class="clab">'+(k.mode=='s'?'Carta secreta, solo para quien juega':k.mode=='f'?'Carta secreta: la ven todos menos quien tiene que adivinar':k.mode=='l'?'Ideas':'Carta')+': '+esc(DECKNAME[k.deck]||'')+'</p><div id="cv"></div><div class="row">'+((k.mode=='s'||k.mode=='f')?'<button class="go" id="cshow" data-a="cshow">Ver la carta secreta</button>':'')+'<button data-a="cnew">'+(k.mode=='l'?'Otras ideas':'Otra carta')+'</button></div></div>';
-  if(k.secs)h+='<div class="crono"><span class="ct" id="ct">'+fmt(k.secs)+'</span><button data-a="tgo" data-v="'+k.secs+'" id="tgo">Empezar cronómetro</button></div>';
+  if(k.deck)h+='<div class="carta"><p class="clab">'+(k.mode=='s'?'🤫 Carta secreta: solo la mira quien juega':k.mode=='f'?'🙈 Carta secreta: la ven todos menos quien adivina':k.mode=='l'?'💡 Ideas':'🃏 Carta')+' · '+esc(DECKNAME[k.deck]||'')+'</p><div id="cv"></div><div class="row">'+((k.mode=='s'||k.mode=='f')?'<button class="go" id="cshow" data-a="cshow">👀 Ver la carta secreta</button>':'')+'<button data-a="cnew">'+(k.mode=='l'?'💡 Otras ideas':'🔄 Otra carta')+'</button></div></div>';
+  h+=k.secs?'<div class="crono"><span class="ct" id="ct">'+fmt(k.secs)+'</span><button data-a="tgo" data-v="'+k.secs+'" id="tgo">⏱️ Empezar</button></div>'
+   :'<div class="crono"><span class="ct" id="ct">🚦</span><button data-a="cd321">🚦 3, 2, 1… ¡Ya!</button></div>';
   return h;
 }
-function timer(secs){
-  clearInterval(tmr);let t=secs;const el=$('ct'),b=$('tgo');if(!el)return;
-  if(b&&b.dataset.run){delete b.dataset.run;b.textContent='Empezar cronómetro';el.textContent=fmt(secs);el.classList.remove('end');return}
-  if(b){b.dataset.run=1;b.textContent='Parar'}
-  el.textContent=fmt(t);el.classList.remove('end');
+async function count321(el){
+  const tok=tmrTok;el.classList.remove('end');el.classList.add('big');
+  for(const n of ['3','2','1']){if(tok!==tmrTok||!el.isConnected)return false;el.textContent=n;SFX.tick();await sleep(800)}
+  if(tok!==tmrTok||!el.isConnected)return false;
+  el.textContent='¡Ya!';SFX.boing();await sleep(700);
+  if(tok!==tmrTok||!el.isConnected)return false;
+  el.classList.remove('big');return true;
+}
+async function timer(secs){
+  const el=$('ct'),b=$('tgo');if(!el)return;
+  clearInterval(tmr);tmrTok++;
+  if(b&&b.dataset.run){delete b.dataset.run;b.textContent='⏱️ Empezar';el.textContent=fmt(secs);el.classList.remove('end','big');return}
+  if(b){b.dataset.run=1;b.textContent='⏹️ Parar'}
+  if(!await count321(el))return;
+  let t=secs;el.textContent=fmt(t);
   tmr=setInterval(()=>{const e=$('ct');if(!e){clearInterval(tmr);return}t--;e.textContent=fmt(Math.max(0,t));if(t<=5&&t>0)SFX.tick();
-    if(t<=0){clearInterval(tmr);e.textContent='¡Tiempo!';e.classList.add('end');SFX.buzz();const bb=$('tgo');if(bb){delete bb.dataset.run;bb.textContent='Otra vez'}}},1000);
+    if(t<=0){clearInterval(tmr);e.textContent='¡Tiempo!';e.classList.add('end');SFX.buzz();const bb=$('tgo');if(bb){delete bb.dataset.run;bb.textContent='🔁 Otra vez'}}},1000);
 }
-function gameCard(g,c){
-  const pills=(g.f||'').split('').filter(Boolean).map(k=>'<span class="pill '+k+'">'+FL[k]+'</span>').join('')+(g.aj?'<span class="pill r">De una edad menor</span>':'');
-  return (pills?'<div class="pills">'+pills+'</div>':'')+'<div class="act"><b>Cómo se juega</b>'+esc(g.d)+'<b>Cómo se gana</b><div class="win">'+esc(g.w)+'</div>'+(g.aj?'<div class="aj">Ajuste para esta edad: '+esc(g.aj)+'</div>':'')+(g.m?'<b>Materiales</b>'+esc(g.m):'')+'</div>'+
-   (c.m==0?'<p class="note">En el tablero la cámara y el micro no se usan: un adulto mira y decide si lo ha conseguido.'+(online()?' Si jugáis desde casas distintas, hacedlo por videollamada.':'')+'</p>':'')+
-   (MODOS[c.m].safe?'<div class="safe">'+esc(MODOS[c.m].safe)+'</div>':'')+
-   '<div class="row"><button class="spk" data-a="speak">Escuchar las instrucciones</button></div>'+cardBox(g);
+async function go321(){const el=$('ct');if(!el)return;clearInterval(tmr);tmrTok++;await count321(el)}
+function counterBox(names){
+  cnt={};
+  return '<p class="clab cntl">🔢 Contador de puntos</p><div class="cnt">'+names.map((n,i)=>'<div><span>'+esc(n)+'</span><button data-a="cminus" data-v="'+i+'" aria-label="Quitar un punto a '+esc(n)+'">−</button><b id="cn'+i+'">0</b><button data-a="cplus" data-v="'+i+'" aria-label="Sumar un punto a '+esc(n)+'">+</button></div>').join('')+'</div>';
 }
-const autoSay=()=>{if(P0.voice&&curGame&&S&&S.cfg.a==0)say(gameText(curGame))};
+const durTxt=s=>s>=60&&s%60==0?(s/60)+(s==60?' minuto':' minutos'):s+' segundos';
+function explain(g,c,k,cntOn){
+  const s=[];
+  s.push(c.m==0?'Cada uno en su cama o en su silla. Si estáis en casas distintas, poned una videollamada.':c.m==1?'Cada uno en su sitio, separados unos 2 pasos grandes. No hace falta tocarse.':'Cada uno con su propio material'+(g.m?' ('+g.m+')':'')+'. No se comparte nada.');
+  if(k.deck)s.push({s:'Quien juega toca «Ver la carta secreta» sin que los demás miren, y luego la oculta.',f:'Quien tiene que adivinar se tapa los ojos. Los demás miran la carta.',o:'Leed la carta en voz alta: eso es lo que hay que hacer.',l:'Mirad las ideas y elegid una. Si no os gusta ninguna, tocad «Otras ideas».'}[k.mode]||'Mirad la carta.');
+  String(g.d).split(/(?<=[.!?])\s+/).filter(x=>x.trim()).forEach(x=>s.push(x));
+  s.push(k.secs?'Tocad «Empezar»: sale 3, 2, 1, ¡ya! y tenéis '+durTxt(k.secs)+'.':'Para empezar todos a la vez, tocad «3, 2, 1… ¡Ya!».');
+  if(cntOn)s.push('Apuntad los puntos con los botones + y −.');
+  s.push('Gana: '+g.w);
+  if(g.aj)s.push('Para vuestra edad: '+g.aj);
+  if(c.m==0)s.push('La cámara y el micro no se usan: un adulto mira y dice si se ha conseguido.');
+  s.push('¿No apetece o no se entiende? Tocad el botón 🔄 para cambiar de minijuego.');
+  return s;
+}
+const ICD={emoji:'😀',emoji3:'😀',animal:'🐾',peli:'🎬',personaje:'🦸',palabra:'💬',dibujo:'🖍️',accion:'🎭',emocion:'💗',pose:'🧘',gesto:'🤪',orden:'👑',color:'🎨',forma:'🟣',cuerpo:'👃',sino:'👍',verdad:'❓',trivial:'❓',trabalenguas:'👅',refran:'📜',historia:'📖',palabras3:'📖',tema:'✏️',prohibida:'🤐',prefieres:'🤔',absurdo:'⚖️',cartero:'✉️',quien:'👥',preguntas:'💬',mision:'🕵️',rara:'📚',emojipeli:'🎬',tararea:'🎵',remoto:'📺',muecas:'🤪',sitio:'🌍',cumplido:'💛',premio:'🏅',talento:'🌟',reto:'🎯',monstruo:'👾',sonidoCasa:'👂',instrumento:'🥁',impostor:'🕵️',elemento:'🌍',semaforo:'🚦',colorMov:'🌈',sonidoTam:'🔊',viento:'🍃',tormenta:'⛈️',saludo:'👋',ritmo:'👏',respira:'🌬️',sombra:'🔦',detalle:'🔍',recuerda:'💭',escape:'🔐',stop:'✋',letra:'🔤',num:'🔢',calc:'➗',cifras:'🔢',morse:'📡'};
+const ICK=[[/torre|constru|vaso|bloque|pila/i,'🧱'],[/lanz|punter|diana|bolo|canasta|encesta|tiro/i,'🎯'],[/memori|parej/i,'🧠'],[/sopl|pajita|globo|pluma/i,'🌬️'],[/plastilina/i,'🟣'],[/papel|origami|avi[oó]n|recort/i,'📄'],[/carrera|relevo/i,'🏁'],[/bail|m[uú]sic|canci/i,'🎵'],[/dibuj|pint|color/i,'🖍️'],[/estatua|congel|quiet/i,'🗿'],[/busca|tesoro|escond/i,'🔍'],[/equilibr/i,'🤸'],[/cuento|histori/i,'📖'],[/adivin/i,'❓'],[/mim/i,'🎭']];
+function icon(g){const k=cardOf(g);if(k.deck&&ICD[k.deck])return ICD[k.deck];for(const[r,e]of ICK)if(r.test(g.n))return e;for(const[r,e]of ICK)if(r.test(g.d))return e;return '⭐'}
+function gameCard(g,c,names){
+  const k=cardOf(g),cntOn=!!(names&&names.length&&COUNT.test(g.w));
+  const pills=(g.f||'').split('').filter(Boolean).map(x=>'<span class="pill '+x+'">'+FL[x]+'</span>').join('')+(g.aj?'<span class="pill r">⭐ Versión para tu edad</span>':'');
+  return (pills?'<div class="pills">'+pills+'</div>':'')+'<div class="act"><b>▶️ Cómo se juega</b>'+esc(g.d)+'<b>🏆 Cómo se gana</b><div class="win">'+esc(g.w)+'</div>'+(g.aj?'<div class="aj">⭐ Para vuestra edad: '+esc(g.aj)+'</div>':'')+(g.m?'<b>🧰 Materiales</b>'+esc(g.m):'')+'</div>'+
+   (MODOS[c.m].safe?'<div class="safe">🛡️ '+esc(MODOS[c.m].safe)+'</div>':'')+
+   '<details class="more"><summary>📖 Explícamelo mejor</summary><ol>'+explain(g,c,k,cntOn).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></details>'+
+   '<div class="row"><button class="spk" data-a="speak">🔊 Escuchar</button></div>'+cardBox(g)+(cntOn?counterBox(names):'');
+}
+const autoSay=a=>{if(P0.voice&&curGame&&a==0)say(gameText(curGame))};
+const big=g=>'<p class="roul">'+icon(g)+' '+esc(g.n)+'</p>';
 
 async function renderPend(){
   if(localOpen||!S)return;
@@ -694,17 +739,17 @@ async function renderPend(){
   if(shownPend===p.id)return;
   const first=shownPend!==p.id;shownPend=p.id;picks=new Set();
   const pl=S.players[p.i],nm='<b>'+esc(pl?pl.name:'')+'</b>',me=canAct(p.i);
-  const seguir='<div class="row"><button class="go" data-a="next"'+dis(me)+'>Seguir</button></div>'+(me?'':waitFor(p.i));
+  const seguir='<div class="row"><button class="go" data-a="next"'+dis(me)+'>▶️ Seguir</button></div>'+(me?'':waitFor(p.i));
   curGame=null;
-  if(p.k=='x'){SFX.again();return show(tag('x')+'<h2>¡Tira otra vez!</h2><p>'+nm+' vuelve a tirar el dado.</p>'+seguir)}
-  if(p.k=='a'){SFX.turbo();return show(tag('a')+'<h2>¡Turbo!</h2><p>'+nm+' ha salido disparado 3 casillas.</p>'+seguir)}
-  if(p.k=='r'){SFX.sad();return show(tag('r')+'<h2>¡Ooooh, no!</h2><p>'+nm+' retrocede 3 casillas.</p>'+seguir)}
-  if(p.k=='saved'){SFX.shield();return show(tag('r')+'<h2>¡Salvado por los pelos!</h2><p>El escudo de '+nm+' le libra de retroceder. Se ha gastado.</p>'+seguir)}
-  if(p.k=='s'){SFX.shield();return show(tag('s')+'<h2>¡Escudo!</h2><p>'+nm+' lleva escudo: la próxima casilla roja no le hará nada.</p>'+seguir)}
-  if(p.k=='c'){SFX.slide();const q=S.players[p.j];return show(tag('c')+'<h2>¡Cambio!</h2><p>'+nm+' cambia su sitio con <b>'+esc(q.name)+'</b>.</p><p>'+nm+' va a la casilla '+pl.pos+' y <b>'+esc(q.name)+'</b> a la '+q.pos+'.</p>'+seguir)}
+  if(p.k=='x'){SFX.again();return show(tag('x')+'<h2>🎲 ¡Tira otra vez!</h2><p>'+nm+' vuelve a tirar el dado.</p>'+seguir)}
+  if(p.k=='a'){SFX.turbo();return show(tag('a')+'<h2>🚀 ¡Turbo!</h2><p>'+nm+' avanza 3 casillas.</p>'+seguir)}
+  if(p.k=='r'){SFX.sad();return show(tag('r')+'<h2>🙈 ¡Ooooh, no!</h2><p>'+nm+' retrocede 3 casillas.</p>'+seguir)}
+  if(p.k=='saved'){SFX.shield();return show(tag('r')+'<h2>🛡️ ¡Salvado!</h2><p>El escudo de '+nm+' le libra de retroceder. Se ha gastado.</p>'+seguir)}
+  if(p.k=='s'){SFX.shield();return show(tag('s')+'<h2>🛡️ ¡Escudo!</h2><p>'+nm+' lleva escudo: la próxima casilla roja no le hará nada.</p>'+seguir)}
+  if(p.k=='c'){SFX.slide();const q=S.players[p.j];return show(tag('c')+'<h2>🔄 ¡Cambio!</h2><p>'+nm+' cambia su sitio con <b>'+esc(q.name)+'</b>.</p>'+seguir)}
   if(p.k=='d'){SFX.sting();const others=S.players.map((q,k)=>k).filter(k=>k!=p.i);
-    return show(tag('d')+'<h2>¡Duelo!</h2><p>'+nm+', ¿a quién retas a un minijuego?</p><div class="chips">'+others.map(k=>'<button class="chip" data-a="rival" data-v="'+k+'"'+dis(me)+'>'+pdot(k)+'</button>').join('')+'</div>'+(me?'':waitFor(p.i)))}
-  if(p.k=='win'){show('<span class="tag" style="background:var(--sun)">Meta</span><h2>¡'+esc(pl.name)+' gana la Ronald Party!</h2><p>Ha llegado primero a la meta en la ronda '+S.round+'. ¡Gracias a todos por jugar!</p><div class="row"><button class="go" data-a="new">Nueva partida</button><button data-a="hide">Ver tablero</button></div>');SFX.fanfare();confetti();return}
+    return show(tag('d')+'<h2>⚔️ ¡Duelo!</h2><p>'+nm+', ¿a quién retas?</p><div class="chips">'+others.map(k=>'<button class="chip" data-a="rival" data-v="'+k+'"'+dis(me)+'>'+pdot(k)+'</button>').join('')+'</div>'+(me?'':waitFor(p.i)))}
+  if(p.k=='win'){show('<span class="tag" style="background:var(--sun)">🏁 Meta</span><h2>🏆 ¡'+esc(pl.name)+' gana la Ronald Party!</h2><p>Ha llegado a la meta en la ronda '+S.round+'. ¡Gracias por jugar!</p><div class="row"><button class="go" data-a="new">🏠 Nueva partida</button><button data-a="hide">👀 Ver tablero</button></div>');SFX.fanfare();confetti();return}
   const g=G(p.g);curGame=g;
   const id=p.id;
   const spin=async(title)=>{
@@ -713,24 +758,27 @@ async function renderPend(){
     const all=MGD[segKey(S.cfg)],n=P0.calm?4:14;
     for(let r=0;r<n;r++){if(!S||!S.pend||S.pend.id!==id||localOpen)return;const el=$('rl');if(el)el.textContent=rnd(all).n;SFX.tick();await sleep(60+r*14)}
   };
+  const alive=()=>S&&S.pend&&S.pend.id===id&&!localOpen;
   if(p.k=='t'){
-    const h=tag('t')+'<h2>¡Reto para '+esc(pl.name)+'!</h2>';SFX.drum(1);await spin(h);
-    if(!S||!S.pend||S.pend.id!==id||localOpen)return;SFX.tada();
-    show(h+'<p class="roul">'+esc(g.n)+'</p>'+gameCard(g,S.cfg)+'<p><b>¿Lo ha conseguido?</b></p><div class="row"><button class="ok" data-a="reto" data-v="2"'+dis(me)+'>Sí: avanza 2</button><button data-a="reto" data-v="-1"'+dis(me)+'>Casi: retrocede 1</button></div>'+(me?'':waitFor(p.i)));autoSay();return}
+    const h=tag('t')+'<h2>🎯 ¡Reto para '+esc(pl.name)+'!</h2>';SFX.drum(1);await spin(h);
+    if(!alive())return;SFX.tada();
+    show(h+big(g)+gameCard(g,S.cfg,[pl.name])+'<p><b>¿Lo ha conseguido?</b></p><div class="row"><button class="ok" data-a="reto" data-v="2"'+dis(me)+'>✅ Sí: avanza 2</button><button data-a="reto" data-v="-1"'+dis(me)+'>😅 Casi: retrocede 1</button></div><div class="row"><button data-a="retonew"'+dis(me)+'>🔄 Cambiar minijuego</button></div>'+(me?'':waitFor(p.i)));autoSay(S.cfg.a);return}
   if(p.k=='duel'){
     const q=S.players[p.j],me2=me||canAct(p.j);
     const h=tag('d')+'<h2>'+esc(pl.name)+' <span class="vs">VS</span> '+esc(q.name)+'</h2>';SFX.drum(.9);await spin(h);
-    if(!S||!S.pend||S.pend.id!==id||localOpen)return;SFX.tada();
-    show(h+'<p class="roul">'+esc(g.n)+'</p>'+gameCard(g,S.cfg)+'<p><b>¿Quién ha ganado?</b> Avanza 3 casillas.</p><div class="row"><button class="ok" data-a="duelwin" data-v="'+p.i+'"'+dis(me2)+'>'+esc(pl.name)+'</button><button class="ok" data-a="duelwin" data-v="'+p.j+'"'+dis(me2)+'>'+esc(q.name)+'</button><button data-a="next"'+dis(me2)+'>Empate</button></div>');autoSay();return}
+    if(!alive())return;SFX.tada();
+    show(h+big(g)+gameCard(g,S.cfg,[pl.name,q.name])+'<p><b>¿Quién ha ganado?</b> Avanza 3 casillas.</p><div class="row"><button class="ok" data-a="duelwin" data-v="'+p.i+'"'+dis(me2)+'>🏆 '+esc(pl.name)+'</button><button class="ok" data-a="duelwin" data-v="'+p.j+'"'+dis(me2)+'>🏆 '+esc(q.name)+'</button><button data-a="next"'+dis(me2)+'>🤝 Empate</button></div><div class="row"><button data-a="duelnew"'+dis(me2)+'>🔄 Cambiar minijuego</button></div>');autoSay(S.cfg.a);return}
   if(p.k=='mg'){
-    const coop=p.coop,ok=anyMine();
-    const h='<span class="tag" style="background:var(--sun)">Fin de la ronda '+S.round+'</span><h2>¡Minijuego!</h2><div class="mode">'+(coop?'Todos juntos':'Todos contra todos')+'</div>';
+    const coop=p.coop,ok=anyMine(),solo=S.players.length==1;
+    const h='<span class="tag" style="background:var(--sun)">'+(solo?'⭐ Minijuego':'Fin de la ronda '+S.round)+'</span><h2>⭐ ¡Minijuego!</h2><div class="mode">'+(solo?'🙋 ¡Tu reto!':coop?'🤝 Todos juntos':'🏁 Todos contra todos')+'</div>';
     if(first)SFX.suspense();await spin(h);
-    if(!S||!S.pend||S.pend.id!==id||localOpen)return;SFX.tada();
-    const who=coop
-     ?'<p><b>Es cooperativo: se gana juntos.</b> Si lo conseguís, todos volvéis a tirar.</p><div class="row"><button class="ok" data-a="coopwin"'+dis(ok)+'>¡Lo hemos conseguido!</button><button data-a="skipgame"'+dis(ok)+'>Esta vez no</button></div>'
-     :'<p><b>¿Quién ha ganado?</b> Toca a los ganadores (puede haber varios). Cada ganador vuelve a tirar.</p><div class="chips">'+S.players.map((x,k)=>'<button class="chip" data-a="pick" data-v="'+k+'"'+dis(ok)+'>'+pdot(k)+'</button>').join('')+'</div><div class="row"><button class="ok" data-a="winners"'+dis(ok)+'>Confirmar ganadores</button></div>';
-    show(h+'<p class="roul">'+esc(g.n)+'</p>'+gameCard(g,S.cfg)+who+'<div class="row"><button data-a="regame"'+dis(ok)+'>Otro minijuego</button><button data-a="skipgame"'+dis(ok)+'>Saltar</button></div>'+(online()?'<p class="note">Cualquiera puede confirmar el resultado: el primero que lo haga cuenta para todos.</p>':''));autoSay();return}
+    if(!alive())return;SFX.tada();
+    const who=solo
+     ?'<p><b>¿Lo has conseguido?</b> Si lo consigues, avanzas 2 casillas.</p><div class="row"><button class="ok" data-a="coopwin"'+dis(ok)+'>✅ ¡Lo he conseguido!</button><button data-a="skipgame"'+dis(ok)+'>😅 Esta vez no</button></div>'
+     :coop
+     ?'<p><b>Se gana juntos.</b> Si lo conseguís, todos volvéis a tirar.</p><div class="row"><button class="ok" data-a="coopwin"'+dis(ok)+'>✅ ¡Lo hemos conseguido!</button><button data-a="skipgame"'+dis(ok)+'>😅 Esta vez no</button></div>'
+     :'<p><b>¿Quién ha ganado?</b> Toca a los ganadores (pueden ser varios). Vuelven a tirar.</p><div class="chips">'+S.players.map((x,k)=>'<button class="chip" data-a="pick" data-v="'+k+'"'+dis(ok)+'>'+pdot(k)+'</button>').join('')+'</div><div class="row"><button class="ok" data-a="winners"'+dis(ok)+'>✅ Confirmar</button></div>';
+    show(h+big(g)+gameCard(g,S.cfg,coop||solo?[solo?S.players[0].name:'Equipo']:S.players.map(x=>x.name))+who+'<div class="row"><button data-a="regame"'+dis(ok)+'>🔄 Otro minijuego</button>'+(solo?'':'<button data-a="skipgame"'+dis(ok)+'>⏭️ Saltar</button>')+'</div>'+(online()?'<p class="note">Cualquiera puede confirmar el resultado.</p>':''));autoSay(S.cfg.a);return}
 }
 
 /* ---------- Reglas del juego ---------- */
@@ -753,7 +801,9 @@ function advance(){
   const x=pick(S.cfg);newPend({k:'mg',i:0,g:x.i,coop:/c/.test(x.g.f||'')});
 }
 function endRound(w){
-  S.pend=null;S.bonus=w.slice();
+  S.pend=null;
+  if(S.players.length==1){S.bonus=[];S.phase='normal';S.cur=0;S.round++;if(w.length){setPos(0,S.players[0].pos+2);if(S.players[0].pos==LAST)win(0)}return}
+  S.bonus=w.slice();
   if(S.bonus.length){S.phase='bonus';S.cur=S.bonus.shift()}else{S.phase='normal';S.cur=0;S.round++}
 }
 function land(i){
@@ -790,29 +840,42 @@ function confetti(){
 }
 
 /* ---------- Configuración ---------- */
-let draft={names:['',''],m:0,a:1,coop:false,calmg:false,where:'here'};
+let draft={names:['',''],m:0,a:1,coop:false,calmg:false,where:'here',kind:'board',step:0};
 try{Object.assign(draft,JSON.parse(localStorage.getItem('rp-draft'))||{})}catch(e){}
-function setup(){
-  const rows=draft.names.map((n,i)=>'<div class="r"><span class="dot" style="background:'+COLORS[i]+'"></span><input type="text" id="nm'+i+'" value="'+esc(n)+'" placeholder="Jugador '+(i+1)+'" maxlength="16" aria-label="Nombre del jugador '+(i+1)+'"><button data-a="del" data-v="'+i+'" aria-label="Quitar"'+(draft.names.length<=1?' disabled':'')+'>×</button></div>').join('');
-  const c={m:draft.m,a:draft.a,coop:draft.coop,calmg:draft.calmg};
-  const n=pool(c).length,tot=MGD[segKey(c)].length;
-  const W=[['here','En un solo dispositivo','Todos juntos con esta pantalla.'],['create','Online, cada uno en el suyo','Se crea una sala con código para jugar desde varios móviles, tablets u ordenadores.']];
-  modal('<div class="setup"><h2>¿Cómo jugamos?</h2>'+
-   '<h3>1. ¿Dónde jugáis?</h3><div class="modes w2">'+W.map(([k,t,d])=>'<button class="'+(draft.where==k?'sel':'')+'" data-a="where" data-w="'+k+'"'+(k!='here'&&!NETOK?' disabled':'')+'>'+t+'<span>'+d+'</span></button>').join('')+'</div>'+
-   (NETOK?'<div class="row"><button data-a="joinform">Unirme a una sala con código</button></div>':'<p class="note">'+(dbTried?'El modo online solo funciona abriendo el juego en Claude con la sesión iniciada.':'Preparando el modo online…')+'</p>')+
-   (online()&&draft.where=='create'?'<p class="note">Se usará tu sala actual, '+esc(ON.code)+': quien ya esté dentro verá la nueva partida.</p>':'')+
-   '<h3>2. Modo de juego</h3><div class="modes">'+MODOS.map((m,k)=>'<button class="'+(k==draft.m?'sel':'')+'" data-a="mode" data-v="'+k+'">'+esc(m.n)+'<span>'+esc(m.d)+'</span></button>').join('')+'</div>'+
-   (draft.m==2?'<p class="kit">'+esc(KIT)+' Cada minijuego dice qué material necesita.</p>':'')+
-   '<h3>3. Edad</h3><div class="ages">'+EDADES.map((e,k)=>'<button class="'+(k==draft.a?'sel':'')+'" data-a="age" data-v="'+k+'">'+e+'</button>').join('')+'</div>'+
-   (draft.a==0?'<p class="note">En 2-4 años las instrucciones se leen en voz alta solas.</p>':'')+
-   '<label class="tg"><input type="checkbox" id="oCoop"'+(draft.coop?' checked':'')+'> Solo minijuegos cooperativos (se gana juntos)</label>'+
-   '<label class="tg"><input type="checkbox" id="oCalm"'+(draft.calmg?' checked':'')+'> Solo minijuegos tranquilos (para días con poca energía)</label>'+
-   '<p class="note">'+(n<tot?n+' de '+tot:tot)+' minijuegos para este modo y edad.</p>'+
-   '<h3>4. ¿Quién juega?</h3><p class="note">De 1 a 9 jugadores. Se tira un dado de verdad y se mete el número, o se tira en la pantalla.'+(draft.where=='create'?' Escribid aquí a todos, también a los que jugarán desde otro dispositivo.':'')+'</p>'+rows+
-   '<div class="row"><button data-a="add"'+(draft.names.length>=9?' disabled':'')+'>Añadir jugador</button><button class="go" data-a="start">'+(draft.where=='create'?'Crear la sala':'¡Empezar la fiesta!')+'</button></div>'+
-   '<p class="note">Al final de cada ronda sale un minijuego de este modo y edad. Los ganadores vuelven a tirar; en los cooperativos, si lo conseguís, tiráis todos.</p></div>','setup');
+const MICON=[['🛏️','Desde la cama','Con la cara, la voz o un soplido'],['🏃','Juntos en la sala','Cada uno en su sitio, sin tocarse'],['✂️','Con materiales','Papel, ceras, plastilina…']];
+const AICON=[['🧸','Aún no leen'],['🚲','Leen un poco'],['🎧','Los mayores']];
+const tileB=x=>'<button class="tile'+(x.sel?' sel':'')+'" data-a="'+x.a+'"'+(x.v!=null?' data-v="'+x.v+'"':'')+(x.dis?' disabled':'')+'><span class="ic">'+x.ic+'</span><b>'+esc(x.t)+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+'</button>';
+function home(){
+  hush();
+  const t=[{a:'hboard',ic:'🎲',t:'Tablero',d:'Tira el dado y avanza hasta la meta'},{a:'hmini',ic:'⭐',t:'Minijuegos',d:'Jugar directamente, sin tablero'},{a:'joinform',ic:'🔗',t:'Entrar en una sala',d:NETOK?'Con el código de otro dispositivo':'Aquí no se puede',dis:!NETOK}];
+  modal('<div class="wiz"><h2>🎉 ¿A qué jugamos?</h2><div class="tiles big">'+t.map(tileB).join('')+'</div><div class="row">'+(S?'<button class="go" data-a="back">↩️ Volver a la partida</button>':'')+(online()?'<button data-a="leaveask">🚪 Salir de la sala '+esc(ON.code)+'</button>':'')+'<button data-a="prefs">🔆 Luz y sonido</button></div></div>','home');
 }
-const readDraft=()=>{draft.names=draft.names.map((n,i)=>{const el=$('nm'+i);return el?el.value:n});const a=$('oCoop'),b=$('oCalm');if(a)draft.coop=a.checked;if(b)draft.calmg=b.checked;try{localStorage.setItem('rp-draft',JSON.stringify(draft))}catch(e){}};
+const wsteps=()=>draft.kind=='mini'?['mode','age']:(NETOK?['where','mode','age','who']:['mode','age','who']);
+function setup(){
+  if(!NETOK)draft.where='here';
+  const st=wsteps();draft.step=Math.max(0,Math.min(+draft.step||0,st.length-1));const s=st[draft.step];
+  const top='<p class="wk">'+(draft.kind=='mini'?'⭐ Minijuegos':'🎲 Tablero')+'</p><div class="steps">'+st.map((x,i)=>'<i class="'+(i<=draft.step?'on':'')+'"></i>').join('')+'</div>';
+  const nav=next=>'<div class="row"><button data-a="wback">⬅️ Atrás</button>'+(next||'')+'</div>';
+  let h='';
+  if(s=='where')h='<h2>¿Dónde jugáis?</h2><div class="tiles big">'+tileB({a:'where',v:'here',ic:'📱',t:'Todos aquí',d:'Con esta pantalla',sel:draft.where=='here'})+tileB({a:'where',v:'create',ic:'🌐',t:'Cada uno en su móvil',d:'Se crea una sala con código',sel:draft.where=='create'})+'</div>'+(online()?'<p class="note">Se usará tu sala '+esc(ON.code)+'.</p>':'')+nav();
+  if(s=='mode')h='<h2>¿Cómo jugáis?</h2><div class="tiles big">'+MICON.map((x,k)=>tileB({a:'mode',v:k,ic:x[0],t:x[1],d:x[2],sel:k==draft.m})).join('')+'</div>'+nav();
+  if(s=='age'){
+    const n=pool({m:draft.m,a:draft.a,coop:draft.coop,calmg:draft.calmg}).length;
+    h='<h2>¿Cuántos años tenéis?</h2><div class="tiles three">'+AICON.map((x,k)=>tileB({a:'age',v:k,ic:x[0],t:EDADES[k],d:x[1],sel:k==draft.a})).join('')+'</div>'+
+     (draft.a==0?'<p class="note">🔊 Los minijuegos se leen en voz alta.</p>':'')+
+     '<h3>¿Algo especial? <small>(si no, seguid)</small></h3><div class="tiles sm">'+tileB({a:'opt',v:'coop',ic:'🤝',t:'Solo en equipo',d:'Se gana todos juntos',sel:draft.coop})+tileB({a:'opt',v:'calmg',ic:'😌',t:'Solo tranquilos',d:'Para días con poca energía',sel:draft.calmg})+'</div>'+
+     (draft.m==2?'<p class="note">✂️ Cada niño con su kit: papel, ceras, plastilina, pajita y vasos.</p>':'')+
+     '<p class="note">🎮 '+n+' minijuegos</p>'+nav('<button class="go" data-a="wnext">'+(draft.kind=='mini'?'⭐ Ver los minijuegos':'Siguiente ➡️')+'</button>');
+  }
+  if(s=='who'){
+    const rows=draft.names.map((n,i)=>'<div class="r"><span class="dot" style="background:'+COLORS[i]+'"></span><input type="text" id="nm'+i+'" value="'+esc(n)+'" placeholder="Jugador '+(i+1)+'" maxlength="16" aria-label="Nombre del jugador '+(i+1)+'"><button data-a="del" data-v="'+i+'" aria-label="Quitar"'+(draft.names.length<=1?' disabled':'')+'>✖️</button></div>').join('');
+    h='<h2>¿Quién juega?</h2><p class="note">De 1 a 9 jugadores.'+(draft.where=='create'?' Escribid a todos, también a los que juegan desde otro móvil.':'')+'</p><div class="setup">'+rows+'</div><div class="row"><button data-a="add"'+(draft.names.length>=9?' disabled':'')+'>➕ Añadir jugador</button></div>'+
+     nav('<button class="go" data-a="start">'+(draft.where=='create'?'🌐 Crear la sala':'🎉 ¡A jugar!')+'</button>');
+  }
+  modal('<div class="wiz">'+top+h+'</div>','setup');
+}
+const saveDraft=()=>{try{localStorage.setItem('rp-draft',JSON.stringify(draft))}catch(e){}};
+const readDraft=()=>{draft.names=draft.names.map((n,i)=>{const el=$('nm'+i);return el?el.value:n});saveDraft()};
 const CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 async function newCode(){
   if(P2P)return Array.from({length:5},()=>rnd([...CH])).join('');
@@ -822,9 +885,10 @@ async function newCode(){
 }
 async function startGame(){
   readDraft();
-  const fresh={players:draft.names.map((n,i)=>({name:n.trim().slice(0,16)||'Jugador '+(i+1),color:COLORS[i],pos:0,shield:false})),cfg:{m:draft.m,a:draft.a,coop:draft.coop,calmg:draft.calmg},cur:0,round:1,phase:'normal',bonus:[],again:false,used:[],over:false,pend:null,mv:null,seq:S&&online()?S.seq:0,pid:0,lastRoll:null};
+  const fresh={players:draft.names.map((n,i)=>({name:n.trim().slice(0,16)||'Jugador '+(i+1),color:COLORS[i],pos:0,shield:false})),cfg:{m:draft.m,a:draft.a,coop:draft.coop,calmg:draft.calmg},cur:0,round:1,phase:'normal',bonus:[],again:false,used:[],over:false,pend:null,mv:null,seq:S&&online()?S.seq:0,pid:0,lastRoll:null,own:{}};
   if(draft.where=='create'&&NETOK){
-    if(!online()){modal('<h2>Creando la sala…</h2>','wait');ON.code=await newCode();ON.mine=null;ON.host=true;spectator=false;}
+    if(!online()){modal('<h2>Creando la sala…</h2>','wait');ON.code=await newCode();ON.host=true;spectator=false;}
+    ON.mine=null;
     S=fresh;dpos=S.players.map(()=>0);Q=[];hist=[];drawBoard();
     subscribe();commit();saveON();
     return chooseMine(true);
@@ -833,25 +897,28 @@ async function startGame(){
   S=fresh;dpos=S.players.map(()=>0);Q=[];hist=[];drawBoard();
   localOpen=null;$('ov').classList.remove('show');commit();SFX.fanfare();
 }
+const taken=i=>!!(S&&S.own&&S.own[i]&&S.own[i]!==DEV);
 function chooseMine(created){
-  const sel=ON.mine||S.players.map((p,i)=>i);
-  modal('<div class="setup"><h2>'+(created?'¡Sala creada!':'¿Quién juega aquí?')+'</h2>'+
-   (created?'<p class="big-code">'+esc(ON.code)+'</p><p>Los demás abren este mismo juego en su dispositivo, tocan <b>Jugar online</b> y escriben este código.</p>':'')+
-   '<h3>¿Quién juega en este dispositivo?</h3><p class="note">Solo podrá tirar el dado por los jugadores marcados. Los demás lo harán desde su dispositivo.</p><div class="chips">'+S.players.map((p,i)=>'<button class="chip'+(sel.includes(i)?' sel':'')+'" data-a="mine" data-v="'+i+'">'+pdot(i)+'</button>').join('')+'</div>'+
-   '<div class="row"><button class="go" data-a="mineok">¡A jugar!</button></div></div>','mine');
+  const sel=(ON.mine||[]).filter(i=>i<S.players.length&&!taken(i));
+  const nT=S.players.filter((p,i)=>taken(i)).length;
+  modal('<div class="wiz"><h2>'+(created?'🎉 ¡Sala creada!':'👥 ¿Quién eres?')+'</h2>'+
+   (created?'<p class="big-code">'+esc(ON.code)+'</p><p>📲 Los demás abren '+(P2P?'<b>ronaldparty.github.io</b>':'este juego')+', tocan <b>🔗 Entrar en una sala</b> y escriben este código.</p>':'')+
+   '<h3>Toca tu nombre</h3><p class="note">Cada jugador solo puede estar en un dispositivo. Si juegan varios en este, tocad todos los nombres.</p><div class="chips">'+S.players.map((p,i)=>'<button class="chip'+(sel.includes(i)?' sel':'')+(taken(i)?' lock':'')+'" data-a="mine" data-v="'+i+'"'+(taken(i)?' disabled':'')+'>'+pdot(i)+(taken(i)?' 🔒':'')+'</button>').join('')+'</div>'+
+   (nT?'<p class="note">🔒 Ya está en otro dispositivo.</p>':'')+
+   '<div class="row"><button class="go" data-a="mineok" id="mineok">'+(sel.length?'🎲 ¡A jugar!':'👀 Solo mirar')+'</button>'+(nT?'<button data-a="freeall">🔓 Liberar los 🔒 (si alguien se fue)</button>':'')+'</div></div>','mine');
 }
 function joinForm(msg){
-  modal('<div class="setup"><h2>Unirme a una sala</h2><p>Escribe el código que aparece en el dispositivo de quien creó la partida.</p><input type="text" id="jc" maxlength="6" autocomplete="off" placeholder="Código, por ejemplo K7PRM" aria-label="Código de la sala" style="text-transform:uppercase;font:24px Lilita One,sans-serif;letter-spacing:.1em;text-align:center">'+(msg?'<p class="warn">'+esc(msg)+'</p>':'')+'<div class="row"><button data-a="back">Volver</button><button class="go" data-a="join">Entrar</button></div></div>','join');
+  modal('<div class="wiz"><h2>🔗 Entrar en una sala</h2><p>Escribe el código que sale en el otro dispositivo.</p><input type="text" id="jc" maxlength="6" autocomplete="off" placeholder="K7PRM" aria-label="Código de la sala" style="text-transform:uppercase;font:32px Lilita One,sans-serif;letter-spacing:.15em;text-align:center;width:100%;border-radius:16px;border:3px solid #10243a;padding:10px">'+(msg?'<p class="warn">'+esc(msg)+'</p>':'')+'<div class="row"><button data-a="home">⬅️ Atrás</button><button class="go" data-a="join">🔗 Entrar</button></div></div>','join');
 }
 async function join(){
   const code=($('jc').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(code.length<4)return joinForm('El código tiene 5 letras o números.');
-  modal('<h2>Buscando la sala…</h2>','wait');
+  modal('<h2>🔎 Buscando la sala…</h2>','wait');
   if(P2P){
     if(online())leave(false);
     ON.code=code;ON.host=false;ON.mine=[];S=null;fails=0;
     const r=await new Promise(res=>{joinWait=res;p2pStart();setTimeout(()=>{if(joinWait===res){joinWait=null;res(null)}},12000)});
-    if(!r){p2pStop();ON={code:null,mine:null};saveON();return joinForm('No encuentro esa sala abierta. Revisa el código, y que el dispositivo que la creó tenga el juego abierto.')}
+    if(!r){p2pStop();ON={code:null,mine:null};saveON();S=load();if(S){dpos=S.players.map(p=>p.pos);render()}return joinForm('No encuentro esa sala. Revisa el código, y que el dispositivo que la creó tenga el juego abierto.')}
     S=r;dpos=S.players.map(p=>p.pos);Q=[];lastMv=S.mv?S.mv.k:null;hist=[];shownPend=null;
     drawBoard();saveON();render();return chooseMine(false);
   }
@@ -866,34 +933,49 @@ function leave(go=true){
   if(P2P)p2pStop();
   if(unsub){unsub();unsub=null}
   ON={code:null,mine:null};saveON();spectator=false;netOk=null;
-  if(go){S=load();if(S)dpos=S.players.map(p=>p.pos);Q=[];shownPend=null;localOpen=null;$('ov').classList.remove('show');if(S){render();renderPend()}else setup()}
+  if(go){S=load();if(S)dpos=S.players.map(p=>p.pos);Q=[];shownPend=null;localOpen=null;$('ov').classList.remove('show');drawBoard();render();home()}
 }
 const load=()=>{try{return clean(JSON.parse(localStorage.getItem('rp-party')))}catch(e){return null}};
 function salaInfo(){
-  if(!online())return setup();
-  modal('<div class="setup"><h2>Sala '+esc(ON.code)+'</h2><p class="big-code">'+esc(ON.code)+'</p><p>Para entrar desde otro dispositivo: abrid este juego, tocad <b>Jugar online</b>, luego <b>Unirme a una sala</b>, y escribid el código.</p>'+(P2P?'<p class="note">No hace falta cuenta. La sala funciona mientras al menos un dispositivo tenga el juego abierto; si se cierran todos, la partida queda guardada y sigue cuando alguien vuelva a entrar con el código.</p>':'<p class="note">Cada persona necesita abrir el juego con su cuenta de Claude, y el dueño del juego tiene que habérselo compartido como editor. Sin eso, solo se puede mirar.</p>')+'<div class="row"><button data-a="minechg">Cambiar quién juega aquí</button><button data-a="leave">Salir de la sala</button><button class="go" data-a="back">Seguir</button></div></div>','sala');
+  if(!online())return home();
+  modal('<div class="wiz"><h2>🌐 Sala online</h2><p class="big-code">'+esc(ON.code)+'</p><p>📲 Para entrar desde otro dispositivo: abrid el juego, tocad <b>🔗 Entrar en una sala</b> y escribid el código.</p>'+(P2P?'<p class="note">No hace falta cuenta. La sala sigue mientras un dispositivo tenga el juego abierto.</p>':'<p class="note">Cada persona necesita abrir el juego con su cuenta de Claude, y el dueño tiene que habérselo compartido como editor.</p>')+'<div class="row"><button data-a="minechg">👥 Cambiar quién soy</button><button data-a="leaveask">🚪 Salir de la sala</button><button class="go" data-a="back">▶️ Seguir</button></div></div>','sala');
 }
+function leaveAsk(){modal('<div class="wiz"><h2>🚪 ¿Salir de la sala?</h2><p>Luego podéis entrar en otra sala, o volver a esta con el mismo código.</p><div class="row"><button class="go" data-a="leave">🚪 Sí, salir</button><button data-a="back">⬅️ Quedarme</button></div></div>','confirm')}
 
 function prefs(){
-  modal('<div class="setup"><h2>Luz y sonido</h2><p class="note">Para niños con sensibilidad a la luz o al ruido. Se guarda en este dispositivo.</p>'+
-   '<h3>Volumen de efectos y voz</h3><input class="rng" type="range" min="0" max="100" step="10" id="pVol" value="'+P0.vol+'" aria-label="Volumen"><p class="note" id="pVolT">'+(P0.vol?P0.vol+' %':'Sin sonido')+'</p>'+
-   '<label class="tg"><input type="checkbox" id="pCalm"'+(P0.calm?' checked':'')+'> Luz suave: colores más apagados, sin animaciones, sin confeti y sonidos más blandos</label>'+
-   '<label class="tg"><input type="checkbox" id="pVoice"'+(P0.voice?' checked':'')+'> Leer en voz alta los minijuegos de 2-4 años</label>'+
-   '<div class="row"><button data-a="testsnd">Probar sonido</button><button class="go" data-a="back">Listo</button></div></div>','prefs');
+  modal('<div class="setup"><h2>🔆 Luz y sonido</h2><p class="note">Para niños con sensibilidad a la luz o al ruido. Se guarda en este dispositivo.</p>'+
+   '<h3>🔊 Volumen</h3><input class="rng" type="range" min="0" max="100" step="10" id="pVol" value="'+P0.vol+'" aria-label="Volumen"><p class="note" id="pVolT">'+(P0.vol?P0.vol+' %':'Sin sonido')+'</p>'+
+   '<label class="tg"><input type="checkbox" id="pCalm"'+(P0.calm?' checked':'')+'> 🌙 Luz suave: colores apagados, sin animaciones ni confeti</label>'+
+   '<label class="tg"><input type="checkbox" id="pVoice"'+(P0.voice?' checked':'')+'> 🗣️ Leer en voz alta los minijuegos de 2-4 años</label>'+
+   '<div class="row"><button data-a="testsnd">🔔 Probar sonido</button><button class="go" data-a="back">✅ Listo</button></div></div>','prefs');
   $('pVol').addEventListener('input',e=>{P0.vol=+e.target.value;$('pVolT').textContent=P0.vol?P0.vol+' %':'Sin sonido';savePrefs()});
   $('pCalm').addEventListener('change',e=>{P0.calm=e.target.checked;applyPrefs();savePrefs()});
   $('pVoice').addEventListener('change',e=>{P0.voice=e.target.checked;savePrefs()});
 }
-function catalog(){
-  const c=S?S.cfg:{m:draft.m,a:draft.a};
-  const list=MGD[segKey(c)];
-  modal('<h2>Minijuegos</h2><p><b>'+esc(MODOS[c.m].n)+' · '+EDADES[c.a]+'</b> · '+list.length+' juegos</p><div class="cat">'+list.map(g=>{
-    const pills=(g.f||'').split('').filter(Boolean).map(k=>'<span class="pill '+k+'">'+FL[k]+'</span>').join('')+(g.aj?'<span class="pill r">De una edad menor</span>':'');
-    return'<details><summary>'+esc(g.n)+' '+pills+'</summary><p>'+esc(g.d)+'</p><p><b>Se gana:</b> '+esc(g.w)+'</p>'+(g.aj?'<p><b>Ajuste:</b> '+esc(g.aj)+'</p>':'')+(g.m?'<p><b>Materiales:</b> '+esc(g.m)+'</p>':'')+'</details>'}).join('')+'</div><div class="row"><button class="go" data-a="back">Cerrar</button></div>','cat');
+
+/* ---------- Solo minijuegos (sin tablero) ---------- */
+let MC={m:0,a:1,coop:false,calmg:false},mlast=-1;
+function minis(c){
+  hush();
+  if(c)MC={m:+c.m||0,a:+c.a||0,coop:!!c.coop,calmg:!!c.calmg};
+  const p=pool(MC);
+  modal('<div class="wiz"><h2>⭐ Minijuegos</h2><p class="seg2">'+MICON[MC.m][0]+' '+esc(MICON[MC.m][1])+' · '+AICON[MC.a][0]+' '+EDADES[MC.a]+' <button class="mini" data-a="mchg">✏️ Cambiar</button></p>'+
+   '<div class="tiles one">'+tileB({a:'mrand',ic:'🎲',t:'¡Sorpréndeme!',d:'Un minijuego al azar'})+'</div>'+
+   '<h3>O elige uno:</h3><div class="tiles sm">'+p.map(x=>tileB({a:'mplay',v:x.i,ic:icon(x.g),t:x.g.n})).join('')+'</div>'+
+   '<div class="row">'+(S?'<button data-a="back">🎲 Volver al tablero</button>':'')+'<button data-a="home">🏠 Inicio</button></div></div>','minis');
 }
+function miniPlay(i){
+  hush();
+  const L=MGD[segKey(MC)],g=L[i]||L[0];mlast=L[i]?i:0;
+  const names=draft.names.map(n=>String(n).trim()).filter(Boolean);
+  modal('<span class="tag" style="background:var(--sun);color:#10243a">⭐ Minijuego</span><h2>'+icon(g)+' '+esc(g.n)+'</h2>'+gameCard(g,MC,names.length?names:['Puntos'])+'<div class="row"><button class="go" data-a="mrand">🔄 Otro minijuego</button><button data-a="mlist">📋 Lista</button><button data-a="home">🏠 Inicio</button></div>','mplay');
+  curGame=g;SFX.tada();autoSay(MC.a);
+}
+const randMini=()=>{const p=pool(MC),q=p.filter(x=>x.i!==mlast);return rnd(q.length?q:p).i};
 
 /* ---------- Eventos ---------- */
 $('dice').innerHTML=[1,2,3,4,5,6].map(n=>'<button data-a="roll" data-v="'+n+'" aria-label="Ha salido un '+n+'">'+pips(n)+'</button>').join('');
+const releaseMine=async()=>{if(online()&&S&&S.own&&Object.values(S.own).includes(DEV)){act(()=>{Object.keys(S.own).forEach(k=>{if(S.own[k]===DEV)delete S.own[k]})});await sleep(700)}};
 document.addEventListener('click',async e=>{
   ac();
   const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
@@ -903,50 +985,70 @@ document.addEventListener('click',async e=>{
   if(a=='speak'){if(curGame&&!say(gameText(curGame)))b.textContent='Este navegador no puede leer en voz alta';return}
   if(a=='testsnd')return SFX.tada();
   if(a=='back')return closeLocal();
+  if(a=='home')return home();
+  if(a=='prefs')return prefs();
   if(a=='hide'){hush();$('ov').classList.remove('show');return}
-  if(a=='where'){readDraft();draft.where=b.dataset.w;return setup()}
-  if(a=='mode'){readDraft();draft.m=v;return setup()}
-  if(a=='age'){readDraft();draft.a=v;return setup()}
-  if(a=='add'){readDraft();if(draft.names.length<9)draft.names.push('');return setup()}
+  if(a=='hboard'){draft.kind='board';draft.step=0;if(!NETOK)draft.where='here';saveDraft();return setup()}
+  if(a=='hmini'){draft.kind='mini';draft.step=0;saveDraft();return setup()}
+  if(a=='where'){draft.where=b.dataset.v;draft.step++;saveDraft();return setup()}
+  if(a=='mode'){draft.m=v;draft.step++;saveDraft();return setup()}
+  if(a=='age'){draft.a=v;saveDraft();return setup()}
+  if(a=='opt'){const k=b.dataset.v;if(k=='coop'||k=='calmg')draft[k]=!draft[k];saveDraft();return setup()}
+  if(a=='wnext'){readDraft();if(draft.kind=='mini'&&draft.step>=wsteps().length-1)return minis(draft);draft.step++;return setup()}
+  if(a=='wback'){readDraft();if(!draft.step)return home();draft.step--;return setup()}
+  if(a=='add'){readDraft();if(draft.names.length<9)draft.names.push('');setup();const el=$('nm'+(draft.names.length-1));if(el)el.focus();return}
   if(a=='del'){readDraft();draft.names.splice(v,1);return setup()}
   if(a=='start')return startGame();
   if(a=='joinform')return joinForm();
   if(a=='join')return join();
-  if(a=='mine'){b.classList.toggle('sel');return}
-  if(a=='mineok'){ON.mine=[...document.querySelectorAll('[data-a=mine].sel')].map(x=>+x.dataset.v);saveON();closeLocal();render();return}
+  if(a=='mine'){b.classList.toggle('sel');const n=document.querySelectorAll('[data-a=mine].sel').length,o=$('mineok');if(o)o.textContent=n?'🎲 ¡A jugar!':'👀 Solo mirar';return}
+  if(a=='mineok'){
+    const pk=[...document.querySelectorAll('[data-a=mine].sel')].map(x=>+x.dataset.v).filter(i=>!taken(i));
+    ON.mine=pk;saveON();localOpen=null;hush();$('ov').classList.remove('show');shownPend=null;
+    act(()=>{const o=S.own=S.own||{};Object.keys(o).forEach(k=>{if(o[k]===DEV&&!pk.includes(+k))delete o[k]});pk.forEach(i=>{if(!o[i])o[i]=DEV})});
+    ON.mine=pk.filter(i=>S.own[i]===DEV);saveON();render();renderPend();return}
+  if(a=='freeall'){act(()=>{const o=S.own||{};Object.keys(o).forEach(k=>{if(o[k]!==DEV)delete o[k]})});return chooseMine(false)}
   if(a=='minechg')return chooseMine(false);
-  if(a=='leave')return leave(true);
-  if(a=='new'){localOpen=null;if(S)draft.names=S.players.map(p=>p.name);draft.where=online()?'create':'here';return setup()}
-  if(a=='newok'){if(S)draft.names=S.players.map(p=>p.name);draft.where=online()?'create':'here';return setup()}
+  if(a=='leaveask')return leaveAsk();
+  if(a=='leave'){modal('<h2>🚪 Saliendo…</h2>','wait');await releaseMine();return leave(true)}
+  if(a=='new'){localOpen=null;if(S)draft.names=S.players.map(p=>p.name);return home()}
+  if(a=='mplay')return miniPlay(v);
+  if(a=='mrand')return miniPlay(randMini());
+  if(a=='mlist')return minis();
+  if(a=='mchg'){draft.kind='mini';draft.step=0;draft.m=MC.m;draft.a=MC.a;draft.coop=MC.coop;draft.calmg=MC.calmg;return setup()}
   if(a=='cshow'){cur.open=!cur.open;return showCard()}
   if(a=='cnew'){if(cur.k){cur.v=drawCard(cur.k);showCard()}return}
   if(a=='cans'){const n=b.nextElementSibling;if(n){n.hidden=false;b.remove()}return}
   if(a=='tgo')return timer(v);
+  if(a=='cd321')return go321();
+  if(a=='cplus'||a=='cminus'){cnt[v]=Math.max(0,(cnt[v]||0)+(a=='cplus'?1:-1));const el=$('cn'+v);if(el)el.textContent=cnt[v];if(a=='cplus')SFX.tick();return}
   if(!P||shownPend!==P.id)return;
   if(a=='next')return act(()=>{S.pend=null;advance()});
   if(a=='reto')return act(()=>{const i=P.i;S.pend=null;setPos(i,S.players[i].pos+v);if(S.players[i].pos==LAST)return win(i);S.again=false;advance()});
+  if(a=='retonew')return act(()=>{newPend({k:'t',i:P.i,g:pick(S.cfg,g=>g!==G(P.g)).i})});
   if(a=='rival')return act(()=>{newPend({k:'duel',i:P.i,j:v,g:pick(S.cfg,g=>!/c/.test(g.f||'')).i})});
+  if(a=='duelnew')return act(()=>{newPend({k:'duel',i:P.i,j:P.j,g:pick(S.cfg,g=>!/c/.test(g.f||'')&&g!==G(P.g)).i})});
   if(a=='duelwin')return act(()=>{S.pend=null;setPos(v,S.players[v].pos+3);if(S.players[v].pos==LAST)return win(v);advance()});
   if(a=='pick'){b.classList.toggle('sel');picks[b.classList.contains('sel')?'add':'delete'](v);return}
   if(a=='winners'){const w=[...picks].sort((x,y)=>x-y);return act(()=>endRound(w))}
   if(a=='coopwin')return act(()=>endRound(S.players.map((p,i)=>i)));
-  if(a=='regame')return act(()=>{const x=pick(S.cfg);newPend({k:'mg',i:0,g:x.i,coop:/c/.test(x.g.f||'')})});
+  if(a=='regame')return act(()=>{const x=pick(S.cfg,g=>g!==G(P.g));newPend({k:'mg',i:0,g:x.i,coop:/c/.test(x.g.f||'')})});
   if(a=='skipgame')return act(()=>endRound([]));
 });
 $('vroll').addEventListener('click',async()=>{
   if(!S||S.over||S.pend||!settled()||!canAct(S.cur)||rolling)return;
   rolling=true;render();SFX.dice();
-  modal('<h2>Dado virtual</h2><div class="big-die'+(P0.calm?'':' spin')+'" id="die">'+pips(1)+'</div>','die');
+  modal('<h2>🎲 Dado</h2><div class="big-die'+(P0.calm?'':' spin')+'" id="die">'+pips(1)+'</div>','die');
   for(let r=0;r<12;r++){$('die').innerHTML=pips(1+Math.floor(Math.random()*6));await sleep(70)}
   const n=1+Math.floor(Math.random()*6);
   $('die').classList.remove('spin');$('die').innerHTML=pips(n);SFX.boing();
   await sleep(800);rolling=false;localOpen=null;$('ov').classList.remove('show');roll(n);
 });
 $('bCfg').addEventListener('click',()=>{ac();prefs()});
-$('bCat').addEventListener('click',()=>{if(!rolling)catalog()});
-$('bSala').addEventListener('click',()=>{if(rolling)return;if(online())return salaInfo();readDraft();draft.where=NETOK?'create':'here';if(S)draft.names=S.players.map(p=>p.name);setup()});
+$('bCat').addEventListener('click',()=>{if(!rolling)minis(S?S.cfg:draft)});
+$('bSala').addEventListener('click',()=>{if(rolling)return;if(online())return salaInfo();if(!NETOK)return home();draft.kind='board';draft.where='create';draft.step=1;if(S)draft.names=S.players.map(p=>p.name);setup()});
 $('bUndo').addEventListener('click',()=>{if(rolling||!hist.length||!settled())return;const seq=S.seq;S=JSON.parse(hist.pop());S.seq=seq;dpos=S.players.map(p=>p.pos);Q=[];lastMv=S.mv?S.mv.k:null;shownPend=null;localOpen=null;$('ov').classList.remove('show');commit()});
-$('bNew').addEventListener('click',()=>{if(rolling)return;if(!S)return setup();modal('<h2>¿Nueva partida?</h2><p>'+(online()?'Todos los de la sala verán la partida nueva.':'Se perderá la partida actual.')+'</p><div class="row"><button class="go" data-a="newok">Sí, empezar otra</button><button data-a="back">Seguir jugando</button></div>','confirm')});
+$('bNew').addEventListener('click',()=>{if(!rolling)home()});
 document.addEventListener('keydown',e=>{
   if(e.key=='Enter'&&e.target.id=='jc'){e.preventDefault();return join()}
   if($('ov').classList.contains('show')||!S||e.target.tagName=='INPUT')return;
@@ -962,17 +1064,17 @@ if(online()){
   else modal('<h2>Conectando a la sala '+esc(ON.code)+'…</h2>','wait');
 }else{
   S=load();
-  if(S){dpos=S.players.map(p=>p.pos);lastMv=S.mv?S.mv.k:null;render();renderPend()}else setup();
+  if(S){dpos=S.players.map(p=>p.pos);lastMv=S.mv?S.mv.k:null;render();renderPend()}else home();
 }
 render();
 (async()=>{
-  if(P2P){dbTried=true;if(online())p2pStart();if(localOpen=='setup')setup();render();return}
+  if(P2P){dbTried=true;if(online())p2pStart();if(localOpen=='setup')setup();if(localOpen=='home')home();render();return}
   try{DB=window.claude&&claude.use?await claude.use('db'):null}catch(e){DB=null}
   NETOK=!!DB;
   dbTried=true;
   if(DB&&online())subscribe();
   else if(!DB&&online()){toast('No se puede conectar a la sala desde aquí.');leave(true)}
-  if(localOpen=='setup')setup();
+  if(localOpen=='setup')setup();if(localOpen=='home')home();
   render();
 })();
 
