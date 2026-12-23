@@ -518,9 +518,9 @@ function render(hop=-1){
   if(!S)return;
   const P=S.players,cur=P[S.cur];
   const groups={};
-  P.forEach((p,i)=>{const q=dpos[i]??p.pos;(groups[q]=groups[q]||[]).push(i)});
+  P.forEach((p,i)=>{const q=(dpos[i]!=null?dpos[i]:p.pos);(groups[q]=groups[q]||[]).push(i)});
   $('toks').innerHTML=P.map((p,i)=>{
-    const q=dpos[i]??p.pos,g=groups[q],k=g.indexOf(i),n=g.length;
+    const q=(dpos[i]!=null?dpos[i]:p.pos),g=groups[q],k=g.indexOf(i),n=g.length;
     let[x,y]=xy(q);
     if(n>1){const a=k/n*Math.PI*2;x+=Math.cos(a)*2.8;y+=Math.sin(a)*4.4}
     return'<div class="tok'+(i==S.cur&&!S.over?' on':'')+(i==hop?' hop':'')+'" style="left:'+x+'%;top:'+y+'%;z-index:'+Math.round(y*10)+'"><div class="shd"></div><div class="pawn">'+pawn(p.color,p.name.trim().charAt(0).toUpperCase()||'?',p.shield)+'</div></div>'}).join('');
@@ -701,7 +701,7 @@ function explain(g,c,k,cntOn){
   const s=[];
   s.push(c.m==0?'Cada uno en su cama o en su silla. Si estáis en casas distintas, poned una videollamada.':c.m==1?'Cada uno en su sitio, separados unos 2 pasos grandes. No hace falta tocarse.':'Cada uno con su propio material'+(g.m?' ('+g.m+')':'')+'. No se comparte nada.');
   if(k.deck)s.push({s:'Quien juega toca «Ver la carta secreta» sin que los demás miren, y luego la oculta.',f:'Quien tiene que adivinar se tapa los ojos. Los demás miran la carta.',o:'Leed la carta en voz alta: eso es lo que hay que hacer.',l:'Mirad las ideas y elegid una. Si no os gusta ninguna, tocad «Otras ideas».'}[k.mode]||'Mirad la carta.');
-  String(g.d).split(/(?<=[.!?])\s+/).filter(x=>x.trim()).forEach(x=>s.push(x));
+  String(g.d).replace(/([.!?])\s+/g,'$1\n').split('\n').filter(x=>x.trim()).forEach(x=>s.push(x));
   s.push(k.secs?'Tocad «Empezar»: sale 3, 2, 1, ¡ya! y tenéis '+durTxt(k.secs)+'.':'Para empezar todos a la vez, tocad «3, 2, 1… ¡Ya!».');
   if(cntOn)s.push('Apuntad los puntos con los botones + y −.');
   if(/c[aá]mara|foto|v[ií]deo/i.test(g.d+' '+g.w))s.push('Tocad «📷 Abrir la cámara» para veros. Con «📸 Hacer foto» sale 3, 2, 1 y se saca la foto; en una sala online se puede enviar a todos o dejar que os vean en directo.');
@@ -874,7 +874,7 @@ function camLive(){
   const send=()=>{if(!$('camv')||Date.now()>liveEnd){camLive();return}const f=grab(240);if(f)pub('f',{d:DEV,n:myName(),live:1,img:f},false)};
   liveT=setInterval(send,800);send();
 }
-async function camSend(){if(!shot||!camNet())return;const ok=await pub('f',{d:DEV,n:myName(),img:shot,id:Math.random().toString(36).slice(2,10)},false);const box=$('cam');if(box)box.querySelector('[data-a=camsend]')?.replaceWith(Object.assign(document.createElement('span'),{className:'note',textContent:ok?'✅ Enviada':'No se ha podido enviar'}))}
+async function camSend(){if(!shot||!camNet())return;const ok=await pub('f',{d:DEV,n:myName(),img:shot,id:Math.random().toString(36).slice(2,10)},false);const box=$('cam');const sb=box&&box.querySelector('[data-a=camsend]');if(sb)sb.replaceWith(Object.assign(document.createElement('span'),{className:'note',textContent:ok?'✅ Enviada':'No se ha podido enviar'}))}
 /* Fotos y directos que llegan de otros dispositivos */
 const inc={},seenF=new Set();
 function camIn(d){
@@ -908,7 +908,7 @@ const AICON=[['🧸','Aún no leen'],['🚲','Leen un poco'],['🎧','Los mayore
 const tileB=x=>'<button class="tile'+(x.sel?' sel':'')+'" data-a="'+x.a+'"'+(x.v!=null?' data-v="'+x.v+'"':'')+(x.dis?' disabled':'')+'><span class="ic">'+x.ic+'</span><b>'+esc(x.t)+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+'</button>';
 function home(){
   hush();
-  const t=[{a:'hboard',ic:'🎲',t:'Tablero',d:'Tira el dado y avanza hasta la meta'},{a:'hmini',ic:'⭐',t:'Minijuegos',d:'Jugar directamente, sin tablero'},{a:'joinform',ic:'🔗',t:'Entrar en una sala',d:NETOK?'Con el código de otro dispositivo':'Aquí no se puede',dis:!NETOK}];
+  const t=[{a:'hboard',ic:'🎲',t:'Tablero',d:'Tira el dado y avanza hasta la meta'},{a:'hmini',ic:'⭐',t:'Minijuegos',d:'Jugar directamente, sin tablero'},{a:'joinform',ic:'🔗',t:'Entrar en una sala',d:NETOK?'Con el código de otro dispositivo':document.querySelector('script[src="mqtt.min.js"]')?'Este navegador es muy antiguo: actualízalo':'Aquí no se puede',dis:!NETOK}];
   modal('<div class="wiz"><h2>🎉 ¿A qué jugamos?</h2><div class="tiles big">'+t.map(tileB).join('')+'</div><div class="row">'+(S?'<button class="go" data-a="back">↩️ Volver a la partida</button>':'')+(online()?'<button data-a="leaveask">🚪 Salir de la sala '+esc(ON.code)+'</button>':'')+'<button data-a="prefs">🔆 Luz y sonido</button></div></div>','home');
 }
 const wsteps=()=>draft.kind=='mini'?['mode','age']:(NETOK?['where','mode','age','who']:['mode','age','who']);
@@ -978,8 +978,9 @@ async function join(){
   if(P2P){
     if(online())leave(false);
     ON.code=code;ON.host=false;ON.mine=[];S=null;fails=0;
-    const r=await new Promise(res=>{joinWait=res;p2pStart();setTimeout(()=>{if(joinWait===res){joinWait=null;res(null)}},15000)});
-    if(!r){p2pStop();ON={code:null,mine:null};saveON();S=load();if(S){dpos=S.players.map(p=>p.pos);render()}return joinForm(navigator.onLine===false?'No hay internet en este dispositivo.':'No encuentro esa sala. Revisa las letras del código.')}
+    let wasUp=false;const upT=setInterval(()=>{if(netUp())wasUp=true},300);
+    const r=await new Promise(res=>{joinWait=res;p2pStart();setTimeout(()=>{if(joinWait===res){joinWait=null;res(null)}},15000)});clearInterval(upT);
+    if(!r){p2pStop();ON={code:null,mine:null};saveON();S=load();if(S){dpos=S.players.map(p=>p.pos);render()}return joinForm(navigator.onLine===false?'No hay internet en este dispositivo.':!wasUp?'Esta red no deja conectar con las salas. Prueba con datos móviles u otra wifi.':'No encuentro esa sala. Revisa las letras del código.')}
     S=r;dpos=S.players.map(p=>p.pos);Q=[];lastMv=S.mv?S.mv.k:null;hist=[];shownPend=null;
     drawBoard();saveON();render();return chooseMine(false);
   }
