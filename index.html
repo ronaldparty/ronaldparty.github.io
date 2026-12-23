@@ -358,6 +358,7 @@ function clean(r){
   if(r.pend&&typeof r.pend=='object'){const p=r.pend,k=String(p.k);
     if(['x','a','r','saved','s','t','d','c','duel','mg','win'].includes(k))o.pend={k,id:int(p.id,0,1e9,0),i:int(p.i,0,n-1,0),j:int(p.j,0,n-1,0),g:int(p.g,0,L-1,0),coop:!!p.coop}}
   if(r.mv&&Array.isArray(r.mv.s))o.mv={k:int(r.mv.k,0,1e9,0),s:r.mv.s.slice(0,6).map(x=>({i:int(x&&x.i,0,n-1,0),to:int(x&&x.to,0,LAST,0),jump:!!(x&&x.jump)}))};
+  if(r.kind=='mini'){const L2=MGD[segKey(o.cfg)].length;o.kind='mini';o.mi=int(r.mi,-1,L2-1,-1);o.mid=int(r.mid,0,1e9,0);o.sc=o.players.map((p,i)=>int(Array.isArray(r.sc)?r.sc[i]:0,0,999,0));o.cv=typeof r.cv=='string'?r.cv.slice(0,600):'';o.tm=r.tm&&typeof r.tm=='object'?{k:int(r.tm.k,0,1e9,0),s:int(r.tm.s,0,600,0),on:!!r.tm.on}:null}
   o.own={};if(r.own&&typeof r.own=='object')for(let i=0;i<n;i++){const v=r.own[i];if(typeof v=='string'&&v)o.own[i]=v.slice(0,12)}
   if(r.lastRoll)o.lastRoll={i:int(r.lastRoll.i,0,n-1,0),n:int(r.lastRoll.n,1,6,1),k:int(r.lastRoll.k,0,1e9,0)};
   return o;
@@ -665,8 +666,10 @@ function showCard(){const el=$('cv');if(!el||!cur.k)return;const k=cur.k;
   const b=$('cshow');if(b)b.textContent=cur.open?'🙈 Ocultar la carta':'👀 Ver la carta secreta'}
 let tmrTok=0,cnt={};
 const COUNT=/\d|más (puntos|aciert|veces|lejos|alt|cosas|palabras|tiempo|rápido|cerca)|puntos|aciert|récord|cuenta/i;
-function cardBox(g){
-  const k=cardOf(g);clearInterval(tmr);tmr=null;tmrTok++;cur={k:k.deck?k:null,v:k.deck?drawCard(k):null,open:false};
+function cardBox(g,shared){
+  const k=cardOf(g);clearInterval(tmr);tmr=null;tmrTok++;let v=null;
+  if(k.deck){if(shared&&S&&S.cv){try{v=JSON.parse(S.cv)}catch(e){}}if(v==null)v=drawCard(k)}
+  cur={k:k.deck?k:null,v,open:false};
   let h='';
   if(k.deck)h+='<div class="carta"><p class="clab">'+(k.mode=='s'?'🤫 Carta secreta: solo la mira quien juega':k.mode=='f'?'🙈 Carta secreta: la ven todos menos quien adivina':k.mode=='l'?'💡 Ideas':'🃏 Carta')+' · '+esc(DECKNAME[k.deck]||'')+'</p><div id="cv"></div><div class="row">'+((k.mode=='s'||k.mode=='f')?'<button class="go" id="cshow" data-a="cshow">👀 Ver la carta secreta</button>':'')+'<button data-a="cnew">'+(k.mode=='l'?'💡 Otras ideas':'🔄 Otra carta')+'</button></div></div>';
   h+=k.secs?'<div class="crono"><span class="ct" id="ct">'+fmt(k.secs)+'</span><button data-a="tgo" data-v="'+k.secs+'" id="tgo">⏱️ Empezar</button></div>'
@@ -681,10 +684,11 @@ async function count321(el){
   if(tok!==tmrTok||!el.isConnected)return false;
   el.classList.remove('big');return true;
 }
-async function timer(secs){
+async function timer(secs,force){
   const el=$('ct'),b=$('tgo');if(!el)return;
+  const stop=force?force=='stop':!!(b&&b.dataset.run);
   clearInterval(tmr);tmrTok++;
-  if(b&&b.dataset.run){delete b.dataset.run;b.textContent='⏱️ Empezar';el.textContent=fmt(secs);el.classList.remove('end','big');return}
+  if(stop){if(b){delete b.dataset.run;b.textContent='⏱️ Empezar'}el.textContent=fmt(secs);el.classList.remove('end','big');return}
   if(b){b.dataset.run=1;b.textContent='⏹️ Parar'}
   if(!await count321(el))return;
   let t=secs;el.textContent=fmt(t);
@@ -714,19 +718,21 @@ function explain(g,c,k,cntOn){
 const ICD={emoji:'😀',emoji3:'😀',animal:'🐾',peli:'🎬',personaje:'🦸',palabra:'💬',dibujo:'🖍️',accion:'🎭',emocion:'💗',pose:'🧘',gesto:'🤪',orden:'👑',color:'🎨',forma:'🟣',cuerpo:'👃',sino:'👍',verdad:'❓',trivial:'❓',trabalenguas:'👅',refran:'📜',historia:'📖',palabras3:'📖',tema:'✏️',prohibida:'🤐',prefieres:'🤔',absurdo:'⚖️',cartero:'✉️',quien:'👥',preguntas:'💬',mision:'🕵️',rara:'📚',emojipeli:'🎬',tararea:'🎵',remoto:'📺',muecas:'🤪',sitio:'🌍',cumplido:'💛',premio:'🏅',talento:'🌟',reto:'🎯',monstruo:'👾',sonidoCasa:'👂',instrumento:'🥁',impostor:'🕵️',elemento:'🌍',semaforo:'🚦',colorMov:'🌈',sonidoTam:'🔊',viento:'🍃',tormenta:'⛈️',saludo:'👋',ritmo:'👏',respira:'🌬️',sombra:'🔦',detalle:'🔍',recuerda:'💭',escape:'🔐',stop:'✋',letra:'🔤',num:'🔢',calc:'➗',cifras:'🔢',morse:'📡'};
 const ICK=[[/torre|constru|vaso|bloque|pila/i,'🧱'],[/lanz|punter|diana|bolo|canasta|encesta|tiro/i,'🎯'],[/memori|parej/i,'🧠'],[/sopl|pajita|globo|pluma/i,'🌬️'],[/plastilina/i,'🟣'],[/papel|origami|avi[oó]n|recort/i,'📄'],[/carrera|relevo/i,'🏁'],[/bail|m[uú]sic|canci/i,'🎵'],[/dibuj|pint|color/i,'🖍️'],[/estatua|congel|quiet/i,'🗿'],[/busca|tesoro|escond/i,'🔍'],[/equilibr/i,'🤸'],[/cuento|histori/i,'📖'],[/adivin/i,'❓'],[/mim/i,'🎭']];
 function icon(g){const k=cardOf(g);if(k.deck&&ICD[k.deck])return ICD[k.deck];for(const[r,e]of ICK)if(r.test(g.n))return e;for(const[r,e]of ICK)if(r.test(g.d))return e;return '⭐'}
-function gameCard(g,c,names){
+function gameCard(g,c,names,shared){
   const k=cardOf(g),cntOn=!!(names&&names.length&&COUNT.test(g.w));
   const pills=(g.f||'').split('').filter(Boolean).map(x=>'<span class="pill '+x+'">'+FL[x]+'</span>').join('')+(g.aj?'<span class="pill r">⭐ Versión para tu edad</span>':'');
   return (pills?'<div class="pills">'+pills+'</div>':'')+'<div class="act"><b>▶️ Cómo se juega</b>'+esc(g.d)+'<b>🏆 Cómo se gana</b><div class="win">'+esc(g.w)+'</div>'+(g.aj?'<div class="aj">⭐ Para vuestra edad: '+esc(g.aj)+'</div>':'')+(g.m?'<b>🧰 Materiales</b>'+esc(g.m):'')+'</div>'+
    (MODOS[c.m].safe?'<div class="safe">🛡️ '+esc(MODOS[c.m].safe)+'</div>':'')+
    '<details class="more"><summary>📖 Explícamelo mejor</summary><ol>'+explain(g,c,k,cntOn).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></details>'+
-   '<div class="row"><button class="spk" data-a="speak">🔊 Escuchar</button></div>'+cardBox(g)+(cntOn?counterBox(names):'');
+   '<div class="row"><button class="spk" data-a="speak">🔊 Escuchar</button></div>'+cardBox(g,shared)+(cntOn?counterBox(names):'');
 }
 const autoSay=a=>{if(P0.voice&&curGame&&a==0)say(gameText(curGame))};
 const big=g=>'<p class="roul">'+icon(g)+' '+esc(g.n)+'</p>';
 
 async function renderPend(){
   if(localOpen||!S)return;
+  if(isMiniRoom())return renderMiniShared();
+  shownMini=null;
   const p=S.pend;
   if(!p){if($('ov').classList.contains('show')){hush();$('ov').classList.remove('show')}shownPend=null;return}
   if(!settled())return;
@@ -775,6 +781,39 @@ async function renderPend(){
     show(h+big(g)+gameCard(g,S.cfg,coop||solo?[solo?S.players[0].name:'Equipo']:S.players.map(x=>x.name))+who+'<div class="row"><button data-a="regame"'+dis(ok)+'>🔄 Otro minijuego</button>'+(solo?'':'<button data-a="skipgame"'+dis(ok)+'>⏭️ Saltar</button>')+'</div>'+(online()?'<p class="note">Cualquiera puede confirmar el resultado.</p>':''));autoSay(S.cfg.a);return}
 }
 
+/* ---------- Minijuegos online sin tablero: todos ven el mismo ---------- */
+let shownMini=null,lastTm=0,lastCv=null;
+const isMiniRoom=()=>!!(S&&S.kind=='mini');
+const newCv=i=>{const L=MGD[segKey(S.cfg)],g=L[i];if(!g)return'';const k=cardOf(g);return k.deck?JSON.stringify(drawCard(k)):''};
+function scoreBox(){
+  return '<p class="clab cntl">🔢 Puntos</p><div class="cnt" id="scb">'+S.players.map((p,i)=>'<div><span class="dot" style="background:'+p.color+'"></span><span>'+esc(p.name)+'</span><button data-a="sminus" data-v="'+i+'" aria-label="Quitar un punto a '+esc(p.name)+'">−</button><b id="sc'+i+'">'+(S.sc[i]||0)+'</b><button data-a="splus" data-v="'+i+'" aria-label="Sumar un punto a '+esc(p.name)+'">+</button></div>').join('')+'</div><div class="row"><button data-a="screset">0️⃣ Poner los puntos a cero</button></div>';
+}
+function renderMiniShared(){
+  const key=S.mi+'|'+(S.mid||0);
+  if(shownMini===key&&$('ov').classList.contains('show'))return updMini();
+  shownMini=key;shownPend=null;hush();
+  const c=S.cfg,L=MGD[segKey(c)],me=anyMine();
+  const head='<span class="tag" style="background:var(--sun);color:#10243a">🌐 Sala '+esc(ON.code)+' · ⭐ Minijuegos</span>';
+  const nav='<div class="row"><button data-a="salainfo">🌐 Sala</button><button data-a="home">🏠 Inicio</button></div>';
+  lastTm=S.tm?S.tm.k:0;lastCv=S.cv;
+  if(S.mi<0){
+    curGame=null;
+    show('<div class="wiz">'+head+'<h2>⭐ ¿A qué jugamos?</h2><p class="note">Lo que elija cualquiera de la sala lo ven todos.</p><div class="tiles one">'+tileB({a:'smrand',ic:'🎲',t:'¡Sorpréndeme!',d:'Un minijuego al azar',dis:!me})+'</div><h3>O elige uno:</h3><div class="tiles sm">'+pool(c).map(x=>tileB({a:'smplay',v:x.i,ic:icon(x.g),t:x.g.n,dis:!me})).join('')+'</div>'+scoreBox()+nav+'</div>');
+    return;
+  }
+  const g=L[S.mi]||L[0];
+  show(head+'<h2>'+icon(g)+' '+esc(g.n)+'</h2>'+gameCard(g,c,null,true)+scoreBox()+'<div class="row"><button class="go" data-a="smrand"'+dis(me)+'>🔄 Otro minijuego</button><button data-a="smlist"'+dis(me)+'>📋 Lista</button></div>'+nav+'<p class="note">Todos los de la sala ven este minijuego, la misma carta y los mismos puntos.</p>');
+  curGame=g;SFX.tada();autoSay(c.a);
+}
+function updMini(){
+  S.players.forEach((p,i)=>{const el=$('sc'+i);if(el)el.textContent=S.sc[i]||0});
+  if(S.cv!==lastCv){lastCv=S.cv;if(cur.k&&S.cv){try{cur.v=JSON.parse(S.cv);cur.open=false;showCard()}catch(e){}}}
+  const k=S.tm?S.tm.k:0;
+  if(k!==lastTm){lastTm=k;const t=S.tm;if(t.s>0)timer(t.s,t.on?'start':'stop');else if(t.on)go321()}
+}
+const smPick=()=>{const p=pool(S.cfg),q=p.filter(x=>x.i!==S.mi);return rnd(q.length?q:p).i};
+function smSet(i){act(()=>{S.mi=i;S.mid=(S.mid||0)+1;S.cv=i<0?'':newCv(i);S.tm=null})}
+
 /* ---------- Reglas del juego ---------- */
 let MV=[];
 const setPos=(i,to,jump=false)=>{to=Math.max(0,Math.min(LAST,to));S.players[i].pos=to;MV.push({i,to,jump})};
@@ -816,7 +855,7 @@ function land(i){
 }
 let rolling=false;
 function roll(n){
-  if(!S||S.over||S.pend||!settled()||!canAct(S.cur))return;
+  if(!S||isMiniRoom()||S.over||S.pend||!settled()||!canAct(S.cur))return;
   act(()=>{const i=S.cur,p=S.players[i];S.lastRoll={i,n,k:(S.lastRoll?S.lastRoll.k:0)+1};setPos(i,p.pos+n);land(i)});
 }
 
@@ -911,7 +950,7 @@ function home(){
   const t=[{a:'hboard',ic:'🎲',t:'Tablero',d:'Tira el dado y avanza hasta la meta'},{a:'hmini',ic:'⭐',t:'Minijuegos',d:'Jugar directamente, sin tablero'},{a:'joinform',ic:'🔗',t:'Entrar en una sala',d:NETOK?'Con el código de otro dispositivo':document.querySelector('script[src="mqtt.min.js"]')?'Este navegador es muy antiguo: actualízalo':'Aquí no se puede',dis:!NETOK}];
   modal('<div class="wiz"><h2>🎉 ¿A qué jugamos?</h2><div class="tiles big">'+t.map(tileB).join('')+'</div><div class="row">'+(S?'<button class="go" data-a="back">↩️ Volver a la partida</button>':'')+(online()?'<button data-a="leaveask">🚪 Salir de la sala '+esc(ON.code)+'</button>':'')+'<button data-a="prefs">🔆 Luz y sonido</button></div></div>','home');
 }
-const wsteps=()=>draft.kind=='mini'?['mode','age']:(NETOK?['where','mode','age','who']:['mode','age','who']);
+const wsteps=()=>draft.kind=='mini'?(NETOK?['where','mode','age'].concat(draft.where=='create'?['who']:[]):['mode','age']):(NETOK?['where','mode','age','who']:['mode','age','who']);
 function setup(){
   if(!NETOK)draft.where='here';
   const st=wsteps();draft.step=Math.max(0,Math.min(+draft.step||0,st.length-1));const s=st[draft.step];
@@ -926,7 +965,7 @@ function setup(){
      (draft.a==0?'<p class="note">🔊 Los minijuegos se leen en voz alta.</p>':'')+
      '<h3>¿Algo especial? <small>(si no, seguid)</small></h3><div class="tiles sm">'+tileB({a:'opt',v:'coop',ic:'🤝',t:'Solo en equipo',d:'Se gana todos juntos',sel:draft.coop})+tileB({a:'opt',v:'calmg',ic:'😌',t:'Solo tranquilos',d:'Para días con poca energía',sel:draft.calmg})+'</div>'+
      (draft.m==2?'<p class="note">✂️ Cada niño con su kit: papel, ceras, plastilina, pajita y vasos.</p>':'')+
-     '<p class="note">🎮 '+n+' minijuegos</p>'+nav('<button class="go" data-a="wnext">'+(draft.kind=='mini'?'⭐ Ver los minijuegos':'Siguiente ➡️')+'</button>');
+     '<p class="note">🎮 '+n+' minijuegos</p>'+nav('<button class="go" data-a="wnext">'+(draft.kind=='mini'&&draft.where!='create'?'⭐ Ver los minijuegos':'Siguiente ➡️')+'</button>');
   }
   if(s=='who'){
     const rows=draft.names.map((n,i)=>'<div class="r"><span class="dot" style="background:'+COLORS[i]+'"></span><input type="text" id="nm'+i+'" value="'+esc(n)+'" placeholder="Jugador '+(i+1)+'" maxlength="16" aria-label="Nombre del jugador '+(i+1)+'"><button data-a="del" data-v="'+i+'" aria-label="Quitar"'+(draft.names.length<=1?' disabled':'')+'>✖️</button></div>').join('');
@@ -947,6 +986,7 @@ async function newCode(){
 async function startGame(){
   readDraft();
   const fresh={players:draft.names.map((n,i)=>({name:n.trim().slice(0,16)||'Jugador '+(i+1),color:COLORS[i],pos:0,shield:false})),cfg:{m:draft.m,a:draft.a,coop:draft.coop,calmg:draft.calmg},cur:0,round:1,phase:'normal',bonus:[],again:false,used:[],over:false,pend:null,mv:null,seq:S&&online()?S.seq:0,pid:0,lastRoll:null,own:{}};
+  if(draft.kind=='mini'){if(draft.where!='create')return minis(draft);Object.assign(fresh,{kind:'mini',mi:-1,mid:0,sc:fresh.players.map(()=>0),cv:'',tm:null})}
   if(draft.where=='create'&&NETOK){
     if(!online()){modal('<h2>Creando la sala…</h2>','wait');ON.code=await newCode();ON.host=true;spectator=false;}
     ON.mine=null;
@@ -1056,7 +1096,7 @@ document.addEventListener('click',async e=>{
   if(a=='mode'){draft.m=v;draft.step++;saveDraft();return setup()}
   if(a=='age'){draft.a=v;saveDraft();return setup()}
   if(a=='opt'){const k=b.dataset.v;if(k=='coop'||k=='calmg')draft[k]=!draft[k];saveDraft();return setup()}
-  if(a=='wnext'){readDraft();if(draft.kind=='mini'&&draft.step>=wsteps().length-1)return minis(draft);draft.step++;return setup()}
+  if(a=='wnext'){readDraft();if(draft.kind=='mini'&&draft.step>=wsteps().length-1){if(online()&&draft.where!='create')leave(false);return minis(draft)}draft.step++;return setup()}
   if(a=='wback'){readDraft();if(!draft.step)return home();draft.step--;return setup()}
   if(a=='add'){readDraft();if(draft.names.length<9)draft.names.push('');setup();const el=$('nm'+(draft.names.length-1));if(el)el.focus();return}
   if(a=='del'){readDraft();draft.names.splice(v,1);return setup()}
@@ -1074,13 +1114,23 @@ document.addEventListener('click',async e=>{
   if(a=='leaveask')return leaveAsk();
   if(a=='leave'){modal('<h2>🚪 Saliendo…</h2>','wait');await releaseMine();return leave(true)}
   if(a=='new'){localOpen=null;if(S)draft.names=S.players.map(p=>p.name);return home()}
+  if(a=='salainfo')return salaInfo();
+  if(isMiniRoom()&&shownMini&&!localOpen){
+    if(a=='smplay')return smSet(v);
+    if(a=='smrand')return smSet(smPick());
+    if(a=='smlist')return smSet(-1);
+    if(a=='splus'||a=='sminus')return act(()=>{S.sc[v]=Math.max(0,(S.sc[v]||0)+(a=='splus'?1:-1))});
+    if(a=='screset')return act(()=>{S.sc=S.players.map(()=>0)});
+  }
   if(a=='mplay')return miniPlay(v);
   if(a=='mrand')return miniPlay(randMini());
   if(a=='mlist')return minis();
   if(a=='mchg'){draft.kind='mini';draft.step=0;draft.m=MC.m;draft.a=MC.a;draft.coop=MC.coop;draft.calmg=MC.calmg;return setup()}
   if(a=='cshow'){cur.open=!cur.open;return showCard()}
+  if(a=='cnew'&&isMiniRoom()&&online()&&cur.k&&shownMini){const v2=JSON.stringify(drawCard(cur.k));return act(()=>{S.cv=v2})}
   if(a=='cnew'){if(cur.k){cur.v=drawCard(cur.k);showCard()}return}
   if(a=='cans'){const n=b.nextElementSibling;if(n){n.hidden=false;b.remove()}return}
+  if((a=='tgo'||a=='cd321')&&isMiniRoom()&&online()&&shownMini){const run=!!($('tgo')&&$('tgo').dataset.run);return act(()=>{S.tm={k:(S.tm?S.tm.k:0)+1,s:a=='tgo'?v:0,on:a=='tgo'?!run:true}})}
   if(a=='tgo')return timer(v);
   if(a=='cd321')return go321();
   if(a=='camon')return camOn();
@@ -1104,7 +1154,7 @@ document.addEventListener('click',async e=>{
   if(a=='skipgame')return act(()=>endRound([]));
 });
 $('vroll').addEventListener('click',async()=>{
-  if(!S||S.over||S.pend||!settled()||!canAct(S.cur)||rolling)return;
+  if(!S||isMiniRoom()||S.over||S.pend||!settled()||!canAct(S.cur)||rolling)return;
   rolling=true;render();SFX.dice();
   modal('<h2>🎲 Dado</h2><div class="big-die'+(P0.calm?'':' spin')+'" id="die">'+pips(1)+'</div>','die');
   for(let r=0;r<12;r++){$('die').innerHTML=pips(1+Math.floor(Math.random()*6));await sleep(70)}
@@ -1113,7 +1163,7 @@ $('vroll').addEventListener('click',async()=>{
   await sleep(800);rolling=false;localOpen=null;$('ov').classList.remove('show');roll(n);
 });
 $('bCfg').addEventListener('click',()=>{ac();prefs()});
-$('bCat').addEventListener('click',()=>{if(!rolling)minis(S?S.cfg:draft)});
+$('bCat').addEventListener('click',()=>{if(rolling)return;if(isMiniRoom()&&online())return closeLocal();minis(S?S.cfg:draft)});
 $('bSala').addEventListener('click',()=>{if(rolling)return;if(online())return salaInfo();if(!NETOK)return home();draft.kind='board';draft.where='create';draft.step=1;if(S)draft.names=S.players.map(p=>p.name);setup()});
 $('bUndo').addEventListener('click',()=>{if(rolling||!hist.length||!settled())return;const seq=S.seq;S=JSON.parse(hist.pop());S.seq=seq;dpos=S.players.map(p=>p.pos);Q=[];lastMv=S.mv?S.mv.k:null;shownPend=null;localOpen=null;$('ov').classList.remove('show');commit()});
 $('bNew').addEventListener('click',()=>{if(!rolling)home()});
