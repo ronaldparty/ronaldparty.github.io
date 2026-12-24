@@ -152,7 +152,7 @@ main{max-width:1240px;margin:0 auto;padding:4px 16px 40px;display:grid;grid-temp
     <p class="q">Clasificación</p>
     <ul class="pl" id="plist"></ul>
   </div>
-  <div class="sala" id="salaBox" hidden><p class="q">Sala online <b id="salaCode"></b></p><p id="salaNet"></p><p id="salaMine"></p><button data-a="leaveask" class="lv">🚪 Salir de la sala</button></div>
+  <div class="sala" id="salaBox" hidden><p class="q">Sala online <b id="salaCode"></b></p><p id="salaNet"></p><p id="salaMine"></p><button data-a="vcjoin" class="lv go" id="bVc">📹 Videollamada</button><button data-a="leaveask" class="lv">🚪 Salir de la sala</button></div>
   <p class="saved">La partida se guarda sola: podéis cerrar y seguir otro día.</p>
 </aside>
 </main>
@@ -215,7 +215,7 @@ main{max-width:1240px;margin:0 auto;padding:4px 16px 40px;display:grid;grid-temp
 .more{background:var(--soft);border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left}.more summary{font:19px 'Lilita One',sans-serif;cursor:pointer;list-style:none;text-align:center}.more summary::-webkit-details-marker{display:none}.more ol{margin:10px 0 2px;padding-left:24px}.more li{margin:7px 0;font-weight:700;font-size:16px}
 .cnt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 10px}.cnt div{background:var(--soft);border-radius:14px;padding:6px 10px;display:flex;align-items:center;gap:8px;font-weight:900}.cnt b{font:28px 'Lilita One',sans-serif;min-width:2ch;text-align:center;font-weight:400}.cnt button{min-width:44px;padding:4px 8px;font-size:22px}.cntl{text-align:center;margin-top:10px}
 .ct.big{font-size:72px;color:var(--acc)}.cam{margin:10px 0;text-align:center}.camv{position:relative;display:inline-block;max-width:100%}.camv video,.camimg{display:block;width:min(100%,420px);border-radius:18px;border:3px solid var(--ink);background:#000;margin:0 auto}.camv video.mir{transform:scaleX(-1)}.camc{position:absolute;inset:0;display:grid;place-items:center;font:96px 'Lilita One',sans-serif;color:#fff;text-shadow:0 4px 10px #000a;pointer-events:none}.camin{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;flex-direction:column;gap:8px;width:min(240px,45vw)}.cin{position:relative;background:#10243a;color:#fff;border-radius:16px;padding:6px;box-shadow:0 6px 18px #0006}.cin b{display:block;font-size:14px;margin:0 30px 4px 4px}.cin img{display:block;width:100%;border-radius:10px}.cin button{position:absolute;top:2px;right:2px;min-height:0;min-width:0;padding:2px 6px;background:none;color:#fff;box-shadow:none;font-size:16px}.chip.lock{opacity:.5}.sala .lv{margin-top:8px;width:100%}
-.how{background:var(--soft);border-radius:18px;padding:12px 14px;text-align:left;margin:10px 0}.howh{display:flex;align-items:center;justify-content:space-between;gap:8px}.howh b{font:19px 'Lilita One',sans-serif;font-weight:400}.how p{margin:6px 0}.how .win{color:var(--acc);font-weight:900}.how .aj,.how .mat,.how .safe{font-size:14px;font-weight:700;opacity:.85;background:none;padding:0;border:0}.how .more{background:none;padding:0;margin:8px 0 0}.how .more summary{font-size:16px;text-align:left}button.ico{min-width:44px;min-height:44px;padding:6px 10px;font-size:20px}.zone{background:var(--soft);border-radius:18px;padding:12px;margin:10px 0}.zone button:not(.go):not(.pad):not(.sw):not(.qo):not(.mcard),.scores button,.how button{background:var(--card)}.zone .ttt button,.zone .qo,.zone .mcard{background:var(--card)}.zone .carta{margin:0 0 10px}.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}.tools .ct{font:34px 'Lilita One',sans-serif;min-width:3ch}.tools .ct.big{font-size:56px}.scores{background:var(--soft);border-radius:18px;padding:10px 12px;margin:10px 0}.sch{display:flex;align-items:center;justify-content:space-between}.sch b{font:18px 'Lilita One',sans-serif;font-weight:400}.scores .cnt{margin:6px 0 0}.scores .cnt div{background:#0000000d}.gnav{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:2px solid #8882}.play{text-align:center}.acard{font:clamp(34px,8vw,54px) 'Lilita One',sans-serif;line-height:1.15;min-height:1.4em;margin:6px 0;display:grid;place-items:center}.acard .ans{display:block;font-size:.55em;color:var(--acc);margin-top:6px}.acard.pop{animation:apop .35s}@keyframes apop{0%{transform:scale(.6);opacity:.2}100%{transform:scale(1);opacity:1}}.ewho{font-weight:900;margin:0;color:var(--acc)}.abar{height:10px;border-radius:10px;background:#8883;overflow:hidden;margin:6px auto;max-width:420px}.abar i{display:block;height:100%;width:0;background:var(--acc);border-radius:10px}.amir video,.mview video{display:block;width:min(100%,360px);margin:8px auto;border-radius:16px;transform:scaleX(-1);background:#000}.emsg{font-weight:900;min-height:1.3em;margin:6px 0}.emsg.good{color:#1e9e55}.emsg.bad{color:var(--acc)}.eprog{font-size:22px;letter-spacing:2px;margin:2px 0;min-height:1.2em}.ewin{font:26px 'Lilita One',sans-serif;margin:10px 0}.meter{height:16px;border-radius:10px;background:#8883;overflow:hidden;max-width:360px;margin:8px auto}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38d27b,#ffd23f,#e8203f);transition:width .08s}.cake{font-size:90px;line-height:1}.cand{font-size:34px;letter-spacing:2px;min-height:44px}.cand span{transition:opacity .4s}.track{position:relative;height:240px;width:110px;margin:0 auto;border-radius:20px;background:linear-gradient(#bfe6ff,#fff0)}.nest{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:44px}.feather{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:44px;transition:bottom .1s}.drag{font-size:80px;display:flex;justify-content:center;align-items:center;gap:4px}.fire{display:inline-block;transform-origin:left center;transform:scale(.3);transition:transform .12s}.dance{animation:dnc .35s infinite alternate}@keyframes dnc{0%{transform:rotate(-12deg) translateY(0)}100%{transform:rotate(12deg) translateY(-8px)}}.breath{font-size:80px;transition:transform 4s ease-in-out}.hold{touch-action:none;user-select:none;-webkit-user-select:none}.qtop{display:flex;align-items:center;justify-content:center;gap:12px}.qplay{font-size:30px;min-width:64px;min-height:64px;border-radius:50%}.qopts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}.qo{min-width:96px;min-height:96px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--soft);border:3px solid #8884}.qo .qe{font-size:46px;line-height:1}.qo small{font-size:13px;font-weight:800}.qo.right{border-color:#1e9e55;background:#d8f7e6}.qo.wrong{animation:shk .3s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.qfish{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font-size:34px}.qopts.big .qo{min-width:110px;min-height:110px}.pads{display:grid;gap:10px;max-width:320px;margin:8px auto}.pads.p4{grid-template-columns:1fr 1fr}.pads.p2{grid-template-columns:1fr 1fr}.pad{min-height:100px;font-size:44px;border-radius:24px;background:var(--pc);opacity:.55;border:0}.pad.lit{opacity:1;transform:scale(1.06);box-shadow:0 0 0 5px #fff,0 0 22px var(--pc)}.pad:disabled{cursor:default}.mview{position:relative;display:inline-block;max-width:100%}.mview video{margin:0}.mlay{position:absolute;inset:0;pointer-events:none}.mlay .tgt{position:absolute;transform:translate(-50%,-50%);font-size:56px;transition:top .1s}.mlay .tgt.big{font-size:90px}.mlay .tgt.popd{animation:apop .3s reverse}.mlay .whale{position:absolute;left:6px;bottom:4px;font-size:48px}.memo{display:grid;gap:8px;max-width:360px;margin:8px auto}.memo.c3{grid-template-columns:repeat(3,1fr)}.memo.c4{grid-template-columns:repeat(4,1fr)}.mcard{min-height:72px;font-size:34px;border-radius:16px;background:var(--soft);border:3px solid #8884}.mcard.up{background:#fff6d6}.ttt{display:grid;grid-template-columns:repeat(3,84px);gap:8px;justify-content:center;margin:8px auto}.ttt button{height:84px;font-size:44px;border-radius:16px;background:var(--soft);border:3px solid #8884;padding:0}.dcan{width:100%;max-width:600px;aspect-ratio:3/2;height:auto;background:#fff;border-radius:16px;border:3px solid #8886;touch-action:none;display:block;margin:0 auto}.sw{width:40px;min-width:40px;height:40px;min-height:40px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px #8886}.carta{background:linear-gradient(135deg,#fff6d6,#ffe08a);color:#10243a;border:3px solid #10243a;border-radius:20px;padding:14px;margin:14px 0;box-shadow:0 5px 0 #10243a}.clab{font-weight:900;margin:0 0 6px;font-size:14px}.cq{font:clamp(24px,5vw,34px) 'Lilita One',sans-serif;line-height:1.15;margin:6px 0}.cq.hid{font-size:56px;opacity:.5}.ca{font-weight:900;font-size:20px;color:#a5122a;margin-top:6px}.cans{background:#fff}.cl3{text-align:left;margin:6px 0;padding-left:22px;font-weight:800;font-size:18px}.cl3 li{margin:4px 0}.carta .row{margin-top:8px}.carta button:not(.go){background:#fff;color:#10243a}
+.how{background:var(--soft);border-radius:18px;padding:12px 14px;text-align:left;margin:10px 0}.howh{display:flex;align-items:center;justify-content:space-between;gap:8px}.howh b{font:19px 'Lilita One',sans-serif;font-weight:400}.how p{margin:6px 0}.how .win{color:var(--acc);font-weight:900}.how .aj,.how .mat,.how .safe{font-size:14px;font-weight:700;opacity:.85;background:none;padding:0;border:0}.how .more{background:none;padding:0;margin:8px 0 0}.how .more summary{font-size:16px;text-align:left}button.ico{min-width:44px;min-height:44px;padding:6px 10px;font-size:20px}.zone{background:var(--soft);border-radius:18px;padding:12px;margin:10px 0}.zone button:not(.go):not(.pad):not(.sw):not(.qo):not(.mcard),.scores button,.how button{background:var(--card)}.zone .ttt button,.zone .qo,.zone .mcard{background:var(--card)}.zone .carta{margin:0 0 10px}.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}.tools .ct{font:34px 'Lilita One',sans-serif;min-width:3ch}.tools .ct.big{font-size:56px}.scores{background:var(--soft);border-radius:18px;padding:10px 12px;margin:10px 0}.sch{display:flex;align-items:center;justify-content:space-between}.sch b{font:18px 'Lilita One',sans-serif;font-weight:400}.scores .cnt{margin:6px 0 0}.scores .cnt div{background:#0000000d}.gnav{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:2px solid #8882}.play{text-align:center}.acard{font:clamp(34px,8vw,54px) 'Lilita One',sans-serif;line-height:1.15;min-height:1.4em;margin:6px 0;display:grid;place-items:center}.acard .ans{display:block;font-size:.55em;color:var(--acc);margin-top:6px}.acard.pop{animation:apop .35s}@keyframes apop{0%{transform:scale(.6);opacity:.2}100%{transform:scale(1);opacity:1}}.ewho{font-weight:900;margin:0;color:var(--acc)}.abar{height:10px;border-radius:10px;background:#8883;overflow:hidden;margin:6px auto;max-width:420px}.abar i{display:block;height:100%;width:0;background:var(--acc);border-radius:10px}.amir video,.mview video{display:block;width:min(100%,360px);margin:8px auto;border-radius:16px;transform:scaleX(-1);background:#000}.emsg{font-weight:900;min-height:1.3em;margin:6px 0}.emsg.good{color:#1e9e55}.emsg.bad{color:var(--acc)}.eprog{font-size:22px;letter-spacing:2px;margin:2px 0;min-height:1.2em}.ewin{font:26px 'Lilita One',sans-serif;margin:10px 0}.meter{height:16px;border-radius:10px;background:#8883;overflow:hidden;max-width:360px;margin:8px auto}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38d27b,#ffd23f,#e8203f);transition:width .08s}.cake{font-size:90px;line-height:1}.cand{font-size:34px;letter-spacing:2px;min-height:44px}.cand span{transition:opacity .4s}.track{position:relative;height:240px;width:110px;margin:0 auto;border-radius:20px;background:linear-gradient(#bfe6ff,#fff0)}.nest{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:44px}.feather{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:44px;transition:bottom .1s}.drag{font-size:80px;display:flex;justify-content:center;align-items:center;gap:4px}.fire{display:inline-block;transform-origin:left center;transform:scale(.3);transition:transform .12s}.dance{animation:dnc .35s infinite alternate}@keyframes dnc{0%{transform:rotate(-12deg) translateY(0)}100%{transform:rotate(12deg) translateY(-8px)}}.breath{font-size:80px;transition:transform 4s ease-in-out}.hold{touch-action:none;user-select:none;-webkit-user-select:none}.qtop{display:flex;align-items:center;justify-content:center;gap:12px}.qplay{font-size:30px;min-width:64px;min-height:64px;border-radius:50%}.qopts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}.qo{min-width:96px;min-height:96px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--soft);border:3px solid #8884}.qo .qe{font-size:46px;line-height:1}.qo small{font-size:13px;font-weight:800}.qo.right{border-color:#1e9e55;background:#d8f7e6}.qo.wrong{animation:shk .3s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.qfish{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font-size:34px}.qopts.big .qo{min-width:110px;min-height:110px}.pads{display:grid;gap:10px;max-width:320px;margin:8px auto}.pads.p4{grid-template-columns:1fr 1fr}.pads.p2{grid-template-columns:1fr 1fr}.pad{min-height:100px;font-size:44px;border-radius:24px;background:var(--pc);opacity:.55;border:0}.pad.lit{opacity:1;transform:scale(1.06);box-shadow:0 0 0 5px #fff,0 0 22px var(--pc)}.pad:disabled{cursor:default}.mview{position:relative;display:inline-block;max-width:100%}.mview video{margin:0}.mlay{position:absolute;inset:0;pointer-events:none}.mlay .tgt{position:absolute;transform:translate(-50%,-50%);font-size:56px;transition:top .1s}.mlay .tgt.big{font-size:90px}.mlay .tgt.popd{animation:apop .3s reverse}.mlay .whale{position:absolute;left:6px;bottom:4px;font-size:48px}.memo{display:grid;gap:8px;max-width:360px;margin:8px auto}.memo.c3{grid-template-columns:repeat(3,1fr)}.memo.c4{grid-template-columns:repeat(4,1fr)}.mcard{min-height:72px;font-size:34px;border-radius:16px;background:var(--soft);border:3px solid #8884}.mcard.up{background:#fff6d6}.ttt{display:grid;grid-template-columns:repeat(3,84px);gap:8px;justify-content:center;margin:8px auto}.ttt button{height:84px;font-size:44px;border-radius:16px;background:var(--soft);border:3px solid #8884;padding:0}.dcan{width:100%;max-width:600px;aspect-ratio:3/2;height:auto;background:#fff;border-radius:16px;border:3px solid #8886;touch-action:none;display:block;margin:0 auto}.sw{width:40px;min-width:40px;height:40px;min-height:40px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px #8886}.vc{position:fixed;top:10px;right:10px;z-index:65;width:min(360px,94vw);background:#10243a;color:#fff;border-radius:18px;padding:8px;box-shadow:0 8px 24px #0007}.vch{display:flex;align-items:center;justify-content:space-between;gap:6px}.vch b{font:16px 'Lilita One',sans-serif;font-weight:400;padding-left:4px}.vch button{min-width:40px;min-height:40px;padding:4px 8px;background:#ffffff22;color:#fff;box-shadow:none;font-size:18px}.vch button.end{background:#e8203f}.vcg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.vc.min .vcg{display:none}.vct{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:4/3}.vct video,.vct img{width:100%;height:100%;object-fit:cover;display:block}.vct.me video{transform:scaleX(-1)}.vct span{position:absolute;left:6px;bottom:4px;font-size:12px;font-weight:900;text-shadow:0 1px 3px #000}.vcg .wait{grid-column:1/-1;margin:4px;font-size:13px;opacity:.8;text-align:center}.vcinv{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:66;background:#22a861;color:#fff;box-shadow:0 6px 18px #0006;border-radius:30px;padding:12px 20px;max-width:92vw}.carta{background:linear-gradient(135deg,#fff6d6,#ffe08a);color:#10243a;border:3px solid #10243a;border-radius:20px;padding:14px;margin:14px 0;box-shadow:0 5px 0 #10243a}.clab{font-weight:900;margin:0 0 6px;font-size:14px}.cq{font:clamp(24px,5vw,34px) 'Lilita One',sans-serif;line-height:1.15;margin:6px 0}.cq.hid{font-size:56px;opacity:.5}.ca{font-weight:900;font-size:20px;color:#a5122a;margin-top:6px}.cans{background:#fff}.cl3{text-align:left;margin:6px 0;padding-left:22px;font-weight:800;font-size:18px}.cl3 li{margin:4px 0}.carta .row{margin-top:8px}.carta button:not(.go){background:#fff;color:#10243a}
 .crono{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:10px 0}.ct{font:40px 'Lilita One',sans-serif;min-width:3.5ch;color:var(--ink)}.ct.end{color:var(--acc)}
 .modes.w2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){.modes.w2{grid-template-columns:minmax(0,1fr)}}
 .big-code{font:clamp(44px,10vw,64px) 'Lilita One',sans-serif;letter-spacing:.12em;color:var(--acc);text-align:center;margin:6px 0}
@@ -435,6 +435,7 @@ const ping=q=>pub('p',{d:DEV,q:q?1:0},false);
 async function onMsg(t,m){
   const d=await unseal(String(m));if(!d)return;
   if(t.endsWith('/f'))return camIn(d);
+  if(t.endsWith('/v'))return vcMsg(d);
   if(t.endsWith('/p')){
     if(typeof d.d!='string'||d.d===DEV)return;
     heard[d.d]=Date.now();updNet();
@@ -455,7 +456,7 @@ async function p2pStart(){
   if(g!==netGen)return;
   BROKERS.forEach(url=>{
     let c;try{c=mqtt.connect(url,{clientId:'rp_'+DEV+'_'+Math.random().toString(36).slice(2,7),keepalive:20,reconnectPeriod:2000,connectTimeout:8000,clean:true,resubscribe:true})}catch(e){return}
-    c.on('connect',()=>{if(g!==netGen)return;c.subscribe([netTopic+'/s',netTopic+'/p',netTopic+'/f'],{qos:0},()=>{if(g!==netGen)return;ping(1);if(dirty&&S&&!joinWait)p2pSend(JSON.stringify(S))});updNet()});
+    c.on('connect',()=>{if(g!==netGen)return;c.subscribe([netTopic+'/s',netTopic+'/p',netTopic+'/f',netTopic+'/v'],{qos:0},()=>{if(g!==netGen)return;ping(1);if(dirty&&S&&!joinWait)p2pSend(JSON.stringify(S))});updNet()});
     c.on('message',(t,m)=>{if(g===netGen)onMsg(t,m)});
     c.on('close',()=>{if(g===netGen)updNet()});
     c.on('offline',()=>{if(g===netGen)updNet()});
@@ -514,6 +515,7 @@ function render(hop=-1){
     $('salaCode').textContent=ON.code;
     $('salaNet').textContent=P2P?(netOk?'✅ Conectado'+(conns.length?' · '+(conns.length+1)+' dispositivos en la sala':' · esperando a los demás'):netOk===false?'⏳ Sin conexión… se reconecta sola.':'⏳ Conectando…'):spectator?'Solo puedes mirar: para jugar, el dueño del juego tiene que invitarte como editor.':netOk===false?'Sin conexión: se reconecta sola. Lo que hagáis se enviará al volver.':netOk?'Conectado: todos los dispositivos ven el mismo tablero.':'Conectando…';
     $('salaMine').textContent=S&&ON.mine?'En este dispositivo: '+(!ON.mine.length?'nadie (solo miras)':ON.mine.length==S.players.length?'todos':ON.mine.map(i=>S.players[i]?S.players[i].name:'').join(', ')):'';
+    const bv=$('bVc');if(bv){bv.hidden=!P2P;bv.textContent=VC?'📹 En videollamada':'📹 Videollamada'}
   }else sb.hidden=true;
   $('bSala').textContent=online()?'🌐 Sala '+ON.code:'🌐 Jugar online';
   if(!S)return;
@@ -799,7 +801,7 @@ const shuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(
 const noEmo=t=>String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,'').replace(/\|.*/,'').trim();
 function engStop(){engTok++;ENGT.forEach(t=>{clearInterval(t);clearTimeout(t)});ENGT=[];cancelAnimationFrame(engRaf);
   if(engMic){try{engMic.s.getTracks().forEach(t=>t.stop());engMic.ctx&&engMic.ctx.close&&engMic.ctx.close()}catch(e){}engMic=null}
-  if(engCam){engCam.getTracks().forEach(t=>t.stop());engCam=null}EST={}}
+  if(engCam){if(!(VC&&engCam===VC.local))engCam.getTracks().forEach(t=>t.stop());engCam=null}EST={}}
 function engWin(msg){SFX.tada();confetti();const el=$('ew');if(el){el.innerHTML='🎉 '+esc(msg||'¡Lo has conseguido!')+'<div class="row"><button class="go" data-a="e_again">🔁 Otra vez</button></div>';el.hidden=false}}
 const engMsg=(t,cls)=>{const el=$('em');if(el){el.textContent=t;el.className='emsg'+(cls?' '+cls:'')}};
 const prog=(n,goal,ic)=>{const el=$('ep');if(el)el.textContent=(ic||'⭐').repeat(Math.min(n,goal))+'·'.repeat(Math.max(0,goal-n))};
@@ -927,7 +929,7 @@ const ENGHOW={auto:'Toca «▶️ Empezar»: sale 3, 2, 1 y la carta cambia sola
 
 function engHTML(sp,g){
   const top='<p class="emsg" id="em"></p><p class="eprog" id="ep"></p><div class="ewin" id="ew" hidden></div>';
-  if(sp.e=='auto')return '<div class="play" id="play"><p class="ewho" id="ewho"></p><div class="acard" id="acard">▶️</div><div class="abar"><i id="abar"></i></div>'+(sp.cam?'<div class="amir" id="amir" hidden><video id="av" autoplay playsinline muted></video></div>':'')+top+'<div class="row"><button class="go" data-a="e_go" id="ego">▶️ Empezar</button>'+(sp.cam?'<button data-a="e_cam" id="ecam">📷 Verme</button>':'')+'<button data-a="e_ok" id="eok" hidden>✅ ¡Bien hecho!</button></div></div>';
+  if(sp.e=='auto')return '<div class="play" id="play"><p class="ewho" id="ewho"></p><div class="acard" id="acard">▶️</div><div class="abar"><i id="abar"></i></div>'+(sp.cam?'<div class="amir" id="amir" hidden><video id="av" autoplay playsinline muted></video></div>':'')+top+'<div class="row"><button class="go" data-a="e_go" id="ego">▶️ Empezar</button>'+(sp.cam?'<button data-a="e_cam" id="ecam">📷 Verme</button>'+(P2P&&online()?'<button data-a="vcjoin">📹 Videollamada</button>':''):'')+'<button data-a="e_ok" id="eok" hidden>✅ ¡Bien hecho!</button></div></div>';
   if(sp.e=='freeze')return '<div class="play" id="play"><div class="acard" id="acard">'+(sp.sleep?'🧸':'💃')+'</div><div class="amir" id="amir" hidden><video id="av" autoplay playsinline muted></video></div>'+top+'<div class="row"><button class="go" data-a="e_go" id="ego">▶️ Empezar</button><button data-a="e_cam" id="ecam">📷 Que mire la cámara</button></div></div>';
   if(sp.e=='blow'){
     const sc=sp.m=='velas'?'<div class="cake"><div class="cand" id="cand"></div><div class="cakeb">🎂</div></div>':sp.m=='pluma'?'<div class="track"><span class="nest">🪺</span><span class="feather" id="fth">🪶</span></div>':sp.m=='dragon'?'<div class="drag"><span>🐉</span><span class="fire" id="fire">🔥</span></div>':sp.m=='baila'?'<div class="acard dance" id="dnc">'+((cur&&cur.v&&String(cur.v).split(' ')[0])||'🐶')+'</div>':'<div class="acard">'+(sp.ic||'🎤')+'</div>';
@@ -996,13 +998,13 @@ async function autoRun(sp,r,tok){
 /* Si estáis en una sala, a quien le toca se ve en directo en los demás móviles */
 function liveTurn(i){
   clearInterval(EST.live);EST.live=null;
-  if(i<0||!engCam||!(P2P&&online()&&netOk)||!(EC&&EC.shared)||!canAct(i))return;
+  if(i<0||VC||!engCam||!(P2P&&online()&&netOk)||!(EC&&EC.shared)||!canAct(i))return;
   const v=$('av');if(!v)return;
   EST.live=every(()=>{if(!v.isConnected||!v.videoWidth)return;const c=document.createElement('canvas');c.width=240;c.height=Math.round(240*v.videoHeight/v.videoWidth);c.getContext('2d').drawImage(v,0,0,c.width,c.height);pub('f',{d:DEV,n:S.players[i]?S.players[i].name:myName(),live:1,img:c.toDataURL('image/jpeg',.6)},false)},800);
 }
 async function engCamOn(box){
-  if(engCam){engCam.getTracks().forEach(t=>t.stop());engCam=null;if(box)box.hidden=true;return false}
-  try{engCam=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:480},height:{ideal:360}},audio:false})}catch(e){engMsg('No se ha podido abrir la cámara: hay que darle permiso.','bad');return false}
+  if(engCam){if(!(VC&&engCam===VC.local))engCam.getTracks().forEach(t=>t.stop());engCam=null;if(box)box.hidden=true;return false}
+  if(VC)engCam=VC.local;else try{engCam=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:480},height:{ideal:360}},audio:false})}catch(e){engMsg('No se ha podido abrir la cámara: hay que darle permiso.','bad');return false}
   const v=$('av');if(!v){engStop();return false}v.srcObject=engCam;try{await v.play()}catch(e){}if(box)box.hidden=false;return true;
 }
 /* Detector de movimiento con la cámara (compara cada imagen con la anterior) */
@@ -1200,7 +1202,7 @@ function renderMiniShared(){
   shownMini=key;shownPend=null;hush();
   const c=S.cfg,L=MGD[segKey(c)],me=anyMine();
   const head='<span class="tag" style="background:var(--sun);color:#10243a">🌐 Sala '+esc(ON.code)+' · ⭐ Minijuegos</span>';
-  const nav=(main)=>'<div class="gnav">'+(main||'')+'<button class="ico" data-a="salainfo" aria-label="Sala">🌐</button><button class="ico" data-a="home" aria-label="Inicio">🏠</button></div>';
+  const nav=(main)=>'<div class="gnav">'+(main||'')+'<button class="ico" data-a="vcjoin" aria-label="Videollamada">📹</button><button class="ico" data-a="salainfo" aria-label="Sala">🌐</button><button class="ico" data-a="home" aria-label="Inicio">🏠</button></div>';
   lastTm=S.tm?S.tm.k:0;lastCv=S.cv;
   if(S.mi<0){
     curGame=null;
@@ -1283,12 +1285,12 @@ let camS=null,camFace='user',liveT=null,liveEnd=0,shot=null;
 const camNet=()=>P2P&&online()&&netOk;
 const myName=()=>S&&ON.mine&&ON.mine.length&&S.players[ON.mine[0]]?S.players[ON.mine[0]].name:(String(draft.names[0]||'').trim()||'Alguien');
 const camBox=()=>'<div class="cam" id="cam"></div>';
-function camStop(){clearInterval(liveT);if(liveT&&camNet())pub('f',{d:DEV,end:1},false);liveT=null;if(camS){camS.getTracks().forEach(t=>t.stop());camS=null}}
+function camStop(){clearInterval(liveT);if(liveT&&camNet())pub('f',{d:DEV,end:1},false);liveT=null;if(camS){if(!(VC&&camS===VC.local))camS.getTracks().forEach(t=>t.stop());camS=null}}
 async function camOn(){
   const box=$('cam');if(!box)return;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){box.innerHTML='<p class="warn">Aquí no se puede usar la cámara.</p>';return}
   camStop();box.innerHTML='<p class="note">📷 Abriendo la cámara…</p>';
-  try{camS=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFace,width:{ideal:640},height:{ideal:480}},audio:false})}
+  try{camS=VC&&camFace=='user'?VC.local:await navigator.mediaDevices.getUserMedia({video:{facingMode:camFace,width:{ideal:640},height:{ideal:480}},audio:false})}
   catch(e){box.innerHTML='<p class="warn">No se ha podido abrir la cámara. Hay que darle permiso al navegador (el candado junto a la dirección).</p><div class="row"><button data-a="camon">📷 Probar otra vez</button></div>';return}
   if(!$('cam')){camStop();return}
   const net=camNet();
@@ -1344,6 +1346,106 @@ function camIn(d){
 }
 setInterval(()=>{const box=$('camIn');Object.keys(inc).forEach(k=>{if(Date.now()-inc[k].t>6000){inc[k].el.remove();delete inc[k]}});if(box)box.hidden=!box.children.length},2000);
 (()=>{const b=document.createElement('div');b.id='camIn';b.className='camin';b.hidden=true;document.body.appendChild(b)})();
+
+/* ---------- Videollamada de la sala (conexión directa con imagen y sonido; si la red no deja, imágenes por el servidor) ---------- */
+const ICE={iceServers:window.RP_ICE||[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
+let VC=null,vcInv={};
+const vcOK=()=>!!(window.RTCPeerConnection&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+const vcSig=o=>pub('v',Object.assign({d:DEV,n:myName()},o),false);
+const vcUp=P=>P.pc.connectionState=='connected'||P.pc.iceConnectionState=='connected'||P.pc.iceConnectionState=='completed';
+async function vcJoin(){
+  if(VC)return vcShow();
+  if(!camNet())return toast('La videollamada funciona dentro de una sala online.');
+  if(!vcOK())return toast('Este navegador no puede hacer videollamadas.');
+  let st=null;
+  try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:{echoCancellation:true,noiseSuppression:true}})}
+  catch(e){try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false})}catch(e2){return toast('No se ha podido abrir la cámara: hay que darle permiso al navegador.')}}
+  VC={local:st,peers:{},mic:true,cam:true,min:false};
+  vcInv={};vcInvDraw();vcShow();vcSig({t:'join'});
+  VC.hb=setInterval(()=>vcSig({t:'here'}),4000);
+  VC.chk=setInterval(vcCheck,1000);
+  render();
+}
+function vcLeave(){
+  if(!VC)return;vcSig({t:'bye'});clearInterval(VC.hb);clearInterval(VC.chk);clearInterval(VC.relayT);
+  Object.keys(VC.peers).forEach(vcDrop);VC.local.getTracks().forEach(t=>t.stop());
+  if(engCam===VC.local)engCam=null;if(camS===VC.local)camS=null;
+  VC=null;const p=$('vc');if(p)p.remove();render();
+}
+function vcPeer(id,n){
+  const pc=new RTCPeerConnection(ICE);
+  VC.local.getTracks().forEach(t=>pc.addTrack(t,VC.local));
+  const P={id,pc,name:String(n||'Alguien').slice(0,16),seen:Date.now(),t0:Date.now(),q:[],stream:null,img:null};
+  pc.onicecandidate=e=>{if(e.candidate)vcSig({t:'ice',to:id,c:e.candidate.toJSON()})};
+  pc.ontrack=e=>{P.stream=e.streams[0]||new MediaStream([e.track]);vcDraw()};
+  pc.onconnectionstatechange=()=>vcDraw();pc.oniceconnectionstatechange=()=>vcDraw();
+  VC.peers[id]=P;vcDraw();return P;
+}
+function vcDrop(id){const P=VC&&VC.peers[id];if(!P)return;try{P.pc.close()}catch(e){}delete VC.peers[id];vcDraw()}
+async function vcOffer(P){try{const o=await P.pc.createOffer();await P.pc.setLocalDescription(o);vcSig({t:'offer',to:P.id,sdp:{type:P.pc.localDescription.type,sdp:P.pc.localDescription.sdp}})}catch(e){}}
+async function vcFlush(P){while(P.q.length){try{await P.pc.addIceCandidate(P.q.shift())}catch(e){}}}
+async function vcMsg(d){
+  if(typeof d.d!='string'||d.d===DEV||(d.to&&d.to!==DEV))return;
+  const id=d.d,n=String(d.n||'Alguien').slice(0,16);
+  if(!VC){if(d.t=='join'||d.t=='here'){vcInv[id]={n,t:Date.now()};vcInvDraw()}if(d.t=='bye'){delete vcInv[id];vcInvDraw()}return}
+  let P=VC.peers[id];
+  if(d.t=='bye')return vcDrop(id);
+  if(d.t=='join'&&P){vcDrop(id);P=null}
+  if(d.t=='join'||d.t=='here'){if(!P){P=vcPeer(id,n);if(DEV<id)vcOffer(P)}P.seen=Date.now();P.name=n;return}
+  if(!P)P=vcPeer(id,n);P.seen=Date.now();
+  try{
+    if(d.t=='offer'&&d.sdp){await P.pc.setRemoteDescription(d.sdp);await vcFlush(P);const a=await P.pc.createAnswer();await P.pc.setLocalDescription(a);vcSig({t:'answer',to:id,sdp:{type:P.pc.localDescription.type,sdp:P.pc.localDescription.sdp}})}
+    else if(d.t=='answer'&&d.sdp){if(P.pc.signalingState=='have-local-offer'){await P.pc.setRemoteDescription(d.sdp);await vcFlush(P)}}
+    else if(d.t=='ice'&&d.c){if(P.pc.remoteDescription)await P.pc.addIceCandidate(d.c);else P.q.push(d.c)}
+    else if(d.t=='frame'&&typeof d.img=='string'&&d.img.length<200000&&/^data:image\/jpeg;base64,/.test(d.img)){P.img=d.img;P.imgT=Date.now();vcDraw(true)}
+  }catch(e){}
+}
+function vcCheck(){
+  if(!VC)return;const now=Date.now();let slow=false;
+  Object.values(VC.peers).forEach(P=>{if(now-P.seen>13000)return vcDrop(P.id);if(!vcUp(P)&&now-P.t0>9000)slow=true;if(P.pc.connectionState=='failed'&&now-P.t0>20000){/* sigue por imágenes */}});
+  if(slow&&!VC.relayT){const c=document.createElement('canvas');VC.relayT=setInterval(()=>{const v=$('vcme');if(!v||!v.videoWidth||!VC.cam)return;c.width=200;c.height=Math.round(200*v.videoHeight/v.videoWidth);c.getContext('2d').drawImage(v,0,0,c.width,c.height);vcSig({t:'frame',img:c.toDataURL('image/jpeg',.6)})},400)}
+  if(!slow&&VC.relayT){clearInterval(VC.relayT);VC.relayT=null}
+  vcDraw(true);
+}
+function vcShow(){
+  let p=$('vc');
+  if(!p){p=document.createElement('div');p.id='vc';p.className='vc';p.innerHTML='<div class="vch"><b>📹 Videollamada</b><span><button data-a="vcmic" id="vcmic" aria-label="Micrófono">🎤</button><button data-a="vccam" id="vccam" aria-label="Cámara">📷</button><button data-a="vcmin" id="vcmin" aria-label="Hacer pequeña">➖</button><button class="end" data-a="vcend" aria-label="Colgar">📞</button></span></div><div class="vcg" id="vcg"></div>';document.body.appendChild(p)}
+  vcDraw();
+}
+function vcDraw(light){
+  const g=$('vcg');if(!VC||!g)return;
+  $('vc').classList.toggle('min',VC.min);
+  let me=$('vcme');if(!me){const t=document.createElement('div');t.className='vct me';t.innerHTML='<video id="vcme" autoplay playsinline muted></video><span>Tú</span>';g.appendChild(t);me=$('vcme');me.srcObject=VC.local;me.play().catch(()=>{})}
+  const ids=Object.keys(VC.peers);
+  [...g.querySelectorAll('.vct[data-id]')].forEach(t=>{if(!VC.peers[t.dataset.id])t.remove()});
+  ids.forEach(id=>{const P=VC.peers[id];let t=g.querySelector('.vct[data-id="'+id+'"]');
+    if(!t){t=document.createElement('div');t.className='vct';t.dataset.id=id;const v=document.createElement('video');v.autoplay=true;v.playsInline=true;const im=document.createElement('img');im.alt='';const s=document.createElement('span');t.append(v,im,s);g.appendChild(t)}
+    const v=t.querySelector('video'),im=t.querySelector('img'),s=t.querySelector('span'),up=vcUp(P);
+    if(P.stream&&v.srcObject!==P.stream){v.srcObject=P.stream;v.play().catch(()=>{})}
+    const useImg=!up&&P.img&&Date.now()-(P.imgT||0)<5000;
+    v.style.display=useImg?'none':'';im.style.display=useImg?'':'none';if(useImg&&im.src!==P.img)im.src=P.img;
+    s.textContent=P.name+(up?'':useImg?' · ⚠️ sin sonido':' · ⏳');
+  });
+  if(!light){const m=$('vcmic'),c=$('vccam');if(m)m.textContent=VC.mic?'🎤':'🔇';if(c)c.textContent=VC.cam?'📷':'🚫'}
+  if(!ids.length&&!g.querySelector('.wait')){const w=document.createElement('p');w.className='wait';w.textContent='Esperando a que entren los demás…';g.appendChild(w)}
+  if(ids.length){const w=g.querySelector('.wait');if(w)w.remove()}
+}
+function vcInvDraw(){
+  const now=Date.now();Object.keys(vcInv).forEach(k=>{if(now-vcInv[k].t>12000)delete vcInv[k]});
+  let el=$('vcinv');const ks=Object.keys(vcInv);
+  if(VC||!ks.length||!online()){if(el)el.remove();return}
+  if(!el){el=document.createElement('button');el.id='vcinv';el.className='vcinv';el.dataset.a='vcjoin';document.body.appendChild(el)}
+  el.textContent='📹 '+ks.map(k=>vcInv[k].n).join(', ')+' '+(ks.length>1?'están':'está')+' en videollamada · Entrar';
+}
+setInterval(vcInvDraw,3000);
+function vcClick(a){
+  if(a=='vcjoin')return vcJoin();
+  if(!VC)return;
+  if(a=='vcend')return vcLeave();
+  if(a=='vcmin'){VC.min=!VC.min;return vcDraw()}
+  if(a=='vcmic'){VC.mic=!VC.mic;VC.local.getAudioTracks().forEach(t=>t.enabled=VC.mic);return vcDraw()}
+  if(a=='vccam'){VC.cam=!VC.cam;VC.local.getVideoTracks().forEach(t=>t.enabled=VC.cam);return vcDraw()}
+}
 
 /* ---------- Configuración ---------- */
 let draft={names:['',''],m:0,a:1,coop:false,calmg:false,where:'here',kind:'board',step:0};
@@ -1438,6 +1540,7 @@ async function join(){
   drawBoard();saveON();subscribe();render();chooseMine(false);
 }
 function leave(go=true){
+  vcLeave();
   if(P2P)p2pStop();
   if(unsub){unsub();unsub=null}
   ON={code:null,mine:null};saveON();spectator=false;netOk=null;
@@ -1446,7 +1549,7 @@ function leave(go=true){
 const load=()=>{try{return clean(JSON.parse(localStorage.getItem('rp-party')))}catch(e){return null}};
 function salaInfo(){
   if(!online())return home();
-  modal('<div class="wiz"><h2>🌐 Sala online</h2><p class="big-code">'+esc(ON.code)+'</p><p>📲 Para entrar desde otro dispositivo: abrid el juego, tocad <b>🔗 Entrar en una sala</b> y escribid el código.</p>'+(P2P?'<p class="note">No hace falta cuenta. La partida queda guardada en internet: si se cierran todos los dispositivos, podéis volver a entrar con el mismo código.</p>':'<p class="note">Cada persona necesita abrir el juego con su cuenta de Claude, y el dueño tiene que habérselo compartido como editor.</p>')+'<div class="row"><button data-a="minechg">👥 Cambiar quién soy</button><button data-a="leaveask">🚪 Salir de la sala</button><button class="go" data-a="back">▶️ Seguir</button></div></div>','sala');
+  modal('<div class="wiz"><h2>🌐 Sala online</h2><p class="big-code">'+esc(ON.code)+'</p><p>📲 Para entrar desde otro dispositivo: abrid el juego, tocad <b>🔗 Entrar en una sala</b> y escribid el código.</p>'+(P2P?'<p class="note">No hace falta cuenta. La partida queda guardada en internet: si se cierran todos los dispositivos, podéis volver a entrar con el mismo código.</p>':'<p class="note">Cada persona necesita abrir el juego con su cuenta de Claude, y el dueño tiene que habérselo compartido como editor.</p>')+(P2P?'<div class="row"><button class="go" data-a="vcjoin">📹 Videollamada</button></div>':'')+'<div class="row"><button data-a="minechg">👥 Cambiar quién soy</button><button data-a="leaveask">🚪 Salir de la sala</button><button class="go" data-a="back">▶️ Seguir</button></div></div>','sala');
 }
 function leaveAsk(){modal('<div class="wiz"><h2>🚪 ¿Salir de la sala?</h2><p>Luego podéis entrar en otra sala, o volver a esta con el mismo código.</p><div class="row"><button class="go" data-a="leave">🚪 Sí, salir</button><button data-a="back">⬅️ Quedarme</button></div></div>','confirm')}
 
@@ -1545,6 +1648,7 @@ document.addEventListener('click',async e=>{
   if(a=='camshot')return camShot();
   if(a=='camlive')return camLive();
   if(a=='camsend')return camSend();
+  if(a.startsWith('vc'))return vcClick(a);
   if(a.startsWith('e_'))return engClick(a,v,b);
   if(a=='creset'){cnt={};document.querySelectorAll('[id^=cn]').forEach(e=>e.textContent='0');return}
   if(a=='cplus'||a=='cminus'){cnt[v]=Math.max(0,(cnt[v]||0)+(a=='cplus'?1:-1));const el=$('cn'+v);if(el)el.textContent=cnt[v];if(a=='cplus')SFX.tick();return}
